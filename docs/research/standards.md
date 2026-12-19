@@ -20,7 +20,7 @@
 
 | 決め打ち | 標準の値 | policy |
 | -- | -- | -- |
-| 週は月曜始まり | CLDR の `ja-JP` は日曜始まり | `week-start` |
+| 週は月曜始まり | CLDR の `ja-JP` は日曜始まり。CLDR には「言葉が指す週」の値が無い | `week-start`（表示）・`week-reckoning`（読み） |
 | 週末は土日 | 地域で違う | `weekend` |
 | グレゴリオ暦だけ・年は 1900〜2100 | 暦の体系は Temporal と `-u-ca-` が持つ | `calendar`・`year-window` |
 | 今日は端末の地方時 | `-u-tz-`・`Temporal.Now.plainDateISO(tz)` | `today` |
