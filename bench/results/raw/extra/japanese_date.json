@@ -1,0 +1,135 @@
+[
+ {
+  "id": 101,
+  "matches": [
+   "12月25日"
+  ],
+  "dates": [
+   "2026-12-25"
+  ],
+  "raw": [
+   "Fri Dec 25 2026 00:00:00 GMT+0900 (Japan Standard Time)"
+  ]
+ },
+ {
+  "id": 102,
+  "matches": [
+   "4月30日"
+  ],
+  "dates": [
+   "2026-04-30"
+  ],
+  "raw": [
+   "Thu Apr 30 2026 00:00:00 GMT+0900 (Japan Standard Time)"
+  ]
+ },
+ {
+  "id": 103,
+  "matches": [
+   "5月1日"
+  ],
+  "dates": [
+   "2026-05-01"
+  ],
+  "raw": [
+   "Fri May 01 2026 00:00:00 GMT+0900 (Japan Standard Time)"
+  ]
+ },
+ {
+  "id": 104,
+  "matches": [
+   "明日",
+   "15時"
+  ],
+  "dates": [
+   "2026-12-18"
+  ],
+  "raw": [
+   "Fri Dec 18 2026 15:00:00 GMT+0900 (Japan Standard Time)"
+  ]
+ },
+ {
+  "id": 105,
+  "matches": [
+   "5日後"
+  ],
+  "dates": [
+   "2026-12-22"
+  ],
+  "raw": [
+   "Tue Dec 22 2026 00:00:00 GMT+0900 (Japan Standard Time)"
+  ]
+ },
+ {
+  "id": 106,
+  "matches": [
+   "今日"
+  ],
+  "dates": [
+   "2026-12-17"
+  ],
+  "raw": [
+   "Thu Dec 17 2026 00:00:00 GMT+0900 (Japan Standard Time)"
+  ]
+ },
+ {
+  "id": 107,
+  "matches": [
+   "2026年2月29日"
+  ],
+  "dates": [
+   "2026-03-01"
+  ],
+  "raw": [
+   "Sun Mar 01 2026 00:00:00 GMT+0900 (Japan Standard Time)"
+  ]
+ },
+ {
+  "id": 108,
+  "matches": [
+   "12月32日"
+  ],
+  "dates": [
+   "2027-01-01"
+  ],
+  "raw": [
+   "Fri Jan 01 2027 00:00:00 GMT+0900 (Japan Standard Time)"
+  ]
+ },
+ {
+  "id": 109,
+  "matches": [
+   "13月1日"
+  ],
+  "dates": [
+   "2027-01-01"
+  ],
+  "raw": [
+   "Fri Jan 01 2027 00:00:00 GMT+0900 (Japan Standard Time)"
+  ]
+ },
+ {
+  "id": 110,
+  "matches": [
+   "12月25日"
+  ],
+  "dates": [
+   "2026-12-25"
+  ],
+  "raw": [
+   "Fri Dec 25 2026 00:00:00 GMT+0900 (Japan Standard Time)"
+  ]
+ },
+ {
+  "id": 111,
+  "matches": [],
+  "dates": [],
+  "raw": []
+ },
+ {
+  "id": 112,
+  "matches": [],
+  "dates": [],
+  "raw": []
+ }
+]

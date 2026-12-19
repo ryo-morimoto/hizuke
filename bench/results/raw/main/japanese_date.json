@@ -1,0 +1,333 @@
+[
+ {
+  "id": 1,
+  "matches": [
+   "明日"
+  ],
+  "dates": [
+   "2026-12-18"
+  ],
+  "raw": [
+   "Fri Dec 18 2026 00:00:00 GMT+0900 (Japan Standard Time)"
+  ]
+ },
+ {
+  "id": 2,
+  "matches": [
+   "あした"
+  ],
+  "dates": [
+   "2026-12-18"
+  ],
+  "raw": [
+   "Fri Dec 18 2026 00:00:00 GMT+0900 (Japan Standard Time)"
+  ]
+ },
+ {
+  "id": 3,
+  "matches": [
+   "明後日"
+  ],
+  "dates": [
+   "2026-12-19"
+  ],
+  "raw": [
+   "Sat Dec 19 2026 00:00:00 GMT+0900 (Japan Standard Time)"
+  ]
+ },
+ {
+  "id": 4,
+  "matches": [
+   "一昨日"
+  ],
+  "dates": [
+   "2026-12-15"
+  ],
+  "raw": [
+   "Tue Dec 15 2026 00:00:00 GMT+0900 (Japan Standard Time)"
+  ]
+ },
+ {
+  "id": 5,
+  "matches": [
+   "3日後"
+  ],
+  "dates": [
+   "2026-12-20"
+  ],
+  "raw": [
+   "Sun Dec 20 2026 00:00:00 GMT+0900 (Japan Standard Time)"
+  ]
+ },
+ {
+  "id": 6,
+  "matches": [
+   "三日後"
+  ],
+  "dates": [
+   "2026-12-20"
+  ],
+  "raw": [
+   "Sun Dec 20 2026 00:00:00 GMT+0900 (Japan Standard Time)"
+  ]
+ },
+ {
+  "id": 7,
+  "matches": [],
+  "dates": [],
+  "raw": []
+ },
+ {
+  "id": 8,
+  "matches": [],
+  "dates": [],
+  "raw": []
+ },
+ {
+  "id": 9,
+  "matches": [],
+  "dates": [],
+  "raw": []
+ },
+ {
+  "id": 10,
+  "matches": [
+   "来月12日"
+  ],
+  "dates": [
+   "2027-01-12"
+  ],
+  "raw": [
+   "Tue Jan 12 2027 00:00:00 GMT+0900 (Japan Standard Time)"
+  ]
+ },
+ {
+  "id": 11,
+  "matches": [
+   "1/12"
+  ],
+  "dates": [
+   "2026-01-12"
+  ],
+  "raw": [
+   "Mon Jan 12 2026 00:00:00 GMT+0900 (Japan Standard Time)"
+  ]
+ },
+ {
+  "id": 12,
+  "matches": [],
+  "dates": [],
+  "raw": []
+ },
+ {
+  "id": 13,
+  "matches": [],
+  "dates": [],
+  "raw": []
+ },
+ {
+  "id": 14,
+  "matches": [],
+  "dates": [],
+  "raw": []
+ },
+ {
+  "id": 15,
+  "matches": [
+   "金曜"
+  ],
+  "dates": [
+   "2026-12-18"
+  ],
+  "raw": [
+   "Fri Dec 18 2026 00:00:00 GMT+0900 (Japan Standard Time)"
+  ]
+ },
+ {
+  "id": 16,
+  "matches": [
+   "来週の金曜"
+  ],
+  "dates": [
+   "2026-12-25"
+  ],
+  "raw": [
+   "Fri Dec 25 2026 00:00:00 GMT+0900 (Japan Standard Time)"
+  ]
+ },
+ {
+  "id": 17,
+  "matches": [
+   "金曜"
+  ],
+  "dates": [
+   "2026-12-18"
+  ],
+  "raw": [
+   "Fri Dec 18 2026 00:00:00 GMT+0900 (Japan Standard Time)"
+  ]
+ },
+ {
+  "id": 18,
+  "matches": [],
+  "dates": [],
+  "raw": []
+ },
+ {
+  "id": 19,
+  "matches": [],
+  "dates": [],
+  "raw": []
+ },
+ {
+  "id": 20,
+  "matches": [],
+  "dates": [],
+  "raw": []
+ },
+ {
+  "id": 21,
+  "matches": [],
+  "dates": [],
+  "raw": []
+ },
+ {
+  "id": 22,
+  "matches": [
+   "2026-12-25"
+  ],
+  "dates": [
+   "2026-12-25"
+  ],
+  "raw": [
+   "Fri Dec 25 2026 00:00:00 GMT+0900 (Japan Standard Time)"
+  ]
+ },
+ {
+  "id": 23,
+  "matches": [],
+  "dates": [],
+  "raw": []
+ },
+ {
+  "id": 24,
+  "matches": [],
+  "dates": [],
+  "raw": []
+ },
+ {
+  "id": 25,
+  "matches": [
+   "2026年12月25日"
+  ],
+  "dates": [
+   "2026-12-25"
+  ],
+  "raw": [
+   "Fri Dec 25 2026 00:00:00 GMT+0900 (Japan Standard Time)"
+  ]
+ },
+ {
+  "id": 26,
+  "matches": [],
+  "dates": [],
+  "raw": []
+ },
+ {
+  "id": 27,
+  "matches": [
+   "2月30日"
+  ],
+  "dates": [
+   "2026-03-02"
+  ],
+  "raw": [
+   "Mon Mar 02 2026 00:00:00 GMT+0900 (Japan Standard Time)"
+  ]
+ },
+ {
+  "id": 28,
+  "matches": [
+   "2026-02-30"
+  ],
+  "dates": [
+   "2026-03-02"
+  ],
+  "raw": [
+   "Mon Mar 02 2026 00:00:00 GMT+0900 (Japan Standard Time)"
+  ]
+ },
+ {
+  "id": 29,
+  "matches": [
+   "あす"
+  ],
+  "dates": [
+   "2026-12-18"
+  ],
+  "raw": [
+   "Fri Dec 18 2026 00:00:00 GMT+0900 (Japan Standard Time)"
+  ]
+ },
+ {
+  "id": 30,
+  "matches": [
+   "昨日"
+  ],
+  "dates": [
+   "2026-12-16"
+  ],
+  "raw": [
+   "Wed Dec 16 2026 00:00:00 GMT+0900 (Japan Standard Time)"
+  ]
+ },
+ {
+  "id": 31,
+  "matches": [
+   "12月25日"
+  ],
+  "dates": [
+   "2026-12-25"
+  ],
+  "raw": [
+   "Fri Dec 25 2026 00:00:00 GMT+0900 (Japan Standard Time)"
+  ]
+ },
+ {
+  "id": 32,
+  "matches": [],
+  "dates": [],
+  "raw": []
+ },
+ {
+  "id": 33,
+  "matches": [
+   "12/25",
+   "15時"
+  ],
+  "dates": [
+   "2026-12-25"
+  ],
+  "raw": [
+   "Fri Dec 25 2026 15:00:00 GMT+0900 (Japan Standard Time)"
+  ]
+ },
+ {
+  "id": 34,
+  "matches": [
+   "来年"
+  ],
+  "dates": [
+   "2027-12-17"
+  ],
+  "raw": [
+   "Fri Dec 17 2027 00:00:00 GMT+0900 (Japan Standard Time)"
+  ]
+ },
+ {
+  "id": 35,
+  "matches": [],
+  "dates": [],
+  "raw": []
+ }
+]

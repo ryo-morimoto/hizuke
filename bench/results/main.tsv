@@ -1,0 +1,526 @@
+lib	id	input	base	expected	class	flag	kind	dates	matched	note
+ours	1	明日		2026-12-18	OK		single	2026-12-18	明日	
+ours	2	あした		2026-12-18	OK		single	2026-12-18	あした	
+ours	3	明後日		2026-12-19	OK		single	2026-12-19	明後日	
+ours	4	一昨日		2026-12-15	OK		single	2026-12-15	一昨日	
+ours	5	3日後		2026-12-20	OK		single	2026-12-20	3日後	
+ours	6	三日後		2026-12-20	OK		single	2026-12-20	三日後	
+ours	7	4日遅れ	2026-12-15	2026-12-19	OK		single	2026-12-19	4日遅れ	
+ours	8	2週間後		2026-12-31	OK		single	2026-12-31	2週間後	
+ours	9	1か月後	2027-01-31	2027-02-28	OK		single	2027-02-28	1か月後	
+ours	10	来月12日		2027-01-12	OK		single	2027-01-12	来月12日	
+ours	11	1/12		2027-01-12	OK		single	2027-01-12	1/12	+他1候補
+ours	12	12		AMBIGUOUS	MULTI		multi	2027-01-12 | 2026-12-29		exact/exact
+ours	13	12日		2027-01-12	OK		single	2027-01-12	12日	
+ours	14	来週		AMBIGUOUS	MULTI		multi	2026-12-21 | 2026-12-24		exact/exact
+ours	15	次の金曜		AMBIGUOUS	MULTI		multi	2026-12-25 | 2026-12-18		exact/exact
+ours	16	来週の金曜		2026-12-25	OK		single	2026-12-25	来週の金曜	
+ours	17	金曜		2026-12-18	OK		single	2026-12-18	金曜	
+ours	18	月末		2026-12-31	OK		single	2026-12-31	月末	
+ours	19	来月末		2027-01-31	OK		single	2027-01-31	来月末	
+ours	20	今週末		AMBIGUOUS	MULTI		multi	2026-12-19 | 2026-12-20		exact/exact
+ours	21	再来週		AMBIGUOUS	MULTI		multi	2026-12-28 | 2026-12-31		exact/exact
+ours	22	2026-12-25		2026-12-25	OK		single	2026-12-25	2026-12-25	
+ours	23	２０２６／１２／２５		2026-12-25	OK		single	2026-12-25	２０２６／１２／２５	
+ours	24	20261225		2026-12-25	OK		single	2026-12-25	20261225	
+ours	25	2026年12月25日		2026-12-25	OK		single	2026-12-25	2026年12月25日	
+ours	26	25日に		2026-12-25	OK		single	2026-12-25	25日に	
+ours	27	2月30日		REJECT	NULL		null			
+ours	28	2026-02-30		REJECT	NULL		null			
+ours	29	あすた		NO_PARSE_OR_SUGGEST	MULTI		multi	2026-12-18		fuzzy
+ours	30	昨日		2026-12-16	OK		single	2026-12-16	昨日	
+ours	31	令和8年12月25日		2026-12-25	NULL		null			
+ours	32	今週中		AMBIGUOUS	NULL		null			
+ours	33	12/25 15時		2026-12-25	NULL		null			
+ours	34	来年1月		AMBIGUOUS	NULL		null			
+ours	35	3営業日後		AMBIGUOUS	NULL		null			
+chrono	1	明日		2026-12-18	OK		single	2026-12-18	明日	
+chrono	2	あした		2026-12-18	OK		single	2026-12-18	あした	
+chrono	3	明後日		2026-12-19	NULL		null			
+chrono	4	一昨日		2026-12-15	MIS	部分一致	single	2026-12-16	昨日	
+chrono	5	3日後		2026-12-20	NULL		null			
+chrono	6	三日後		2026-12-20	NULL		null			
+chrono	7	4日遅れ	2026-12-15	2026-12-19	NULL		null			
+chrono	8	2週間後		2026-12-31	NULL		null			
+chrono	9	1か月後	2027-01-31	2027-02-28	NULL		null			
+chrono	10	来月12日		2027-01-12	NULL		null			
+chrono	11	1/12		2027-01-12	OK		single	2027-01-12	1/12	
+chrono	12	12		AMBIGUOUS	NULL		null			
+chrono	13	12日		2027-01-12	NULL		null			
+chrono	14	来週		AMBIGUOUS	NULL		null			
+chrono	15	次の金曜		AMBIGUOUS	MIS		single	2026-12-25	次の金曜	
+chrono	16	来週の金曜		2026-12-25	MIS	部分一致	single	2026-12-18	金曜	
+chrono	17	金曜		2026-12-18	OK		single	2026-12-18	金曜	
+chrono	18	月末		2026-12-31	NULL		null			
+chrono	19	来月末		2027-01-31	NULL		null			
+chrono	20	今週末		AMBIGUOUS	NULL		null			
+chrono	21	再来週		AMBIGUOUS	NULL		null			
+chrono	22	2026-12-25		2026-12-25	OK		single	2026-12-25	2026-12-25	
+chrono	23	２０２６／１２／２５		2026-12-25	OK		single	2026-12-25	２０２６／１２／２５	
+chrono	24	20261225		2026-12-25	NULL		null			
+chrono	25	2026年12月25日		2026-12-25	OK		single	2026-12-25	2026年12月25日	
+chrono	26	25日に		2026-12-25	NULL		null			
+chrono	27	2月30日		REJECT	NULL		null			
+chrono	28	2026-02-30		REJECT	NULL		null			
+chrono	29	あすた		NO_PARSE_OR_SUGGEST	NULL		null			
+chrono	30	昨日		2026-12-16	OK		single	2026-12-16	昨日	
+chrono	31	令和8年12月25日		2026-12-25	OK		single	2026-12-25	令和8年12月25日	
+chrono	32	今週中		AMBIGUOUS	NULL		null			
+chrono	33	12/25 15時		2026-12-25	OK		single	2026-12-25	12/25 15時	
+chrono	34	来年1月		AMBIGUOUS	NULL		null			
+chrono	35	3営業日後		AMBIGUOUS	NULL		null			
+chrono_fwd	1	明日		2026-12-18	OK		single	2026-12-18	明日	
+chrono_fwd	2	あした		2026-12-18	OK		single	2026-12-18	あした	
+chrono_fwd	3	明後日		2026-12-19	NULL		null			
+chrono_fwd	4	一昨日		2026-12-15	MIS	部分一致	single	2026-12-16	昨日	
+chrono_fwd	5	3日後		2026-12-20	NULL		null			
+chrono_fwd	6	三日後		2026-12-20	NULL		null			
+chrono_fwd	7	4日遅れ	2026-12-15	2026-12-19	NULL		null			
+chrono_fwd	8	2週間後		2026-12-31	NULL		null			
+chrono_fwd	9	1か月後	2027-01-31	2027-02-28	NULL		null			
+chrono_fwd	10	来月12日		2027-01-12	NULL		null			
+chrono_fwd	11	1/12		2027-01-12	OK		single	2027-01-12	1/12	
+chrono_fwd	12	12		AMBIGUOUS	NULL		null			
+chrono_fwd	13	12日		2027-01-12	NULL		null			
+chrono_fwd	14	来週		AMBIGUOUS	NULL		null			
+chrono_fwd	15	次の金曜		AMBIGUOUS	MIS		single	2026-12-25	次の金曜	
+chrono_fwd	16	来週の金曜		2026-12-25	MIS	部分一致	single	2026-12-18	金曜	
+chrono_fwd	17	金曜		2026-12-18	OK		single	2026-12-18	金曜	
+chrono_fwd	18	月末		2026-12-31	NULL		null			
+chrono_fwd	19	来月末		2027-01-31	NULL		null			
+chrono_fwd	20	今週末		AMBIGUOUS	NULL		null			
+chrono_fwd	21	再来週		AMBIGUOUS	NULL		null			
+chrono_fwd	22	2026-12-25		2026-12-25	OK		single	2026-12-25	2026-12-25	
+chrono_fwd	23	２０２６／１２／２５		2026-12-25	OK		single	2026-12-25	２０２６／１２／２５	
+chrono_fwd	24	20261225		2026-12-25	NULL		null			
+chrono_fwd	25	2026年12月25日		2026-12-25	OK		single	2026-12-25	2026年12月25日	
+chrono_fwd	26	25日に		2026-12-25	NULL		null			
+chrono_fwd	27	2月30日		REJECT	NULL		null			
+chrono_fwd	28	2026-02-30		REJECT	NULL		null			
+chrono_fwd	29	あすた		NO_PARSE_OR_SUGGEST	NULL		null			
+chrono_fwd	30	昨日		2026-12-16	OK		single	2026-12-16	昨日	
+chrono_fwd	31	令和8年12月25日		2026-12-25	OK		single	2026-12-25	令和8年12月25日	
+chrono_fwd	32	今週中		AMBIGUOUS	NULL		null			
+chrono_fwd	33	12/25 15時		2026-12-25	OK		single	2026-12-25	12/25 15時	
+chrono_fwd	34	来年1月		AMBIGUOUS	NULL		null			
+chrono_fwd	35	3営業日後		AMBIGUOUS	NULL		null			
+sugar	1	明日		2026-12-18	OK		single	2026-12-18	明日	
+sugar	2	あした		2026-12-18	NULL		null			Invalid Date
+sugar	3	明後日		2026-12-19	OK		single	2026-12-19	明後日	
+sugar	4	一昨日		2026-12-15	OK		single	2026-12-15	一昨日	
+sugar	5	3日後		2026-12-20	OK		single	2026-12-20	3日後	
+sugar	6	三日後		2026-12-20	OK		single	2026-12-20	三日後	
+sugar	7	4日遅れ	2026-12-15	2026-12-19	NULL		null			Invalid Date
+sugar	8	2週間後		2026-12-31	OK		single	2026-12-31	2週間後	
+sugar	9	1か月後	2027-01-31	2027-02-28	NULL		null			Invalid Date
+sugar	10	来月12日		2027-01-12	OK		single	2027-01-12	来月12日	
+sugar	11	1/12		2027-01-12	MIS		single	2026-12-01	1/12	
+sugar	12	12		AMBIGUOUS	MIS		single	2001-12-01	12	
+sugar	13	12日		2027-01-12	MIS		single	2026-12-12	12日	
+sugar	14	来週		AMBIGUOUS	MIS		single	2026-12-24	来週	
+sugar	15	次の金曜		AMBIGUOUS	NULL		null			Invalid Date
+sugar	16	来週の金曜		2026-12-25	NULL		null			Invalid Date
+sugar	17	金曜		2026-12-18	OK		single	2026-12-18	金曜	
+sugar	18	月末		2026-12-31	NULL		null			Invalid Date
+sugar	19	来月末		2027-01-31	OK		single	2027-01-31	来月末	
+sugar	20	今週末		AMBIGUOUS	NULL		null			Invalid Date
+sugar	21	再来週		AMBIGUOUS	MIS		single	2026-12-31	再来週	
+sugar	22	2026-12-25		2026-12-25	OK		single	2026-12-25	2026-12-25	
+sugar	23	２０２６／１２／２５		2026-12-25	NULL		null			Invalid Date
+sugar	24	20261225		2026-12-25	OK		single	2026-12-25	20261225	
+sugar	25	2026年12月25日		2026-12-25	OK		single	2026-12-25	2026年12月25日	
+sugar	26	25日に		2026-12-25	NULL		null			Invalid Date
+sugar	27	2月30日		REJECT	MIS		single	2026-03-02	2月30日	
+sugar	28	2026-02-30		REJECT	MIS		single	2026-03-02	2026-02-30	
+sugar	29	あすた		NO_PARSE_OR_SUGGEST	NULL		null			Invalid Date
+sugar	30	昨日		2026-12-16	OK		single	2026-12-16	昨日	
+sugar	31	令和8年12月25日		2026-12-25	NULL		null			Invalid Date
+sugar	32	今週中		AMBIGUOUS	NULL		null			Invalid Date
+sugar	33	12/25 15時		2026-12-25	NULL		null			Invalid Date
+sugar	34	来年1月		AMBIGUOUS	MIS		single	2027-01-01	来年1月	
+sugar	35	3営業日後		AMBIGUOUS	NULL		null			Invalid Date
+sugar_future	1	明日		2026-12-18	OK		single	2026-12-18	明日	
+sugar_future	2	あした		2026-12-18	NULL		null			Invalid Date
+sugar_future	3	明後日		2026-12-19	OK		single	2026-12-19	明後日	
+sugar_future	4	一昨日		2026-12-15	OK		single	2026-12-15	一昨日	
+sugar_future	5	3日後		2026-12-20	OK		single	2026-12-20	3日後	
+sugar_future	6	三日後		2026-12-20	OK		single	2026-12-20	三日後	
+sugar_future	7	4日遅れ	2026-12-15	2026-12-19	NULL		null			Invalid Date
+sugar_future	8	2週間後		2026-12-31	OK		single	2026-12-31	2週間後	
+sugar_future	9	1か月後	2027-01-31	2027-02-28	NULL		null			Invalid Date
+sugar_future	10	来月12日		2027-01-12	OK		single	2027-01-12	来月12日	
+sugar_future	11	1/12		2027-01-12	MIS		single	2027-12-01	1/12	
+sugar_future	12	12		AMBIGUOUS	MIS		single	2001-12-01	12	
+sugar_future	13	12日		2027-01-12	OK		single	2027-01-12	12日	
+sugar_future	14	来週		AMBIGUOUS	MIS		single	2026-12-24	来週	
+sugar_future	15	次の金曜		AMBIGUOUS	NULL		null			Invalid Date
+sugar_future	16	来週の金曜		2026-12-25	NULL		null			Invalid Date
+sugar_future	17	金曜		2026-12-18	OK		single	2026-12-18	金曜	
+sugar_future	18	月末		2026-12-31	NULL		null			Invalid Date
+sugar_future	19	来月末		2027-01-31	OK		single	2027-01-31	来月末	
+sugar_future	20	今週末		AMBIGUOUS	NULL		null			Invalid Date
+sugar_future	21	再来週		AMBIGUOUS	MIS		single	2026-12-31	再来週	
+sugar_future	22	2026-12-25		2026-12-25	OK		single	2026-12-25	2026-12-25	
+sugar_future	23	２０２６／１２／２５		2026-12-25	NULL		null			Invalid Date
+sugar_future	24	20261225		2026-12-25	OK		single	2026-12-25	20261225	
+sugar_future	25	2026年12月25日		2026-12-25	OK		single	2026-12-25	2026年12月25日	
+sugar_future	26	25日に		2026-12-25	NULL		null			Invalid Date
+sugar_future	27	2月30日		REJECT	MIS		single	2027-03-02	2月30日	
+sugar_future	28	2026-02-30		REJECT	MIS		single	2026-03-02	2026-02-30	
+sugar_future	29	あすた		NO_PARSE_OR_SUGGEST	NULL		null			Invalid Date
+sugar_future	30	昨日		2026-12-16	OK		single	2026-12-16	昨日	
+sugar_future	31	令和8年12月25日		2026-12-25	NULL		null			Invalid Date
+sugar_future	32	今週中		AMBIGUOUS	NULL		null			Invalid Date
+sugar_future	33	12/25 15時		2026-12-25	NULL		null			Invalid Date
+sugar_future	34	来年1月		AMBIGUOUS	MIS		single	2027-01-01	来年1月	
+sugar_future	35	3営業日後		AMBIGUOUS	NULL		null			Invalid Date
+dateparser	1	明日		2026-12-18	OK		single	2026-12-18	明日	
+dateparser	2	あした		2026-12-18	NULL		null			
+dateparser	3	明後日		2026-12-19	OK		single	2026-12-19	明後日	
+dateparser	4	一昨日		2026-12-15	OK		single	2026-12-15	一昨日	
+dateparser	5	3日後		2026-12-20	OK		single	2026-12-20	3日後	
+dateparser	6	三日後		2026-12-20	NULL		null			
+dateparser	7	4日遅れ	2026-12-15	2026-12-19	NULL		null			
+dateparser	8	2週間後		2026-12-31	OK		single	2026-12-31	2週間後	
+dateparser	9	1か月後	2027-01-31	2027-02-28	OK		single	2027-02-28	1か月後	
+dateparser	10	来月12日		2027-01-12	MIS		single	2027-01-29	来月12日	
+dateparser	11	1/12		2027-01-12	MIS		single	2026-01-12	1/12	
+dateparser	12	12		AMBIGUOUS	MIS		single	2012-12-17	12	
+dateparser	13	12日		2027-01-12	MIS		single	2026-12-05	12日	
+dateparser	14	来週		AMBIGUOUS	MIS		single	2026-12-24	来週	
+dateparser	15	次の金曜		AMBIGUOUS	NULL		null			
+dateparser	16	来週の金曜		2026-12-25	NULL		null			
+dateparser	17	金曜		2026-12-18	NULL		null			
+dateparser	18	月末		2026-12-31	NULL		null			
+dateparser	19	来月末		2027-01-31	NULL		null			
+dateparser	20	今週末		AMBIGUOUS	NULL		null			
+dateparser	21	再来週		AMBIGUOUS	NULL		null			
+dateparser	22	2026-12-25		2026-12-25	OK		single	2026-12-25	2026-12-25	
+dateparser	23	２０２６／１２／２５		2026-12-25	OK		single	2026-12-25	２０２６／１２／２５	
+dateparser	24	20261225		2026-12-25	NULL		null			
+dateparser	25	2026年12月25日		2026-12-25	OK		single	2026-12-25	2026年12月25日	
+dateparser	26	25日に		2026-12-25	NULL		null			
+dateparser	27	2月30日		REJECT	NULL		null			
+dateparser	28	2026-02-30		REJECT	NULL		null			
+dateparser	29	あすた		NO_PARSE_OR_SUGGEST	NULL		null			
+dateparser	30	昨日		2026-12-16	OK		single	2026-12-16	昨日	
+dateparser	31	令和8年12月25日		2026-12-25	NULL		null			
+dateparser	32	今週中		AMBIGUOUS	NULL		null			
+dateparser	33	12/25 15時		2026-12-25	MIS		single	2012-12-25	12/25 15時	
+dateparser	34	来年1月		AMBIGUOUS	NULL		null			
+dateparser	35	3営業日後		AMBIGUOUS	NULL		null			
+dateparser_future	1	明日		2026-12-18	OK		single	2026-12-18	明日	
+dateparser_future	2	あした		2026-12-18	NULL		null			
+dateparser_future	3	明後日		2026-12-19	OK		single	2026-12-19	明後日	
+dateparser_future	4	一昨日		2026-12-15	OK		single	2026-12-15	一昨日	
+dateparser_future	5	3日後		2026-12-20	OK		single	2026-12-20	3日後	
+dateparser_future	6	三日後		2026-12-20	NULL		null			
+dateparser_future	7	4日遅れ	2026-12-15	2026-12-19	NULL		null			
+dateparser_future	8	2週間後		2026-12-31	OK		single	2026-12-31	2週間後	
+dateparser_future	9	1か月後	2027-01-31	2027-02-28	OK		single	2027-02-28	1か月後	
+dateparser_future	10	来月12日		2027-01-12	MIS		single	2027-01-29	来月12日	
+dateparser_future	11	1/12		2027-01-12	OK		single	2027-01-12	1/12	
+dateparser_future	12	12		AMBIGUOUS	MIS		single	2112-12-17	12	
+dateparser_future	13	12日		2027-01-12	MIS		single	2026-12-29	12日	
+dateparser_future	14	来週		AMBIGUOUS	MIS		single	2026-12-24	来週	
+dateparser_future	15	次の金曜		AMBIGUOUS	NULL		null			
+dateparser_future	16	来週の金曜		2026-12-25	NULL		null			
+dateparser_future	17	金曜		2026-12-18	NULL		null			
+dateparser_future	18	月末		2026-12-31	NULL		null			
+dateparser_future	19	来月末		2027-01-31	NULL		null			
+dateparser_future	20	今週末		AMBIGUOUS	NULL		null			
+dateparser_future	21	再来週		AMBIGUOUS	NULL		null			
+dateparser_future	22	2026-12-25		2026-12-25	OK		single	2026-12-25	2026-12-25	
+dateparser_future	23	２０２６／１２／２５		2026-12-25	OK		single	2026-12-25	２０２６／１２／２５	
+dateparser_future	24	20261225		2026-12-25	NULL		null			
+dateparser_future	25	2026年12月25日		2026-12-25	OK		single	2026-12-25	2026年12月25日	
+dateparser_future	26	25日に		2026-12-25	NULL		null			
+dateparser_future	27	2月30日		REJECT	NULL		null			
+dateparser_future	28	2026-02-30		REJECT	NULL		null			
+dateparser_future	29	あすた		NO_PARSE_OR_SUGGEST	NULL		null			
+dateparser_future	30	昨日		2026-12-16	OK		single	2026-12-16	昨日	
+dateparser_future	31	令和8年12月25日		2026-12-25	NULL		null			
+dateparser_future	32	今週中		AMBIGUOUS	NULL		null			
+dateparser_future	33	12/25 15時		2026-12-25	MIS		single	2112-12-25	12/25 15時	
+dateparser_future	34	来年1月		AMBIGUOUS	NULL		null			
+dateparser_future	35	3営業日後		AMBIGUOUS	NULL		null			
+rec_js	1	明日		2026-12-18	NULL		null			
+rec_js	2	あした		2026-12-18	NULL		null			
+rec_js	3	明後日		2026-12-19	NULL		null			
+rec_js	4	一昨日		2026-12-15	NULL		null			
+rec_js	5	3日後		2026-12-20	NULL		null			
+rec_js	6	三日後		2026-12-20	NULL		null			
+rec_js	7	4日遅れ	2026-12-15	2026-12-19	NULL		null			
+rec_js	8	2週間後		2026-12-31	NULL		null			
+rec_js	9	1か月後	2027-01-31	2027-02-28	NULL		null			
+rec_js	10	来月12日		2027-01-12	NULL		null			
+rec_js	11	1/12		2027-01-12	MULTI+		multi	2026-01-12 | 2027-01-12	1/12	
+rec_js	12	12		AMBIGUOUS	NULL		null			
+rec_js	13	12日		2027-01-12	NULL		null			
+rec_js	14	来週		AMBIGUOUS	NULL		null			
+rec_js	15	次の金曜		AMBIGUOUS	NULL		null			
+rec_js	16	来週の金曜		2026-12-25	NULL		null			
+rec_js	17	金曜		2026-12-18	NULL		null			
+rec_js	18	月末		2026-12-31	NULL		null			
+rec_js	19	来月末		2027-01-31	NULL		null			
+rec_js	20	今週末		AMBIGUOUS	NULL		null			
+rec_js	21	再来週		AMBIGUOUS	NULL		null			
+rec_js	22	2026-12-25		2026-12-25	OK		single	2026-12-25	2026-12-25	
+rec_js	23	２０２６／１２／２５		2026-12-25	OK		single	2026-12-25	2026/12/25	
+rec_js	24	20261225		2026-12-25	OK		single	2026-12-25	20261225	
+rec_js	25	2026年12月25日		2026-12-25	NULL		null		2026	読んだが日付にならない: 2026 [None]
+rec_js	26	25日に		2026-12-25	NULL		null			
+rec_js	27	2月30日		REJECT	NULL		null			
+rec_js	28	2026-02-30		REJECT	NULL		null		2026-02-30	読んだが日付にならない: 2026-02-30 ['not resolved']
+rec_js	29	あすた		NO_PARSE_OR_SUGGEST	NULL		null			
+rec_js	30	昨日		2026-12-16	NULL		null			
+rec_js	31	令和8年12月25日		2026-12-25	NULL		null			
+rec_js	32	今週中		AMBIGUOUS	NULL		null			
+rec_js	33	12/25 15時		2026-12-25	MIS	部分一致	single	2015-12-25	12/25 15	
+rec_js	34	来年1月		AMBIGUOUS	NULL		null			
+rec_js	35	3営業日後		AMBIGUOUS	NULL		null			
+rec_js_nofb	1	明日		2026-12-18	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	2	あした		2026-12-18	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	3	明後日		2026-12-19	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	4	一昨日		2026-12-15	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	5	3日後		2026-12-20	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	6	三日後		2026-12-20	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	7	4日遅れ	2026-12-15	2026-12-19	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	8	2週間後		2026-12-31	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	9	1か月後	2027-01-31	2027-02-28	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	10	来月12日		2027-01-12	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	11	1/12		2027-01-12	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	12	12		AMBIGUOUS	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	13	12日		2027-01-12	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	14	来週		AMBIGUOUS	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	15	次の金曜		AMBIGUOUS	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	16	来週の金曜		2026-12-25	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	17	金曜		2026-12-18	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	18	月末		2026-12-31	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	19	来月末		2027-01-31	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	20	今週末		AMBIGUOUS	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	21	再来週		AMBIGUOUS	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	22	2026-12-25		2026-12-25	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	23	２０２６／１２／２５		2026-12-25	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	24	20261225		2026-12-25	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	25	2026年12月25日		2026-12-25	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	26	25日に		2026-12-25	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	27	2月30日		REJECT	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	28	2026-02-30		REJECT	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	29	あすた		NO_PARSE_OR_SUGGEST	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	30	昨日		2026-12-16	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	31	令和8年12月25日		2026-12-25	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	32	今週中		AMBIGUOUS	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	33	12/25 15時		2026-12-25	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	34	来年1月		AMBIGUOUS	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	35	3営業日後		AMBIGUOUS	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_py	1	明日		2026-12-18	NULL		null			
+rec_py	2	あした		2026-12-18	NULL		null			
+rec_py	3	明後日		2026-12-19	NULL		null			
+rec_py	4	一昨日		2026-12-15	NULL		null			
+rec_py	5	3日後		2026-12-20	NULL		null			
+rec_py	6	三日後		2026-12-20	NULL		null			
+rec_py	7	4日遅れ	2026-12-15	2026-12-19	NULL		null			
+rec_py	8	2週間後		2026-12-31	NULL		null			
+rec_py	9	1か月後	2027-01-31	2027-02-28	NULL		null			
+rec_py	10	来月12日		2027-01-12	NULL		null			
+rec_py	11	1/12		2027-01-12	MULTI+		multi	2026-01-12 | 2027-01-12	1/12	
+rec_py	12	12		AMBIGUOUS	NULL		null			
+rec_py	13	12日		2027-01-12	NULL		null			
+rec_py	14	来週		AMBIGUOUS	NULL		null			
+rec_py	15	次の金曜		AMBIGUOUS	NULL		null			
+rec_py	16	来週の金曜		2026-12-25	NULL		null			
+rec_py	17	金曜		2026-12-18	NULL		null			
+rec_py	18	月末		2026-12-31	NULL		null			
+rec_py	19	来月末		2027-01-31	NULL		null			
+rec_py	20	今週末		AMBIGUOUS	NULL		null			
+rec_py	21	再来週		AMBIGUOUS	NULL		null			
+rec_py	22	2026-12-25		2026-12-25	OK		single	2026-12-25	2026-12-25	
+rec_py	23	２０２６／１２／２５		2026-12-25	OK		single	2026-12-25	2026/12/25	
+rec_py	24	20261225		2026-12-25	NULL		null			
+rec_py	25	2026年12月25日		2026-12-25	NULL		null			
+rec_py	26	25日に		2026-12-25	NULL		null			
+rec_py	27	2月30日		REJECT	NULL		null			
+rec_py	28	2026-02-30		REJECT	NULL		null		2026-02-30	読んだが日付にならない: 2026-02-30 ['not resolved']
+rec_py	29	あすた		NO_PARSE_OR_SUGGEST	NULL		null			
+rec_py	30	昨日		2026-12-16	NULL		null			
+rec_py	31	令和8年12月25日		2026-12-25	NULL		null			
+rec_py	32	今週中		AMBIGUOUS	NULL		null			
+rec_py	33	12/25 15時		2026-12-25	MULTI+	部分一致	multi	2025-12-25 | 2026-12-25	12/25	
+rec_py	34	来年1月		AMBIGUOUS	NULL		null			
+rec_py	35	3営業日後		AMBIGUOUS	NULL		null			
+whichtime	1	明日		2026-12-18	OK		single	2026-12-18	明日	
+whichtime	2	あした		2026-12-18	OK		single	2026-12-18	あした	
+whichtime	3	明後日		2026-12-19	OK		single	2026-12-19	明後日	
+whichtime	4	一昨日		2026-12-15	OK		single	2026-12-15	一昨日	
+whichtime	5	3日後		2026-12-20	NULL		null			
+whichtime	6	三日後		2026-12-20	OK		single	2026-12-20	三日後	
+whichtime	7	4日遅れ	2026-12-15	2026-12-19	NULL		null			
+whichtime	8	2週間後		2026-12-31	NULL		null			
+whichtime	9	1か月後	2027-01-31	2027-02-28	MIS		single	2027-01-31	1か月後	
+whichtime	10	来月12日		2027-01-12	NULL		null			
+whichtime	11	1/12		2027-01-12	MIS		single	2026-01-12	1/12	
+whichtime	12	12		AMBIGUOUS	NULL		null			
+whichtime	13	12日		2027-01-12	NULL		null			
+whichtime	14	来週		AMBIGUOUS	NULL		null			
+whichtime	15	次の金曜		AMBIGUOUS	MIS		single	2026-12-18	次の金曜	
+whichtime	16	来週の金曜		2026-12-25	MIS		single	2026-12-18	来週の金曜	
+whichtime	17	金曜		2026-12-18	OK		single	2026-12-18	金曜	
+whichtime	18	月末		2026-12-31	NULL		null			
+whichtime	19	来月末		2027-01-31	NULL		null			
+whichtime	20	今週末		AMBIGUOUS	NULL		null			
+whichtime	21	再来週		AMBIGUOUS	NULL		null			
+whichtime	22	2026-12-25		2026-12-25	OK		single	2026-12-25	2026-12-25	
+whichtime	23	２０２６／１２／２５		2026-12-25	NULL		null			
+whichtime	24	20261225		2026-12-25	NULL		null			
+whichtime	25	2026年12月25日		2026-12-25	OK		single	2026-12-25	2026年12月25日	
+whichtime	26	25日に		2026-12-25	NULL		null			
+whichtime	27	2月30日		REJECT	NULL		null			
+whichtime	28	2026-02-30		REJECT	NULL		null			
+whichtime	29	あすた		NO_PARSE_OR_SUGGEST	MIS	部分一致	single	2026-12-18	あす	
+whichtime	30	昨日		2026-12-16	OK		single	2026-12-16	昨日	
+whichtime	31	令和8年12月25日		2026-12-25	OK		single	2026-12-25	令和8年12月25日	
+whichtime	32	今週中		AMBIGUOUS	NULL		null			
+whichtime	33	12/25 15時		2026-12-25	OK		single	2026-12-25	12/25 15時	
+whichtime	34	来年1月		AMBIGUOUS	NULL		null			
+whichtime	35	3営業日後		AMBIGUOUS	NULL		null			
+rosetta	1	明日		2026-12-18	OK		single	2026-12-18	明日	
+rosetta	2	あした		2026-12-18	OK		single	2026-12-18	あした	
+rosetta	3	明後日		2026-12-19	OK		single	2026-12-19	明後日	
+rosetta	4	一昨日		2026-12-15	OK		single	2026-12-15	一昨日	
+rosetta	5	3日後		2026-12-20	OK		single	2026-12-20	3日後	
+rosetta	6	三日後		2026-12-20	OK		single	2026-12-20	三日後	
+rosetta	7	4日遅れ	2026-12-15	2026-12-19	NULL		null			
+rosetta	8	2週間後		2026-12-31	OK		single	2026-12-31	2週間後	
+rosetta	9	1か月後	2027-01-31	2027-02-28	MIS		single	2027-03-02	1か月後	
+rosetta	10	来月12日		2027-01-12	MIS		single	2026-12-18	来月12日	
+rosetta	11	1/12		2027-01-12	MIS		single	0001-12-01	1/12	
+rosetta	12	12		AMBIGUOUS	MIS		single	1970-01-01	12	
+rosetta	13	12日		2027-01-12	NULL		null			
+rosetta	14	来週		AMBIGUOUS	MIS		single	2026-12-24	来週	
+rosetta	15	次の金曜		AMBIGUOUS	NULL		null			
+rosetta	16	来週の金曜		2026-12-25	MIS		single	2026-12-24	来週の金曜	
+rosetta	17	金曜		2026-12-18	NULL		null			
+rosetta	18	月末		2026-12-31	NULL		null			
+rosetta	19	来月末		2027-01-31	NULL		null			
+rosetta	20	今週末		AMBIGUOUS	MIS		single	2026-12-17	今週末	
+rosetta	21	再来週		AMBIGUOUS	MIS		single	2026-12-24	再来週	
+rosetta	22	2026-12-25		2026-12-25	OK		single	2026-12-25	2026-12-25	
+rosetta	23	２０２６／１２／２５		2026-12-25	NULL		null			
+rosetta	24	20261225		2026-12-25	MIS		single	1970-08-23	20261225	
+rosetta	25	2026年12月25日		2026-12-25	OK		single	2026-12-25	2026年12月25日	
+rosetta	26	25日に		2026-12-25	NULL		null			
+rosetta	27	2月30日		REJECT	NULL		null			
+rosetta	28	2026-02-30		REJECT	NULL		null			
+rosetta	29	あすた		NO_PARSE_OR_SUGGEST	NULL		null			
+rosetta	30	昨日		2026-12-16	OK		single	2026-12-16	昨日	
+rosetta	31	令和8年12月25日		2026-12-25	MIS		single	2026-02-08	令和8年12月25日	
+rosetta	32	今週中		AMBIGUOUS	MIS		single	2026-12-17	今週中	
+rosetta	33	12/25 15時		2026-12-25	NULL		null			
+rosetta	34	来年1月		AMBIGUOUS	MIS		single	2027-12-17	来年1月	
+rosetta	35	3営業日後		AMBIGUOUS	NULL		null			
+jatimex	1	明日		2026-12-18	OK		single	2026-12-18	明日	
+jatimex	2	あした		2026-12-18	NULL		null			
+jatimex	3	明後日		2026-12-19	OK		single	2026-12-19	明後日	
+jatimex	4	一昨日		2026-12-15	OK		single	2026-12-15	一昨日	
+jatimex	5	3日後		2026-12-20	OK		single	2026-12-20	3日後	
+jatimex	6	三日後		2026-12-20	OK	部分一致	single	2026-12-20	3日後	
+jatimex	7	4日遅れ	2026-12-15	2026-12-19	MIS	部分一致	single	2026-12-04	4日	
+jatimex	8	2週間後		2026-12-31	OK		single	2026-12-31	2週間後	
+jatimex	9	1か月後	2027-01-31	2027-02-28	OK		single	2027-02-28	1か月後	
+jatimex	10	来月12日		2027-01-12	MIS	部分一致	single	2027-01-17	来月	タグ分割2: 来月[DURATION] + 12日[DATE]
+jatimex	11	1/12		2027-01-12	MIS		single	2026-01-12	1/12	
+jatimex	12	12		AMBIGUOUS	NULL		null			
+jatimex	13	12日		2027-01-12	MIS		single	2026-12-12	12日	
+jatimex	14	来週		AMBIGUOUS	MIS		single	2026-12-24	来週	
+jatimex	15	次の金曜		AMBIGUOUS	NULL		null		金曜	日付に解決しない(XXXX-WXX-5) 
+jatimex	16	来週の金曜		2026-12-25	MIS	部分一致	single	2026-12-24	来週	タグ分割2: 来週[DURATION] + 金曜[DATE]
+jatimex	17	金曜		2026-12-18	NULL		null		金曜	日付に解決しない(XXXX-WXX-5) 
+jatimex	18	月末		2026-12-31	NULL		null			
+jatimex	19	来月末		2027-01-31	MIS	部分一致	single	2027-01-17	来月	
+jatimex	20	今週末		AMBIGUOUS	MIS	部分一致	single	2026-12-17	今週	
+jatimex	21	再来週		AMBIGUOUS	MIS		single	2026-12-31	再来週	
+jatimex	22	2026-12-25		2026-12-25	OK		single	2026-12-25	2026-12-25	
+jatimex	23	２０２６／１２／２５		2026-12-25	NULL		null			
+jatimex	24	20261225		2026-12-25	NULL		null			
+jatimex	25	2026年12月25日		2026-12-25	OK		single	2026-12-25	2026年12月25日	
+jatimex	26	25日に		2026-12-25	OK		single	2026-12-25	25日	
+jatimex	27	2月30日		REJECT	NULL		error		2月30日	例外: 実在しない日付 
+jatimex	28	2026-02-30		REJECT	NULL		error		2026-02-30	例外: 実在しない日付 
+jatimex	29	あすた		NO_PARSE_OR_SUGGEST	NULL		null			
+jatimex	30	昨日		2026-12-16	OK		single	2026-12-16	昨日	
+jatimex	31	令和8年12月25日		2026-12-25	OK		single	2026-12-25	令和8年12月25日	
+jatimex	32	今週中		AMBIGUOUS	MIS	部分一致	single	2026-12-17	今週	
+jatimex	33	12/25 15時		2026-12-25	OK	部分一致	single	2026-12-25	12/25	タグ分割2: 12/25[DATE] + 15時[TIME]
+jatimex	34	来年1月		AMBIGUOUS	MIS	部分一致	single	2027-12-17	来年	タグ分割2: 来年[DURATION] + 1月[DATE]
+jatimex	35	3営業日後		AMBIGUOUS	NULL		null			
+japanese_date	1	明日		2026-12-18	OK		single	2026-12-18	明日	match=明日
+japanese_date	2	あした		2026-12-18	OK		single	2026-12-18	あした	match=あした
+japanese_date	3	明後日		2026-12-19	OK		single	2026-12-19	明後日	match=明後日
+japanese_date	4	一昨日		2026-12-15	OK		single	2026-12-15	一昨日	match=一昨日
+japanese_date	5	3日後		2026-12-20	OK		single	2026-12-20	3日後	match=3日後
+japanese_date	6	三日後		2026-12-20	OK		single	2026-12-20	三日後	match=三日後
+japanese_date	7	4日遅れ	2026-12-15	2026-12-19	NULL		null			
+japanese_date	8	2週間後		2026-12-31	NULL		null			
+japanese_date	9	1か月後	2027-01-31	2027-02-28	NULL		null			
+japanese_date	10	来月12日		2027-01-12	OK		single	2027-01-12	来月12日	match=来月12日
+japanese_date	11	1/12		2027-01-12	MIS		single	2026-01-12	1/12	match=1/12
+japanese_date	12	12		AMBIGUOUS	NULL		null			
+japanese_date	13	12日		2027-01-12	NULL		null			
+japanese_date	14	来週		AMBIGUOUS	NULL		null			
+japanese_date	15	次の金曜		AMBIGUOUS	MIS	部分一致	single	2026-12-18	金曜	match=金曜
+japanese_date	16	来週の金曜		2026-12-25	OK		single	2026-12-25	来週の金曜	match=来週の金曜
+japanese_date	17	金曜		2026-12-18	OK		single	2026-12-18	金曜	match=金曜
+japanese_date	18	月末		2026-12-31	NULL		null			
+japanese_date	19	来月末		2027-01-31	NULL		null			
+japanese_date	20	今週末		AMBIGUOUS	NULL		null			
+japanese_date	21	再来週		AMBIGUOUS	NULL		null			
+japanese_date	22	2026-12-25		2026-12-25	OK		single	2026-12-25	2026-12-25	match=2026-12-25
+japanese_date	23	２０２６／１２／２５		2026-12-25	NULL		null			
+japanese_date	24	20261225		2026-12-25	NULL		null			
+japanese_date	25	2026年12月25日		2026-12-25	OK		single	2026-12-25	2026年12月25日	match=2026年12月25日
+japanese_date	26	25日に		2026-12-25	NULL		null			
+japanese_date	27	2月30日		REJECT	MIS		single	2026-03-02	2月30日	match=2月30日
+japanese_date	28	2026-02-30		REJECT	MIS		single	2026-03-02	2026-02-30	match=2026-02-30
+japanese_date	29	あすた		NO_PARSE_OR_SUGGEST	MIS	部分一致	single	2026-12-18	あす	match=あす
+japanese_date	30	昨日		2026-12-16	OK		single	2026-12-16	昨日	match=昨日
+japanese_date	31	令和8年12月25日		2026-12-25	OK	部分一致	single	2026-12-25	12月25日	match=12月25日
+japanese_date	32	今週中		AMBIGUOUS	NULL		null			
+japanese_date	33	12/25 15時		2026-12-25	OK		single	2026-12-25	12/2515時	match=12/25+15時
+japanese_date	34	来年1月		AMBIGUOUS	MIS	部分一致	single	2027-12-17	来年	match=来年
+japanese_date	35	3営業日後		AMBIGUOUS	NULL		null			
+rec_zh	1	明日		2026-12-18	OK		single	2026-12-18	明日	
+rec_zh	2	あした		2026-12-18	NULL		null			
+rec_zh	3	明後日		2026-12-19	NULL		null			
+rec_zh	4	一昨日		2026-12-15	MIS	部分一致	single	2026-12-16	昨日	
+rec_zh	5	3日後		2026-12-20	NULL		null		3日後	読んだが日付にならない: 3日後 [None, None]
+rec_zh	6	三日後		2026-12-20	NULL		null		三日後	読んだが日付にならない: 三日後 [None, None]
+rec_zh	7	4日遅れ	2026-12-15	2026-12-19	MULTI-	部分一致	multi	2026-12-04 | 2027-01-04	4日	
+rec_zh	8	2週間後		2026-12-31	NULL		null		2週	読んだが日付にならない: 2週 ['1209600']
+rec_zh	9	1か月後	2027-01-31	2027-02-28	NULL		null			
+rec_zh	10	来月12日		2027-01-12	MULTI+	部分一致	multi	2026-12-12 | 2027-01-12	12日	
+rec_zh	11	1/12		2027-01-12	MULTI+		multi	2026-01-12 | 2027-01-12	1/12	
+rec_zh	12	12		AMBIGUOUS	NULL		null			
+rec_zh	13	12日		2027-01-12	MULTI+		multi	2026-12-12 | 2027-01-12	12日	
+rec_zh	14	来週		AMBIGUOUS	NULL		null			
+rec_zh	15	次の金曜		AMBIGUOUS	NULL		null			
+rec_zh	16	来週の金曜		2026-12-25	NULL		null			
+rec_zh	17	金曜		2026-12-18	NULL		null			
+rec_zh	18	月末		2026-12-31	NULL		null			
+rec_zh	19	来月末		2027-01-31	NULL		null			
+rec_zh	20	今週末		AMBIGUOUS	NULL		null			
+rec_zh	21	再来週		AMBIGUOUS	NULL		null			
+rec_zh	22	2026-12-25		2026-12-25	OK		single	2026-12-25	2026-12-25	
+rec_zh	23	２０２６／１２／２５		2026-12-25	OK		single	2026-12-25	2026/12/25	
+rec_zh	24	20261225		2026-12-25	NULL		null			
+rec_zh	25	2026年12月25日		2026-12-25	OK		single	2026-12-25	2026年12月25日	
+rec_zh	26	25日に		2026-12-25	MULTI+		multi	2026-11-25 | 2026-12-25	25日	
+rec_zh	27	2月30日		REJECT	NULL		null		2月30日	読んだが日付にならない: 2月30日 ['not resolved']
+rec_zh	28	2026-02-30		REJECT	NULL		null		2026-02-30	読んだが日付にならない: 2026-02-30 ['not resolved']
+rec_zh	29	あすた		NO_PARSE_OR_SUGGEST	NULL		null			
+rec_zh	30	昨日		2026-12-16	OK		single	2026-12-16	昨日	
+rec_zh	31	令和8年12月25日		2026-12-25	NULL		null		8年	読んだが日付にならない: 8年 ['252288000']結果2件
+rec_zh	32	今週中		AMBIGUOUS	NULL		null			
+rec_zh	33	12/25 15時		2026-12-25	MULTI+	部分一致	multi	2025-12-25 | 2026-12-25	12/25	
+rec_zh	34	来年1月		AMBIGUOUS	NULL		null		1月	読んだが日付にならない: 1月 [None, None]
+rec_zh	35	3営業日後		AMBIGUOUS	NULL		null			

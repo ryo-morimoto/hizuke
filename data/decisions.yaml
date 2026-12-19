@@ -1,0 +1,284 @@
+# 振る舞いで決まったこと（正本）。
+# 1 項目に 1 つの決定。area で引ける。status: decided | provisional | open
+# layer: core = 読み方、ui = 入力欄の振る舞い（どちらも実装はこのリポジトリに無い）
+schema: 1
+decisions:
+  # ── 入力の型 ──
+  - id: D-001
+    area: input-model
+    status: decided
+    date: 2026-12-17
+    decision: 日付の入力は、打った文字から読み取った日付を候補リストで出す形にする
+    layer: ui
+  - id: D-002
+    area: input-model
+    status: decided
+    date: 2026-12-17
+    decision: 相対の言い方は日本語で読む（明日・来週・4日遅れ）
+    layer: core
+  - id: D-003
+    area: base-date
+    status: decided
+    date: 2026-12-17
+    decision: 相対の基準日は、初めて入れるとき今日
+    layer: core
+  - id: D-004
+    area: base-date
+    status: decided
+    date: 2026-12-17
+    decision: 相対の基準日は、入れ直すとき設定してある日付（差分の言い方だけ。暦の言い方は今日から）
+    layer: core
+  - id: D-005
+    area: calendar
+    status: decided
+    date: 2026-12-17
+    decision: カレンダーでの入力は、候補リストの中の 1 行として置く
+    layer: ui
+
+  # ── 表示モード ──
+  - id: D-010
+    area: mode
+    status: decided
+    date: 2026-12-17
+    decision: 候補リストの表示は 2 つのモードに分ける。即時モード（フォーカスですぐ出す）と起動モード（特定の操作で出す）
+    rationale: 表のセルで日付を入れるとき、表の高速な入力（Tab・Enter で次々に移る）の邪魔をしない
+    layer: ui
+  - id: D-011
+    area: mode
+    status: decided
+    date: 2026-12-17
+    decision: モードの実現方法（部品を分けるか、設定で切り替えるか）は問わない
+    layer: ui
+  - id: D-012
+    area: mode
+    status: decided
+    date: 2026-12-18
+    decision: 起動モードの起動の操作は、文字を打ち始めることと space
+    layer: ui
+  - id: D-013
+    area: mode
+    status: decided
+    date: 2026-12-19
+    decision: space で候補リストを開いたとき、空白を入力に入れない
+    layer: ui
+  - id: D-014
+    area: mode
+    status: provisional
+    date: 2026-12-19
+    decision: 起動モードのヒント（起動の操作の案内）は出さない
+    revisit: 操作の数と時間の測定で見直す
+    layer: ui
+
+  # ── 読み方 ──
+  - id: D-020
+    area: reading
+    status: decided
+    date: 2026-12-18
+    decision: 年を省いた入力（1/12）は、今年と次に来る日の両方を候補に出し、先頭は次に来る日
+    layer: core
+  - id: D-021
+    area: reading
+    status: decided
+    date: 2026-12-19
+    decision: 数字だけの入力（12）は、次に来るその日（月日）と N 日後の両方を候補に出す。先頭は月日
+    layer: core
+  - id: D-022
+    area: reading
+    status: decided
+    date: 2026-12-19
+    decision: 読みが割れる言い方は、規則で 1 つ読み、別の読みも候補に並べる
+    layer: core
+  - id: D-023
+    area: reading
+    status: decided
+    date: 2026-12-19
+    decision: 「来週」の先頭は翌週の月曜、次が 7 日後
+    rationale: ISO 8601・JIS X 0301（月曜始まり）。Todoist の規則
+    layer: core
+  - id: D-024
+    area: reading
+    status: decided
+    date: 2026-12-19
+    decision: 「次の金曜」の先頭は翌週の金曜、次が次に来る金曜。同じ日なら 1 行にまとめる
+    rationale: chrono-node・Todoist の規則
+    layer: core
+  - id: D-025
+    area: reading
+    status: decided
+    date: 2026-12-19
+    decision: 「1か月後」が存在しない日になるときは月末に寄せ、候補に寄せたことを出す
+    rationale: 黙って誤った日付を返さない
+    layer: core
+  - id: D-026
+    area: reading
+    status: decided
+    date: 2026-12-19
+    decision: 存在しない日付（2月30日）は補正せず拒否する
+    layer: core
+  - id: D-027
+    area: reading
+    status: decided
+    date: 2026-12-19
+    decision: 読む規則は自作する。chrono-node・Duckling・Recognizers-Text は設計と語彙の参考にだけ使い、依存に入れない
+    layer: core
+
+  # ── 近い候補（もしかして） ──
+  - id: D-030
+    area: fuzzy
+    status: decided
+    date: 2026-12-19
+    decision: 読めない入力のときは、近い候補を出す
+    layer: core
+  - id: D-031
+    area: fuzzy
+    status: decided
+    date: 2026-12-19
+    decision: 近い候補は、ひらがなに揃えた読みで比べる
+    rationale: 漢字の 1 文字違いで意味が逆になる語がある（明日・昨日、来週・先週、N日前・N日後）
+    layer: core
+  - id: D-032
+    area: fuzzy
+    status: decided
+    date: 2026-12-19
+    decision: 近い候補は、数字の部分を直さない
+    rationale: 3日後 を 4日後 に直すと別の日付になる
+    layer: core
+
+  # ── 選択中（Enter で入る候補） ──
+  - id: D-040
+    area: selection
+    status: decided
+    date: 2026-12-19
+    decision: 先頭の候補は、読みが 1 つのときだけ選択中にする
+    layer: core
+  - id: D-041
+    area: selection
+    status: decided
+    date: 2026-12-19
+    decision: 読みが割れるとき（数字だけ・来週・次の金曜）・近い候補・決まった候補は、どれも選択中にしない
+    layer: core
+  - id: D-042
+    area: selection
+    status: decided
+    date: 2026-12-19
+    decision: 年を省いた入力（1/12）は、次に来る日を選択中にする
+    rationale: 予定変更で多い入力の手数を増やさない
+    layer: core
+
+  # ── 確定・離脱 ──
+  - id: D-050
+    area: commit
+    status: decided
+    date: 2026-12-19
+    decision: 候補を Enter で確定したら、表では下の行へ移る（表の今の Enter と揃える）
+    layer: ui
+  - id: D-051
+    area: commit
+    status: decided
+    date: 2026-12-19
+    decision: 選択中の候補が無いときの表の Enter は、下の行へ移り、打った文字を赤字で残す
+    layer: ui
+  - id: D-052
+    area: commit
+    status: decided
+    date: 2026-12-19
+    decision: 選択中の候補が無いときの即時モードの Enter は、欄に留まり、↓ で選ぶよう伝える
+    layer: ui
+  - id: D-053
+    area: commit
+    status: decided
+    date: 2026-12-19
+    decision: フォーカスが外れたとき、一意に読めるときだけ値を入れる。読めなければ打った文字を赤字で残す
+    layer: ui
+  - id: D-054
+    area: commit
+    status: decided
+    date: 2026-12-19
+    decision: 確定したあとは、何も出さない
+    layer: ui
+
+  # ── キー ──
+  - id: D-060
+    area: keys
+    status: decided
+    date: 2026-12-19
+    decision: 変換中（IME）の Enter・Esc は、変換のためだけに使う
+    layer: ui
+  - id: D-061
+    area: keys
+    status: decided
+    date: 2026-12-19
+    decision: 候補リストが開いている間の ↑↓ は候補の選択を動かし、端で止まる
+    layer: ui
+  - id: D-062
+    area: keys
+    status: decided
+    date: 2026-12-19
+    decision: 候補リストが開いている間の Alt+↑↓ は、候補リストを閉じてホスト（表）へ渡す
+    rationale: 表の行の入れ替えを奪わない。APG の任意キー（Alt+↓ で開く）からの意図した逸脱
+    layer: ui
+  - id: D-063
+    area: keys
+    status: decided
+    date: 2026-12-20
+    decision: 候補は Alt（Mac は ⌥）＋ 数字の 1 打で選べる。上から 1〜9。入れたあとは欄に留まる
+    rationale: 数字だけにすると 12・1/12 を打つ最初の 1 文字で選んでしまう
+    layer: ui
+  - id: D-064
+    area: keys
+    status: decided
+    date: 2026-12-20
+    decision: 候補の右端にキーの印（Alt+1・⌥1）を小さく出す
+    layer: ui
+  - id: D-065
+    area: keys
+    status: decided
+    date: 2026-12-20
+    decision: Alt＋数字は Linux の Firefox のタブ切り替えと重なるが、そのまま使う
+    rationale: Chrome・Edge・Safari・Windows と Mac の Firefox には割り当てが無い（各ブラウザの公式の一覧）
+    layer: ui
+  - id: D-066
+    area: keys
+    status: open
+    decision: 表の日付の欄で、候補リストを開くキーと閉じるキーの組み合わせ
+    layer: ui
+
+  # ── 決まった候補（何も打っていないとき） ──
+  - id: D-070
+    area: defaults
+    status: decided
+    date: 2026-12-20
+    decision: 何も打っていない・値をまだ直していないときに開くと、決まった候補を出す
+    layer: core
+  - id: D-071
+    area: defaults
+    status: decided
+    date: 2026-12-20
+    decision: 決まった候補は、今日から数えた 今日・明日・明後日・来週の月曜・1週間後・今月末。同じ日は 1 行にまとめ、選択中にしない
+    layer: core
+
+  # ── カレンダー ──
+  - id: D-080
+    area: calendar
+    status: decided
+    date: 2026-12-19
+    decision: 読めないときも、カレンダー候補を残す
+    layer: ui
+  - id: D-081
+    area: calendar
+    status: decided
+    date: 2026-12-20
+    decision: カレンダーは WAI-ARIA APG の Date Picker Dialog と同じキーで動かす（← → 日・↑ ↓ 週・Home End 週の端・Page Up Down 月・Shift+Page 年・Enter Space で入れる・Esc で何も変えずに閉じる）
+    layer: ui
+  - id: D-082
+    area: calendar
+    status: decided
+    date: 2026-12-20
+    decision: カレンダーを開いたら、フォーカスをカレンダーの中へ移す（欄の日。無ければ今日）。候補リストの間はフォーカスを文字欄に残す
+    layer: ui
+  - id: D-083
+    area: calendar
+    status: decided
+    date: 2026-12-20
+    decision: カレンダーのキーの説明（ヒント）は出さない
+    layer: ui

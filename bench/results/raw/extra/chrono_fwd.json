@@ -1,0 +1,110 @@
+[
+ {
+  "id": 101,
+  "results": [
+   {
+    "text": "令和7年12月25日",
+    "date": "2025-12-25",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Thu Dec 25 2025 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 102,
+  "results": [
+   {
+    "text": "平成31年4月30日",
+    "date": "2019-04-30",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Tue Apr 30 2019 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 103,
+  "results": [
+   {
+    "text": "令和元年5月1日",
+    "date": "2019-05-01",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Wed May 01 2019 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 104,
+  "results": [
+   {
+    "text": "明日15時",
+    "date": "2026-12-18",
+    "hasTime": true,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Fri Dec 18 2026 15:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 105,
+  "results": []
+ },
+ {
+  "id": 106,
+  "results": [
+   {
+    "text": "今日",
+    "date": "2026-12-17",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Thu Dec 17 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 107,
+  "results": []
+ },
+ {
+  "id": 108,
+  "results": []
+ },
+ {
+  "id": 109,
+  "results": []
+ },
+ {
+  "id": 110,
+  "results": [
+   {
+    "text": "12月25日",
+    "date": "2026-12-25",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": false,
+    "iso": "Fri Dec 25 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 111,
+  "results": []
+ },
+ {
+  "id": 112,
+  "results": []
+ }
+]

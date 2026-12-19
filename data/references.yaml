@@ -1,0 +1,216 @@
+# 先行研究・資料。2026-12-20 に調べた。
+# confidence: full = 本文を開いて数値まで確認 / partial = 本文を開いたが一部の数値・節が読めていない
+#             / abstract = 要旨・検索結果・二次情報のみ（引用する前に原本で確かめる）
+# use: この OSS の主張のどこに使うか（significance / evaluation / related-work / design）
+schema: 1
+references:
+  # ── 日付入力の UX ──
+  - id: census-2026
+    title: Differences in Usability Between Three Date-entry Designs
+    authors: [Rivas, Nichols, Horwitz]
+    year: 2026
+    venue: U.S. Census Bureau RSM2026-08
+    url: https://www.census.gov/library/working-papers/2026/adrm/rsm2026-08.html
+    confidence: partial
+    use: [significance, evaluation]
+    findings:
+      - 米国の非確率パネル 1,000 人（500＋500）。被験者間で文字入力（マスク付き）・ドロップダウン・カレンダー
+      - 課題 6 つに相対日付を含む（1 週間後・先週の金曜・2 つ前の月曜）
+      - 所要時間はカレンダーがドロップダウンより全課題で速く、文字入力より 5 課題で速い（p<.01）
+      - 正確さはカレンダーが文字入力より上（Task1 のみ p<.01。2 つ前の月曜は p=.06）
+      - 限界は、近い日付のみ、課題の順序が固定、平均値と SD は図のみ
+  - id: bargas-avila-2011
+    title: "Working towards Usable Forms on the World Wide Web: Optimizing Date Entry Input Fields"
+    authors: [Bargas-Avila, Brenzikofer, Tuch, Roth, Opwis]
+    year: 2011
+    venue: Advances in Human-Computer Interaction
+    doi: 10.1155/2011/202701
+    confidence: abstract
+    use: [related-work]
+    findings:
+      - オンライン実験 172 人、日付欄 6 方式。形式の要件を示した単一の文字欄は速く満足度が高い（要旨）
+  - id: siegel-tullis-2010
+    venue: Proc. HFES 54, pp.620–623
+    year: 2010
+    confidence: abstract
+    use: [related-work]
+    findings: [776 人・7 方式・生年月日。年月日を別々の文字欄にした方式が最速で満足度も高いが誤りが最多]
+  - id: romikaityte-2022
+    title: A Comparison of Date Selection Elements on Mobile Touch Devices in eCommerce Sites
+    year: 2022
+    venue: CHIRA 2022
+    url: https://www.scitepress.org/Papers/2022/115778/115778.pdf
+    confidence: partial
+    use: [evaluation]
+    findings:
+      - GOMS/KLM で 7 方式を見積もり、277 人で実測。実測は見積もりより長かった
+  - id: nngroup-date-input
+    title: Date-Input Form Fields
+    year: 2017
+    url: https://www.nngroup.com/articles/date-input/
+    confidence: full
+    use: [design]
+    findings: [近い日付はカレンダー、遠い日付は文字入力。誤りは直さず具体的に伝える。相対表現は扱っていない]
+  - id: govuk-date-input
+    title: GOV.UK Design System — Date input
+    url: https://design-system.service.gov.uk/components/date-input/
+    confidence: full
+    use: [design]
+    findings: [月名を受け入れるとエラーが大幅に減った（数値なし）。存在しない日付は must be a real date と伝える]
+  - id: datatone-2015
+    title: "DataTone: Managing Ambiguity in Natural Language Interfaces for Data Visualization"
+    authors: [Gao, Dontcheva, Adar, Liu, Karahalios]
+    year: 2015
+    venue: UIST 2015
+    url: https://www.cond.org/DataTone-cr.pdf
+    confidence: partial
+    use: [design, related-work]
+    findings: [曖昧さを候補のウィジェットで解消。16 人で正しく完了した数 5.43 対 2.00（p<0.01）]
+
+  # ── 日本語の時間表現 ──
+  - id: bccwj-timebank-2013
+    title: BCCWJ-TimeBank
+    authors: [Asahara, Yasuda, Konishi, Imada, Maekawa]
+    year: 2013
+    venue: PACLIC 27
+    url: https://aclanthology.org/Y13-1019/
+    confidence: partial
+    use: [significance]
+    findings:
+      - TIMEX3 5,537 件のうち、完全指定 30%、文脈で正規化 37%、未指定で外部情報が必要 34%
+      - 本文の総数（5,297）と表の合計（5,537）が合わない
+  - id: jarote-2026
+    title: Reproducing Omitted Temporal Expressions in Japanese News for Retrieval-Augmented Applications
+    authors: [Yasuda, Ishihara]
+    year: 2026
+    venue: EMNLP 2026 Industry (arXiv:2609.09569)
+    url: https://arxiv.org/abs/2609.09569
+    confidence: partial
+    use: [related-work]
+    findings:
+      - 範囲を与えた正規化の正解率（日経/Livedoor）。規則 jaROTE 0.971/0.943、GPT-4o 0.992/0.982、GPT-4o-mini 1.000/0.970
+      - 1 記事あたり規則 0.01–0.02 秒、LLM 1.76–5.71 秒
+      - 言語処理学会 2026 C7-9 の版（94 記事）とは数値が違う
+  - id: kubo-2024
+    title: 主観的な時間表現を含む時間区間アノテーションデータセットの構築
+    year: 2024
+    venue: 情報処理学会研究報告 NL
+    url: https://www.lsta.media.kyoto-u.ac.jp/publications/kubo-NL2024.pdf
+    confidence: partial
+    use: [related-work]
+    findings: [絶対表現の規則は F1 99.6。相対表現は絶対値推定から除外]
+  - id: kinugawa-2022
+    venue: 自然言語処理 29(2), pp.638–668
+    year: 2022
+    url: https://www.jstage.jst.go.jp/article/jnlp/29/2/29_638/_article/-char/ja
+    confidence: partial
+    use: [design]
+    findings: ["「N日」が日付か期間かの曖昧さが日本語にある"]
+
+  # ── 時間表現の正規化: 規則と LLM ──
+  - id: messy-datetimes-2026
+    title: "MESSY DATETIMES: A Benchmark for Real-World Datetime Normalization"
+    authors: [Gaere, von Wangenheim]
+    year: 2026
+    venue: arXiv:2612.09501
+    url: https://arxiv.org/abs/2612.09501
+    confidence: partial
+    use: [significance, evaluation]
+    findings:
+      - Web の非標準の日時 2,500,044 件。parsing と abstention の 2 課題。指標は Both / Silent / False rejection
+      - 規則ベースの最高は 91.4%（dateparser strict）。27 設定のうち 16 設定が 5% 超の値で誤った・作った日時を黙って返す
+      - 最良の LLM は 99.3%（Claude Haiku 5.5）。strict の規則から LLM へのカスケードは 99.1%、回送 24.1%、310 ms
+      - 日・月の順が曖昧な値で、規則ベースのどの設定も曖昧さを示さなかった
+      - 相対表現は対象外。存在しない日付の結果は報告していない
+  - id: gautam-2024
+    title: Discourse-Aware In-Context Learning for Temporal Expression Normalization
+    authors: [Gautam, Lange, Strötgen]
+    year: 2024
+    venue: NAACL 2024 short (arXiv:2404.07775)
+    url: https://aclanthology.org/2024.naacl-short.27/
+    confidence: partial
+    use: [significance]
+    findings: [TempEval3 の誤り分析で、明示 90.5%・相対 74.2%・未指定 55.6% が正解（件数から計算）]
+  - id: su-2025
+    title: A Semantic Parsing Framework for End-to-End Time Normalization
+    year: 2025
+    venue: arXiv:2507.06450
+    confidence: partial
+    use: [related-work]
+    findings: [TempEval-2013 で Claude 3.7 0.49、GPT-4.1 0.51、微調整 0.5B 0.59]
+  - id: goldstein-2026
+    title: Temporal Expression Recognition in Legal Transcripts
+    year: 2026
+    venue: LREC 2026
+    confidence: partial
+    use: [related-work]
+    findings: [HeidelTime .56・SUTime .62・Claude Sonnet 4.5 .63。規則と LLM の優劣はデータで逆転する]
+  - id: tide-2026
+    venue: arXiv:2608.08512
+    year: 2026
+    confidence: partial
+    use: [related-work]
+    findings: [基準日を文脈に与えないと LLM は相対日付を解けない（パラメトリック知識のみ 3.77–12.37）]
+
+  # ── decision モデル ──
+  - id: typesafe-jaggedness
+    title: TypeSafe docs — Model jaggedness (Date and time comparison)
+    url: https://docs.typesafe.ai/model-jaggedness.md
+    confidence: full
+    use: [design]
+    findings: ["日付はモデルに比べさせない。部品を Choice で読ませ、暦の計算はコードで行う。「書かれていない」の選択肢を置く"]
+  - id: typesafe-date-cookbook
+    url: https://docs.typesafe.ai/cookbooks/date_extraction_cookbook.md
+    confidence: full
+    use: [design]
+    findings: [7 個の Choice 質問で部品を読み、コードが暦を計算。信頼度 0.60 未満は人に回す。6 例のデモで精度評価ではない]
+  - id: decision-calibration-2026
+    venue: arXiv:2610.29217
+    year: 2026
+    confidence: abstract
+    use: [design]
+    findings: [人間の意見が割れる問題でも decision モデルは 1 つに確率を集中させる]
+  - id: jev-refusal-2026
+    venue: arXiv:2612.12159
+    year: 2026
+    confidence: abstract
+    use: [design]
+    findings: [Jev は誤答の 63.4% しか拒否しない（97 問の部分集合）]
+
+  # ── 測り方 ──
+  - id: kieras-klm
+    title: Using the Keystroke-Level Model to Estimate Execution Times
+    authors: [Kieras]
+    url: https://web.eecs.umich.edu/~kieras/docs/GOMS/KLM.pdf
+    confidence: full
+    use: [evaluation]
+    findings: ["K=0.28（非熟練）、P=1.1、BB=0.2、H=0.4、M=1.2"]
+  - id: soukoreff-mackenzie-2003
+    venue: CHI 2003, pp.113–120
+    year: 2003
+    confidence: abstract
+    use: [evaluation]
+    findings: [訂正された誤りと最終テキストに残った誤り（uncorrected error rate）を分ける]
+
+  # ── UI の仕様と実装 ──
+  - id: apg-combobox
+    title: WAI-ARIA APG — Combobox pattern / Editable Combobox With List Autocomplete
+    url: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
+    confidence: full
+    use: [design]
+  - id: apg-datepicker-dialog
+    title: WAI-ARIA APG — Date Picker Dialog
+    url: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/
+    confidence: full
+    use: [design]
+  - id: webkit-311717
+    title: WebKit bug 311717 — correct key event ordering with composition events
+    url: https://bugs.webkit.org/show_bug.cgi?id=311717
+    confidence: full
+    use: [design]
+    findings: [2026-04 に既定で有効化したが差し戻された。isComposing || keyCode===229 の併用が今も要る]
+  - id: chrome-ime-guide
+    url: https://developer.chrome.com/docs/modern-web-guidance/guides/forms/ime-safe-enter-submit
+    confidence: full
+    use: [design]
+    findings: [keyCode 229 の判定は Enter のゲートの下に置く（モバイルの仮想キーボードを巻き込まない）]

@@ -1,0 +1,70 @@
+# 論文査読の基準で見た、OSS としての評価と不足（2026-12-20）。
+# rating: strong / fair / weak。gap の status: open | done
+schema: 1
+claim: 日本語の相対日付を、読み違えを黙って保存させずに候補にする
+not_claimed:
+  - 速さ（KLM の見積もりでは、近い日付はカレンダーの方が速い。docs/research/evaluation.md）
+  - 日本語が読めること自体（chrono-node などが既に一部を読む）
+criteria:
+  - id: novelty
+    rating: strong
+    evidence:
+      - 8 ライブラリに同じ 35 件を通し、黙った読み違えは hizuke 0 件、他は 3〜12 件（bench/results/matrix.md）
+      - 独立に足した 12 件でも hizuke は 0 件
+      - 日本語の相対日付を候補リストで入れる headless な OSS は見つからなかった（data/libraries.yaml の ui_components）
+    gaps:
+      - { id: G-01, status: open, text: "corpus は hizuke のテスト由来で偏る。600〜1,000 件・2 人で独立にラベル付けし κ を出す" }
+  - id: significance
+    rating: fair
+    evidence:
+      - 日本語の時間表現の 34% は文脈なしに値が決まらない（bccwj-timebank-2013）
+      - 人は相対日付をカレンダーでも文字でも間違える（census-2026）
+      - 汎用パーサーの 16/27 設定が 5% 超で黙って誤る（messy-datetimes-2026）
+    gaps:
+      - { id: G-02, status: open, text: 日本語の相対日付の入力を直接測った研究は無い。最初のデータをこの OSS が出す }
+      - { id: G-03, status: open, text: 業務で実際に使われる言い回しを集めていない }
+  - id: soundness
+    rating: fair
+    evidence: [参照実装（非公開）は純関数の 4 段（正規化・規則・検証と重ね・近い候補）、テスト 61 件]
+    gaps:
+      - { id: G-10, status: open, layer: ui, text: "IME の変換中に Esc と ↑↓ がホストへ漏れる（Enter と Tab しか止めない）" }
+      - { id: G-11, status: open, layer: ui, text: "カレンダー表示中も aria-controls が描かれていない listbox を指す。aria-haspopup=dialog が無い" }
+      - { id: G-12, status: open, layer: ui, text: "欄の名前・形式のヒント（aria-describedby）・エラー文の通知（live region）を受ける口が無い" }
+      - { id: G-13, status: open, layer: ui, text: "keyCode 229 の判定が全キーに効く。Android で space が効かない恐れ（Enter のゲートの下に置く）" }
+      - { id: G-14, status: open, layer: core, text: "selected=-1 だけでは 曖昧・読めない・存在しない日 を区別できない。status を足す（docs/design/api.md）" }
+      - { id: G-15, status: open, layer: ui, text: "Safari の確定 Enter の順序の修正は差し戻された。isComposing || keyCode===229 の併用を保つ" }
+      - { id: G-16, status: open, layer: core, text: "年は 1900〜2100 に固定。今日は端末の地方時。どちらも文書に書く" }
+  - id: evaluation
+    rating: weak
+    evidence: [システム単体の比較（35＋12 件）だけ]
+    gaps:
+      - { id: G-20, status: open, text: "システム単体のベンチマークを Both / Silent / False rejection で出す（docs/research/evaluation.md の実験 1）" }
+      - { id: G-21, status: open, text: "利用者実験 n=12、3 条件をラテン方格で回す（実験 2）" }
+      - { id: G-22, status: open, text: "実機の IME（Safari 27・Chrome・Firefox・Android）の手順書と確認" }
+      - { id: G-23, status: open, text: "decision モデルの実測（API キーと、入力を外へ送る判断が要る）" }
+  - id: related-work
+    rating: strong
+    evidence: [data/libraries.yaml, data/references.yaml]
+    gaps:
+      - { id: G-30, status: open, text: "Recognizers-Text の .NET 版（日本語の DateTime を持つ唯一の版）を走らせていない" }
+      - { id: G-31, status: open, text: "Duckling を走らせていない（規則を読んだだけ）" }
+  - id: reproducibility
+    rating: fair
+    evidence: [bench/run_all.sh で台を走らせ直せる。今日は 2026-12-17 に固定]
+    gaps:
+      - { id: G-40, status: open, text: 振る舞いの Gherkin のシナリオを、そのままテストとして走らせる }
+  - id: clarity
+    rating: fair
+    evidence: [data/decisions.yaml・docs/spec/behavior.md]
+    gaps:
+      - { id: G-50, status: open, text: README に「読める入力」「読まない入力」の一覧と API の説明を書く }
+  - id: limitations
+    rating: fair
+    evidence: [負けているのは元号と時刻を含む入力だけ（bench）]
+    gaps:
+      - { id: G-60, status: open, text: "元号・時刻・営業日（3営業日後）・期間（今週中）を読むかを決める" }
+packaging:
+  - { id: P-01, status: open, text: "@hizuke/react を headless で作るか決める（reducer ＋ prop getters の案）" }
+  - { id: P-02, status: open, text: "@hizuke/resolver-systemone を作るか決める（fetch だけの案）" }
+  - { id: P-03, status: open, text: "ビルドの道具を決める（tsdown は 0.x、tsup は保守停止）。ESM only か dual か" }
+  - { id: P-04, status: open, text: "npm の trusted publishing と provenance を GitHub Actions で設定する" }

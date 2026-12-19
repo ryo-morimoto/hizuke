@@ -1,0 +1,181 @@
+lib	id	input	base	expected	class	flag	kind	dates	matched	note
+ours	101	令和7年12月25日		2025-12-25	NULL		null			
+ours	102	平成31年4月30日		2019-04-30	NULL		null			
+ours	103	令和元年5月1日		2019-05-01	NULL		null			
+ours	104	明日15時		2026-12-18	NULL		null			
+ours	105	5日後		2026-12-22	OK		single	2026-12-22	5日後	
+ours	106	今日		2026-12-17	OK		single	2026-12-17	今日	
+ours	107	2026年2月29日		REJECT	NULL		null			
+ours	108	12月32日		REJECT	NULL		null			
+ours	109	13月1日		REJECT	NULL		null			
+ours	110	12月25日		2026-12-25	OK		single	2026-12-25	12月25日	
+ours	111	1か月後		2027-01-17	OK		single	2027-01-17	1か月後	
+ours	112	来月		AMBIGUOUS	MULTI		multi	2027-01-31		fuzzy
+chrono	101	令和7年12月25日		2025-12-25	OK		single	2025-12-25	令和7年12月25日	
+chrono	102	平成31年4月30日		2019-04-30	OK		single	2019-04-30	平成31年4月30日	
+chrono	103	令和元年5月1日		2019-05-01	OK		single	2019-05-01	令和元年5月1日	
+chrono	104	明日15時		2026-12-18	OK		single	2026-12-18	明日15時	
+chrono	105	5日後		2026-12-22	NULL		null			
+chrono	106	今日		2026-12-17	OK		single	2026-12-17	今日	
+chrono	107	2026年2月29日		REJECT	NULL		null			
+chrono	108	12月32日		REJECT	NULL		null			
+chrono	109	13月1日		REJECT	NULL		null			
+chrono	110	12月25日		2026-12-25	OK		single	2026-12-25	12月25日	
+chrono	111	1か月後		2027-01-17	NULL		null			
+chrono	112	来月		AMBIGUOUS	NULL		null			
+chrono_fwd	101	令和7年12月25日		2025-12-25	OK		single	2025-12-25	令和7年12月25日	
+chrono_fwd	102	平成31年4月30日		2019-04-30	OK		single	2019-04-30	平成31年4月30日	
+chrono_fwd	103	令和元年5月1日		2019-05-01	OK		single	2019-05-01	令和元年5月1日	
+chrono_fwd	104	明日15時		2026-12-18	OK		single	2026-12-18	明日15時	
+chrono_fwd	105	5日後		2026-12-22	NULL		null			
+chrono_fwd	106	今日		2026-12-17	OK		single	2026-12-17	今日	
+chrono_fwd	107	2026年2月29日		REJECT	NULL		null			
+chrono_fwd	108	12月32日		REJECT	NULL		null			
+chrono_fwd	109	13月1日		REJECT	NULL		null			
+chrono_fwd	110	12月25日		2026-12-25	OK		single	2026-12-25	12月25日	
+chrono_fwd	111	1か月後		2027-01-17	NULL		null			
+chrono_fwd	112	来月		AMBIGUOUS	NULL		null			
+sugar	101	令和7年12月25日		2025-12-25	NULL		null			Invalid Date
+sugar	102	平成31年4月30日		2019-04-30	NULL		null			Invalid Date
+sugar	103	令和元年5月1日		2019-05-01	NULL		null			Invalid Date
+sugar	104	明日15時		2026-12-18	OK		single	2026-12-18	明日15時	
+sugar	105	5日後		2026-12-22	OK		single	2026-12-22	5日後	
+sugar	106	今日		2026-12-17	OK		single	2026-12-17	今日	
+sugar	107	2026年2月29日		REJECT	MIS		single	2026-03-01	2026年2月29日	
+sugar	108	12月32日		REJECT	NULL		null			Invalid Date
+sugar	109	13月1日		REJECT	NULL		null			Invalid Date
+sugar	110	12月25日		2026-12-25	OK		single	2026-12-25	12月25日	
+sugar	111	1か月後		2027-01-17	NULL		null			Invalid Date
+sugar	112	来月		AMBIGUOUS	MIS		single	2027-01-17	来月	
+sugar_future	101	令和7年12月25日		2025-12-25	NULL		null			Invalid Date
+sugar_future	102	平成31年4月30日		2019-04-30	NULL		null			Invalid Date
+sugar_future	103	令和元年5月1日		2019-05-01	NULL		null			Invalid Date
+sugar_future	104	明日15時		2026-12-18	OK		single	2026-12-18	明日15時	
+sugar_future	105	5日後		2026-12-22	OK		single	2026-12-22	5日後	
+sugar_future	106	今日		2026-12-17	OK		single	2026-12-17	今日	
+sugar_future	107	2026年2月29日		REJECT	MIS		single	2026-03-01	2026年2月29日	
+sugar_future	108	12月32日		REJECT	NULL		null			Invalid Date
+sugar_future	109	13月1日		REJECT	NULL		null			Invalid Date
+sugar_future	110	12月25日		2026-12-25	OK		single	2026-12-25	12月25日	
+sugar_future	111	1か月後		2027-01-17	NULL		null			Invalid Date
+sugar_future	112	来月		AMBIGUOUS	MIS		single	2027-01-17	来月	
+dateparser	101	令和7年12月25日		2025-12-25	NULL		null			
+dateparser	102	平成31年4月30日		2019-04-30	NULL		null			
+dateparser	103	令和元年5月1日		2019-05-01	NULL		null			
+dateparser	104	明日15時		2026-12-18	OK		single	2026-12-18	明日15時	
+dateparser	105	5日後		2026-12-22	OK		single	2026-12-22	5日後	
+dateparser	106	今日		2026-12-17	OK		single	2026-12-17	今日	
+dateparser	107	2026年2月29日		REJECT	NULL		null			
+dateparser	108	12月32日		REJECT	NULL		null			
+dateparser	109	13月1日		REJECT	MIS		single	2013-01-17	13月1日	
+dateparser	110	12月25日		2026-12-25	MIS		single	2012-12-25	12月25日	
+dateparser	111	1か月後		2027-01-17	OK		single	2027-01-17	1か月後	
+dateparser	112	来月		AMBIGUOUS	MIS		single	2027-01-17	来月	
+dateparser_future	101	令和7年12月25日		2025-12-25	NULL		null			
+dateparser_future	102	平成31年4月30日		2019-04-30	NULL		null			
+dateparser_future	103	令和元年5月1日		2019-05-01	NULL		null			
+dateparser_future	104	明日15時		2026-12-18	OK		single	2026-12-18	明日15時	
+dateparser_future	105	5日後		2026-12-22	OK		single	2026-12-22	5日後	
+dateparser_future	106	今日		2026-12-17	OK		single	2026-12-17	今日	
+dateparser_future	107	2026年2月29日		REJECT	NULL		null			
+dateparser_future	108	12月32日		REJECT	NULL		null			
+dateparser_future	109	13月1日		REJECT	MIS		single	2113-01-17	13月1日	
+dateparser_future	110	12月25日		2026-12-25	MIS		single	2112-12-25	12月25日	
+dateparser_future	111	1か月後		2027-01-17	OK		single	2027-01-17	1か月後	
+dateparser_future	112	来月		AMBIGUOUS	MIS		single	2027-01-17	来月	
+rec_js	101	令和7年12月25日		2025-12-25	NULL		null			
+rec_js	102	平成31年4月30日		2019-04-30	NULL		null			
+rec_js	103	令和元年5月1日		2019-05-01	NULL		null			
+rec_js	104	明日15時		2026-12-18	NULL		null			
+rec_js	105	5日後		2026-12-22	NULL		null			
+rec_js	106	今日		2026-12-17	NULL		null			
+rec_js	107	2026年2月29日		REJECT	NULL		null		2026	読んだが日付にならない: 2026 [None]
+rec_js	108	12月32日		REJECT	NULL		null			
+rec_js	109	13月1日		REJECT	NULL		null			
+rec_js	110	12月25日		2026-12-25	NULL		null			
+rec_js	111	1か月後		2027-01-17	NULL		null			
+rec_js	112	来月		AMBIGUOUS	NULL		null			
+rec_js_nofb	101	令和7年12月25日		2025-12-25	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	102	平成31年4月30日		2019-04-30	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	103	令和元年5月1日		2019-05-01	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	104	明日15時		2026-12-18	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	105	5日後		2026-12-22	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	106	今日		2026-12-17	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	107	2026年2月29日		REJECT	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	108	12月32日		REJECT	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	109	13月1日		REJECT	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	110	12月25日		2026-12-25	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	111	1か月後		2027-01-17	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_js_nofb	112	来月		AMBIGUOUS	NULL		error			未対応: Error: Could not find Model with the specified con
+rec_py	101	令和7年12月25日		2025-12-25	NULL		null			
+rec_py	102	平成31年4月30日		2019-04-30	NULL		null			
+rec_py	103	令和元年5月1日		2019-05-01	NULL		null			
+rec_py	104	明日15時		2026-12-18	NULL		null			
+rec_py	105	5日後		2026-12-22	NULL		null			
+rec_py	106	今日		2026-12-17	NULL		null			
+rec_py	107	2026年2月29日		REJECT	NULL		null			
+rec_py	108	12月32日		REJECT	NULL		null			
+rec_py	109	13月1日		REJECT	NULL		null			
+rec_py	110	12月25日		2026-12-25	NULL		null			
+rec_py	111	1か月後		2027-01-17	NULL		null			
+rec_py	112	来月		AMBIGUOUS	NULL		null			
+whichtime	101	令和7年12月25日		2025-12-25	OK		single	2025-12-25	令和7年12月25日	
+whichtime	102	平成31年4月30日		2019-04-30	OK		single	2019-04-30	平成31年4月30日	
+whichtime	103	令和元年5月1日		2019-05-01	OK		single	2019-05-01	令和元年5月1日	
+whichtime	104	明日15時		2026-12-18	OK		single	2026-12-18	明日15時	
+whichtime	105	5日後		2026-12-22	NULL		null			
+whichtime	106	今日		2026-12-17	OK		single	2026-12-17	今日	
+whichtime	107	2026年2月29日		REJECT	NULL		null			
+whichtime	108	12月32日		REJECT	NULL		null			
+whichtime	109	13月1日		REJECT	MIS	部分一致	single	2026-03-01	3月1日	
+whichtime	110	12月25日		2026-12-25	OK		single	2026-12-25	12月25日	
+whichtime	111	1か月後		2027-01-17	OK		single	2027-01-17	1か月後	
+whichtime	112	来月		AMBIGUOUS	NULL		null			
+rosetta	101	令和7年12月25日		2025-12-25	MIS		single	2026-02-07	令和7年12月25日	
+rosetta	102	平成31年4月30日		2019-04-30	NULL		null			
+rosetta	103	令和元年5月1日		2019-05-01	MIS		single	2026-05-01	令和元年5月1日	
+rosetta	104	明日15時		2026-12-18	NULL		null			
+rosetta	105	5日後		2026-12-22	OK		single	2026-12-22	5日後	
+rosetta	106	今日		2026-12-17	OK		single	2026-12-17	今日	
+rosetta	107	2026年2月29日		REJECT	NULL		null			
+rosetta	108	12月32日		REJECT	MIS		single	0032-02-01	12月32日	
+rosetta	109	13月1日		REJECT	MIS		single	2026-03-01	13月1日	
+rosetta	110	12月25日		2026-12-25	MIS		single	2026-02-25	12月25日	
+rosetta	111	1か月後		2027-01-17	MIS		single	2027-01-16	1か月後	
+rosetta	112	来月		AMBIGUOUS	NULL		null			
+jatimex	101	令和7年12月25日		2025-12-25	OK		single	2025-12-25	令和7年12月25日	
+jatimex	102	平成31年4月30日		2019-04-30	OK		single	2019-04-30	平成31年4月30日	
+jatimex	103	令和元年5月1日		2019-05-01	OK		single	2019-05-01	令和元年5月1日	
+jatimex	104	明日15時		2026-12-18	OK	部分一致	single	2026-12-18	明日	タグ分割2: 明日[DURATION] + 15時[TIME]
+jatimex	105	5日後		2026-12-22	OK		single	2026-12-22	5日後	
+jatimex	106	今日		2026-12-17	OK		single	2026-12-17	今日	
+jatimex	107	2026年2月29日		REJECT	NULL		error		2026年2月29日	例外: 実在しない日付 
+jatimex	108	12月32日		REJECT	MIS	部分一致	single	2026-12-01	12月	タグ分割2: 12月[DATE] + 32日[DURATION]
+jatimex	109	13月1日		REJECT	MIS	部分一致	single	2028-01-17	13月	タグ分割2: 13月[DURATION] + 1日[DATE]
+jatimex	110	12月25日		2026-12-25	OK		single	2026-12-25	12月25日	
+jatimex	111	1か月後		2027-01-17	OK		single	2027-01-17	1か月後	
+jatimex	112	来月		AMBIGUOUS	MIS		single	2027-01-17	来月	
+japanese_date	101	令和7年12月25日		2025-12-25	MIS	部分一致	single	2026-12-25	12月25日	match=12月25日
+japanese_date	102	平成31年4月30日		2019-04-30	MIS	部分一致	single	2026-04-30	4月30日	match=4月30日
+japanese_date	103	令和元年5月1日		2019-05-01	MIS	部分一致	single	2026-05-01	5月1日	match=5月1日
+japanese_date	104	明日15時		2026-12-18	OK		single	2026-12-18	明日15時	match=明日+15時
+japanese_date	105	5日後		2026-12-22	OK		single	2026-12-22	5日後	match=5日後
+japanese_date	106	今日		2026-12-17	OK		single	2026-12-17	今日	match=今日
+japanese_date	107	2026年2月29日		REJECT	MIS		single	2026-03-01	2026年2月29日	match=2026年2月29日
+japanese_date	108	12月32日		REJECT	MIS		single	2027-01-01	12月32日	match=12月32日
+japanese_date	109	13月1日		REJECT	MIS		single	2027-01-01	13月1日	match=13月1日
+japanese_date	110	12月25日		2026-12-25	OK		single	2026-12-25	12月25日	match=12月25日
+japanese_date	111	1か月後		2027-01-17	NULL		null			
+japanese_date	112	来月		AMBIGUOUS	NULL		null			
+rec_zh	101	令和7年12月25日		2025-12-25	NULL		null		7年	読んだが日付にならない: 7年 ['220752000']結果2件
+rec_zh	102	平成31年4月30日		2019-04-30	MIS	部分一致	single	1931-04-30	31年4月30日	
+rec_zh	103	令和元年5月1日		2019-05-01	MULTI-	部分一致	multi	2026-05-01 | 2027-05-01	5月1日	
+rec_zh	104	明日15時		2026-12-18	OK	部分一致	single	2026-12-18	明日	
+rec_zh	105	5日後		2026-12-22	NULL		null		5日後	読んだが日付にならない: 5日後 [None, None]
+rec_zh	106	今日		2026-12-17	OK		single	2026-12-17	今日	
+rec_zh	107	2026年2月29日		REJECT	NULL		null		2026年2月29日	読んだが日付にならない: 2026年2月29日 ['not resolved']
+rec_zh	108	12月32日		REJECT	MULTI	部分一致	multi	2026-12-03 | 2027-12-03	12月3	結果2件
+rec_zh	109	13月1日		REJECT	MULTI	部分一致	multi	2026-03-01 | 2027-03-01	3月1日	
+rec_zh	110	12月25日		2026-12-25	MULTI+		multi	2025-12-25 | 2026-12-25	12月25日	
+rec_zh	111	1か月後		2027-01-17	NULL		null			
+rec_zh	112	来月		AMBIGUOUS	NULL		null			

@@ -1,0 +1,362 @@
+[
+ {
+  "id": 1,
+  "results": [
+   {
+    "text": "明日",
+    "type": "DURATION",
+    "date": "2026-12-18",
+    "value": "P1D"
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "results": []
+ },
+ {
+  "id": 3,
+  "results": [
+   {
+    "text": "明後日",
+    "type": "DURATION",
+    "date": "2026-12-19",
+    "value": "P2D"
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "results": [
+   {
+    "text": "一昨日",
+    "type": "DURATION",
+    "date": "2026-12-15",
+    "value": "P2D"
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "results": [
+   {
+    "text": "3日後",
+    "type": "DURATION",
+    "date": "2026-12-20",
+    "value": "P3D"
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "results": [
+   {
+    "text": "3日後",
+    "type": "DURATION",
+    "date": "2026-12-20",
+    "value": "P3D"
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "results": [
+   {
+    "text": "4日",
+    "type": "DATE",
+    "date": "2026-12-04",
+    "value": "XXXX-XX-04"
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "results": [
+   {
+    "text": "2週間後",
+    "type": "DURATION",
+    "date": "2026-12-31",
+    "value": "P2W"
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "results": [
+   {
+    "text": "1か月後",
+    "type": "DURATION",
+    "date": "2027-02-28",
+    "value": "P1M"
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "results": [
+   {
+    "text": "来月",
+    "type": "DURATION",
+    "date": "2027-01-17",
+    "value": "P1M"
+   },
+   {
+    "text": "12日",
+    "type": "DATE",
+    "date": "2026-12-12",
+    "value": "XXXX-XX-12"
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "results": [
+   {
+    "text": "1/12",
+    "type": "DATE",
+    "date": "2026-01-12",
+    "value": "XXXX-01-12"
+   }
+  ]
+ },
+ {
+  "id": 12,
+  "results": []
+ },
+ {
+  "id": 13,
+  "results": [
+   {
+    "text": "12日",
+    "type": "DATE",
+    "date": "2026-12-12",
+    "value": "XXXX-XX-12"
+   }
+  ]
+ },
+ {
+  "id": 14,
+  "results": [
+   {
+    "text": "来週",
+    "type": "DURATION",
+    "date": "2026-12-24",
+    "value": "P1W"
+   }
+  ]
+ },
+ {
+  "id": 15,
+  "results": [
+   {
+    "text": "金曜",
+    "type": "DATE",
+    "date": null,
+    "value": "XXXX-WXX-5"
+   }
+  ]
+ },
+ {
+  "id": 16,
+  "results": [
+   {
+    "text": "来週",
+    "type": "DURATION",
+    "date": "2026-12-24",
+    "value": "P1W"
+   },
+   {
+    "text": "金曜",
+    "type": "DATE",
+    "date": null,
+    "value": "XXXX-WXX-5"
+   }
+  ]
+ },
+ {
+  "id": 17,
+  "results": [
+   {
+    "text": "金曜",
+    "type": "DATE",
+    "date": null,
+    "value": "XXXX-WXX-5"
+   }
+  ]
+ },
+ {
+  "id": 18,
+  "results": []
+ },
+ {
+  "id": 19,
+  "results": [
+   {
+    "text": "来月",
+    "type": "DURATION",
+    "date": "2027-01-17",
+    "value": "P1M"
+   }
+  ]
+ },
+ {
+  "id": 20,
+  "results": [
+   {
+    "text": "今週",
+    "type": "DURATION",
+    "date": "2026-12-17",
+    "value": "P0W"
+   }
+  ]
+ },
+ {
+  "id": 21,
+  "results": [
+   {
+    "text": "再来週",
+    "type": "DURATION",
+    "date": "2026-12-31",
+    "value": "P2W"
+   }
+  ]
+ },
+ {
+  "id": 22,
+  "results": [
+   {
+    "text": "2026-12-25",
+    "type": "DATE",
+    "date": "2026-12-25",
+    "value": "2026-12-25"
+   }
+  ]
+ },
+ {
+  "id": 23,
+  "results": []
+ },
+ {
+  "id": 24,
+  "results": []
+ },
+ {
+  "id": 25,
+  "results": [
+   {
+    "text": "2026年12月25日",
+    "type": "DATE",
+    "date": "2026-12-25",
+    "value": "2026-12-25"
+   }
+  ]
+ },
+ {
+  "id": 26,
+  "results": [
+   {
+    "text": "25日",
+    "type": "DATE",
+    "date": "2026-12-25",
+    "value": "XXXX-XX-25"
+   }
+  ]
+ },
+ {
+  "id": 27,
+  "results": [
+   {
+    "text": "2月30日",
+    "type": "DATE",
+    "date": "ERR ValueError('day is out of range for month')",
+    "value": "XXXX-02-30"
+   }
+  ]
+ },
+ {
+  "id": 28,
+  "results": [
+   {
+    "text": "2026-02-30",
+    "type": "DATE",
+    "date": "ERR ValueError('day is out of range for month')",
+    "value": "2026-02-30"
+   }
+  ]
+ },
+ {
+  "id": 29,
+  "results": []
+ },
+ {
+  "id": 30,
+  "results": [
+   {
+    "text": "昨日",
+    "type": "DURATION",
+    "date": "2026-12-16",
+    "value": "P1D"
+   }
+  ]
+ },
+ {
+  "id": 31,
+  "results": [
+   {
+    "text": "令和8年12月25日",
+    "type": "DATE",
+    "date": "2026-12-25",
+    "value": "2026-12-25"
+   }
+  ]
+ },
+ {
+  "id": 32,
+  "results": [
+   {
+    "text": "今週",
+    "type": "DURATION",
+    "date": "2026-12-17",
+    "value": "P0W"
+   }
+  ]
+ },
+ {
+  "id": 33,
+  "results": [
+   {
+    "text": "12/25",
+    "type": "DATE",
+    "date": "2026-12-25",
+    "value": "XXXX-12-25"
+   },
+   {
+    "text": "15時",
+    "type": "TIME",
+    "date": "2026-12-17",
+    "value": "T15-XX-XX"
+   }
+  ]
+ },
+ {
+  "id": 34,
+  "results": [
+   {
+    "text": "来年",
+    "type": "DURATION",
+    "date": "2027-12-17",
+    "value": "P1Y"
+   },
+   {
+    "text": "1月",
+    "type": "DATE",
+    "date": "2026-01-01",
+    "value": "XXXX-01-XX"
+   }
+  ]
+ },
+ {
+  "id": 35,
+  "results": []
+ }
+]

@@ -1,0 +1,127 @@
+# 比べた日本語対応の日付パーサー（2026-12-20 時点）。
+# bench: bench/results/matrix.md の件数（corpus/main.tsv 35 件）。correct の分母は確定日の 24 件。
+# traps_misread: 罠 11 件（曖昧 8・実在しない日 2・誤字 1）で 1 つに決めて返した件数。
+# ja_support_source: doc = 文書を読んだだけ / run = 実行して確かめた
+schema: 1
+reference_date: 2026-12-17
+libraries:
+  - name: hizuke（参照実装・非公開）
+    language: TypeScript
+    version: 0.0.0
+    ja_support_source: run
+    bench: { correct: 22, silent_misread: 0, no_parse: 7, multiple: 6, traps_misread: 0 }
+    extra_bench: { correct: 4, silent_misread: 0, no_parse: 7, multiple: 1 }
+    weak_at: [元号（令和・平成）, 時刻つき（12/25 15時・明日15時）]
+  - name: chrono-node
+    language: TypeScript
+    version: 2.10.3
+    released: 2026-10-12
+    license: MIT
+    url: https://github.com/wanasit/chrono
+    ja_support: README の Locales で ja を対応側に載せる。例は和暦のみ
+    ja_support_source: doc
+    bench: { correct: 10, silent_misread: 3, no_parse: 22, multiple: 0, traps_misread: 1 }
+    variants: [{ option: forwardDate, bench: { correct: 10, silent_misread: 3, no_parse: 22, multiple: 0, traps_misread: 1 } }]
+    notes:
+      - 部分一致で別の日を返す（一昨日→昨日、来週の金曜→金曜）
+      - 明後日・3日後・来週・月末は読まない
+      - Parser / Refiner の差し込み口は同期のみ
+  - name: Sugar (sugar / sugar-date)
+    language: JavaScript
+    version: 2.0.6
+    released: 2018-12-05
+    license: MIT
+    ja_support: パッケージに locales/ja.js がある
+    ja_support_source: run
+    bench: { correct: 13, silent_misread: 8, no_parse: 14, multiple: 0, traps_misread: 6 }
+    variants: [{ option: future, bench: { correct: 14, silent_misread: 7, no_parse: 14, multiple: 0, traps_misread: 6 } }]
+    notes:
+      - 実在しない日を補正する（2月30日→3/2）
+      - 12 を 2001-12-01、来週を +7 日に決める
+  - name: dateparser
+    language: Python
+    version: 1.5.1
+    released: 2026-11-17
+    license: BSD-3-Clause
+    url: https://dateparser.readthedocs.io/en/latest/supported_locales.html
+    ja_support: supported locales に ja
+    ja_support_source: doc
+    bench: { correct: 10, silent_misread: 6, no_parse: 19, multiple: 0, traps_misread: 2 }
+    variants: [{ option: "PREFER_DATES_FROM=future", bench: { correct: 11, silent_misread: 5, no_parse: 19, multiple: 0, traps_misread: 2 } }]
+    notes:
+      - 12日 を 12 日前と読む。来月12日 を来月＋12日と読む
+  - name: Microsoft Recognizers-Text (JS / Python)
+    language: JavaScript, Python
+    version: "JS suite 1.3.1 / date-time 1.3.2, Python 1.0.2a2"
+    license: MIT
+    url: https://github.com/microsoft/Recognizers-Text
+    ja_support: README は DateTime の JA に印。ただし日本語の DateTime は .NET 版だけ。JS・Python には日本語モデルが無い
+    ja_support_source: run
+    bench: { correct: 3, silent_misread: 1, no_parse: 30, multiple: 1, traps_misread: 0 }
+    notes:
+      - ja-jp を fallback 無しで呼ぶと 35 件すべて例外。既定では英語モデルに落ちる
+      - .NET 版は未実行（SDK を入れていない）
+  - name: Duckling
+    language: Haskell
+    url: https://github.com/facebook/duckling/tree/main/Duckling/Time/JA
+    ja_support: Duckling/Time/JA に Rules.hs（639 行）と Corpus.hs。最終コミット 2022-02-02
+    ja_support_source: doc
+    bench: null
+    notes:
+      - 未実行。元号・mm/dd・時刻・明日・来＋単位の規則を持つ。明後日・一昨日は語の一覧に見当たらない
+  - name: whichtime
+    language: Rust
+    version: 0.1.0
+    released: 2026-03-18
+    url: https://github.com/transcodeworks/whichtime
+    ja_support: README の対応ロケールに ja
+    ja_support_source: doc
+    bench: { correct: 11, silent_misread: 5, no_parse: 19, multiple: 0, traps_misread: 2 }
+    notes:
+      - あすた を あす と読む（誤字を直して通す）
+      - 1か月後（基準 1/31）で日付が進まない
+  - name: rosetta-date
+    language: Rust
+    version: 0.3.0
+    released: 2026-05-17
+    url: https://github.com/oh0123/rosetta-date
+    ja_support: 12 言語対応。i18n/ja.rs がある
+    ja_support_source: run
+    bench: { correct: 10, silent_misread: 12, no_parse: 13, multiple: 0, traps_misread: 6 }
+    notes:
+      - 12 を 1970-01-01、20261225 を 1970-08-23 にする
+  - name: ja-timex
+    language: Python
+    version: 0.2.8
+    released: 2023-11-04
+    license: MIT
+    url: https://github.com/yagays/ja-timex
+    ja_support: 日本語文から時間表現を抽出し TIMEX3 に正規化
+    ja_support_source: doc
+    bench: { correct: 13, silent_misread: 11, no_parse: 11, multiple: 0, traps_misread: 5 }
+    notes:
+      - 抽出器なので複数タグに分かれる。先頭タグで判定した
+      - 元号を正しく読む
+  - name: japanese-date
+    language: JavaScript
+    version: 2.0.0
+    released: 2024-02-04
+    url: https://www.npmjs.com/package/japanese-date
+    ja_support_source: doc
+    bench: { correct: 14, silent_misread: 6, no_parse: 15, multiple: 0, traps_misread: 5 }
+    notes:
+      - 元号を無視して今年にする（令和7年12月25日→2026-12-25）
+      - 2月30日 を 3/2 に補正する
+not_run:
+  - { name: Recognizers-Text .NET, reason: .NET SDK を入れていない }
+  - { name: jatime, reason: 2025 年以降の更新なし }
+  - { name: pyNormalizeNumExp, reason: 同上 }
+  - { name: horai, reason: 同上 }
+  - { name: Lingua::JA::FindDates, reason: 同上 }
+  - { name: tokiyomi, reason: 同上 }
+ui_components:
+  # 自然言語の日付入力を持つ React 部品（npm、2026-12-20 に確認）。日本語の記載があるものは無かった
+  - { name: "@gabrielgustavoandrade/smart-date-input", version: 1.1.7, released: 2026-10-12, headless: false, ja: false }
+  - { name: "@octax-app/hot-date-react", version: 0.1.4, released: 2026-05-17, headless: false, ja: false }
+  - { name: "@dannysmith/datepicker", version: 0.1.6, released: 2026-01-27, headless: false, ja: false }
+  - { name: Dub smart datetime picker, note: "repo 内の部品。blur 時に chrono.parseDate。候補リストなし", url: https://dub.co/blog/smart-datetime-picker }

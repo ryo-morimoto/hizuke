@@ -1,0 +1,152 @@
+[
+ {
+  "id": 101,
+  "results": [
+   {
+    "text": "令和7年12月25日",
+    "type": "DATE",
+    "date": "2025-12-25",
+    "value": "2025-12-25"
+   }
+  ]
+ },
+ {
+  "id": 102,
+  "results": [
+   {
+    "text": "平成31年4月30日",
+    "type": "DATE",
+    "date": "2019-04-30",
+    "value": "2019-04-30"
+   }
+  ]
+ },
+ {
+  "id": 103,
+  "results": [
+   {
+    "text": "令和元年5月1日",
+    "type": "DATE",
+    "date": "2019-05-01",
+    "value": "2019-05-01"
+   }
+  ]
+ },
+ {
+  "id": 104,
+  "results": [
+   {
+    "text": "明日",
+    "type": "DURATION",
+    "date": "2026-12-18",
+    "value": "P1D"
+   },
+   {
+    "text": "15時",
+    "type": "TIME",
+    "date": "2026-12-17",
+    "value": "T15-XX-XX"
+   }
+  ]
+ },
+ {
+  "id": 105,
+  "results": [
+   {
+    "text": "5日後",
+    "type": "DURATION",
+    "date": "2026-12-22",
+    "value": "P5D"
+   }
+  ]
+ },
+ {
+  "id": 106,
+  "results": [
+   {
+    "text": "今日",
+    "type": "DURATION",
+    "date": "2026-12-17",
+    "value": "P0D"
+   }
+  ]
+ },
+ {
+  "id": 107,
+  "results": [
+   {
+    "text": "2026年2月29日",
+    "type": "DATE",
+    "date": "ERR ValueError('day is out of range for month')",
+    "value": "2026-02-29"
+   }
+  ]
+ },
+ {
+  "id": 108,
+  "results": [
+   {
+    "text": "12月",
+    "type": "DATE",
+    "date": "2026-12-01",
+    "value": "XXXX-12-XX"
+   },
+   {
+    "text": "32日",
+    "type": "DURATION",
+    "date": "2027-01-18",
+    "value": "P32D"
+   }
+  ]
+ },
+ {
+  "id": 109,
+  "results": [
+   {
+    "text": "13月",
+    "type": "DURATION",
+    "date": "2028-01-17",
+    "value": "P13M"
+   },
+   {
+    "text": "1日",
+    "type": "DATE",
+    "date": "2026-12-01",
+    "value": "XXXX-XX-01"
+   }
+  ]
+ },
+ {
+  "id": 110,
+  "results": [
+   {
+    "text": "12月25日",
+    "type": "DATE",
+    "date": "2026-12-25",
+    "value": "XXXX-12-25"
+   }
+  ]
+ },
+ {
+  "id": 111,
+  "results": [
+   {
+    "text": "1か月後",
+    "type": "DURATION",
+    "date": "2027-01-17",
+    "value": "P1M"
+   }
+  ]
+ },
+ {
+  "id": 112,
+  "results": [
+   {
+    "text": "来月",
+    "type": "DURATION",
+    "date": "2027-01-17",
+    "value": "P1M"
+   }
+  ]
+ }
+]

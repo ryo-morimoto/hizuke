@@ -1,0 +1,212 @@
+[
+ {
+  "id": 1,
+  "valid": true,
+  "date": "2026-12-18",
+  "iso": "Fri Dec 18 2026 00:00:00 GMT+0900 (Japan Standard Time)"
+ },
+ {
+  "id": 2,
+  "valid": false,
+  "date": null,
+  "iso": "Invalid Date"
+ },
+ {
+  "id": 3,
+  "valid": true,
+  "date": "2026-12-19",
+  "iso": "Sat Dec 19 2026 00:00:00 GMT+0900 (Japan Standard Time)"
+ },
+ {
+  "id": 4,
+  "valid": true,
+  "date": "2026-12-15",
+  "iso": "Tue Dec 15 2026 00:00:00 GMT+0900 (Japan Standard Time)"
+ },
+ {
+  "id": 5,
+  "valid": true,
+  "date": "2026-12-20",
+  "iso": "Sun Dec 20 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+ },
+ {
+  "id": 6,
+  "valid": true,
+  "date": "2026-12-20",
+  "iso": "Sun Dec 20 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+ },
+ {
+  "id": 7,
+  "valid": false,
+  "date": null,
+  "iso": "Invalid Date"
+ },
+ {
+  "id": 8,
+  "valid": true,
+  "date": "2026-12-31",
+  "iso": "Thu Dec 31 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+ },
+ {
+  "id": 9,
+  "valid": false,
+  "date": null,
+  "iso": "Invalid Date"
+ },
+ {
+  "id": 10,
+  "valid": true,
+  "date": "2027-01-12",
+  "iso": "Tue Jan 12 2027 00:00:00 GMT+0900 (Japan Standard Time)"
+ },
+ {
+  "id": 11,
+  "valid": true,
+  "date": "2026-12-01",
+  "iso": "Tue Dec 01 2026 00:00:00 GMT+0900 (Japan Standard Time)"
+ },
+ {
+  "id": 12,
+  "valid": true,
+  "date": "2001-12-01",
+  "iso": "Sat Dec 01 2001 00:00:00 GMT+0900 (Japan Standard Time)"
+ },
+ {
+  "id": 13,
+  "valid": true,
+  "date": "2026-12-12",
+  "iso": "Sat Dec 12 2026 00:00:00 GMT+0900 (Japan Standard Time)"
+ },
+ {
+  "id": 14,
+  "valid": true,
+  "date": "2026-12-24",
+  "iso": "Thu Dec 24 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+ },
+ {
+  "id": 15,
+  "valid": false,
+  "date": null,
+  "iso": "Invalid Date"
+ },
+ {
+  "id": 16,
+  "valid": false,
+  "date": null,
+  "iso": "Invalid Date"
+ },
+ {
+  "id": 17,
+  "valid": true,
+  "date": "2026-12-18",
+  "iso": "Fri Dec 18 2026 00:00:00 GMT+0900 (Japan Standard Time)"
+ },
+ {
+  "id": 18,
+  "valid": false,
+  "date": null,
+  "iso": "Invalid Date"
+ },
+ {
+  "id": 19,
+  "valid": true,
+  "date": "2027-01-31",
+  "iso": "Sun Jan 31 2027 23:59:59 GMT+0900 (Japan Standard Time)"
+ },
+ {
+  "id": 20,
+  "valid": false,
+  "date": null,
+  "iso": "Invalid Date"
+ },
+ {
+  "id": 21,
+  "valid": true,
+  "date": "2026-12-31",
+  "iso": "Thu Dec 31 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+ },
+ {
+  "id": 22,
+  "valid": true,
+  "date": "2026-12-25",
+  "iso": "Fri Dec 25 2026 00:00:00 GMT+0900 (Japan Standard Time)"
+ },
+ {
+  "id": 23,
+  "valid": false,
+  "date": null,
+  "iso": "Invalid Date"
+ },
+ {
+  "id": 24,
+  "valid": true,
+  "date": "2026-12-25",
+  "iso": "Fri Dec 25 2026 00:00:00 GMT+0900 (Japan Standard Time)"
+ },
+ {
+  "id": 25,
+  "valid": true,
+  "date": "2026-12-25",
+  "iso": "Fri Dec 25 2026 00:00:00 GMT+0900 (Japan Standard Time)"
+ },
+ {
+  "id": 26,
+  "valid": false,
+  "date": null,
+  "iso": "Invalid Date"
+ },
+ {
+  "id": 27,
+  "valid": true,
+  "date": "2026-03-02",
+  "iso": "Mon Mar 02 2026 00:00:00 GMT+0900 (Japan Standard Time)"
+ },
+ {
+  "id": 28,
+  "valid": true,
+  "date": "2026-03-02",
+  "iso": "Mon Mar 02 2026 00:00:00 GMT+0900 (Japan Standard Time)"
+ },
+ {
+  "id": 29,
+  "valid": false,
+  "date": null,
+  "iso": "Invalid Date"
+ },
+ {
+  "id": 30,
+  "valid": true,
+  "date": "2026-12-16",
+  "iso": "Wed Dec 16 2026 00:00:00 GMT+0900 (Japan Standard Time)"
+ },
+ {
+  "id": 31,
+  "valid": false,
+  "date": null,
+  "iso": "Invalid Date"
+ },
+ {
+  "id": 32,
+  "valid": false,
+  "date": null,
+  "iso": "Invalid Date"
+ },
+ {
+  "id": 33,
+  "valid": false,
+  "date": null,
+  "iso": "Invalid Date"
+ },
+ {
+  "id": 34,
+  "valid": true,
+  "date": "2027-01-01",
+  "iso": "Fri Jan 01 2027 00:00:00 GMT+0900 (Japan Standard Time)"
+ },
+ {
+  "id": 35,
+  "valid": false,
+  "date": null,
+  "iso": "Invalid Date"
+ }
+]
