@@ -17,8 +17,8 @@ schema: 1
 invariants:
   - id: I-1
     rule: 存在しない日付は補正しない。候補にしない
-    standard: "Temporal の overflow: reject に当たる。Temporal の既定（constrain）は 2/30 を黙って 2/28 にするので使わない"
-    decisions: [D-026]
+    standard: "Temporal の overflow: reject に当たる。Temporal の既定（constrain）は 2/30 を黙って 2/28 にするので使わない。元号の範囲を越えた年（平成32年）は Temporal が reject でも通すので、暦のプラグインが見分けて拒否する"
+    decisions: [D-026, D-093]
   - id: I-2
     rule: 読みが複数ある（policy が曖昧と宣言した）入力では、どの候補も選択中にしない
     decisions: [D-040, D-041]
@@ -53,7 +53,7 @@ policies:
       - "CLDR の ja-JP の firstDay は 7（日曜）。en-US も 7、en-GB は 1（月曜）、ar-EG・fa-IR は 6（土曜）"
       - "ja-JP-u-fw-mon と書けば、タグだけで月曜始まりにできる"
     choices:
-      - { context: ja・仕入れ, value: iso, status: undecided, note: "D-023 は ISO の月曜で決めたが、CLDR の ja-JP（日曜）と食い違う。どちらにするかを人が決める" }
+      - { context: ja, value: locale, status: decided, date: 2026-12-20, note: "ja-JP は日曜始まり。言い方が指す日は別の policy（D-091・D-095）", decisions: [D-090, D-091] }
 
   - id: weekend
     question: 週末はどの曜日か
@@ -81,7 +81,7 @@ policies:
     standard: { bcp47: "-u-ca-", temporal: "Temporal.PlainDate.prototype.withCalendar" }
     facts: ["Temporal で japanese は reiwa 8、buddhist は 2569 を返す（2026-12-25）"]
     choices:
-      - { context: ja・仕入れ, value: gregory, status: undecided, note: 元号を読むかは未決（G-60） }
+      - { context: ja, value: "plugin:japanese-era", status: decided, date: 2026-12-20, note: 元号は暦のプラグインとして読む。プラグインの中の作り方はプラグイン側が決める, decisions: [D-092, D-093] }
 
   - id: today
     question: 「今日」をどこから取るか

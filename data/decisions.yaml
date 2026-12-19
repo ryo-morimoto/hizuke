@@ -353,3 +353,57 @@ decisions:
     date: 2026-12-20
     decision: カレンダーのキーの説明（ヒント）は出さない
     layer: ui
+
+  # ── 2026-12-20 の見直し（国際化・プラグイン・キーの抽象化） ──
+  - id: D-090
+    scope: policy
+    ref: week-start
+    area: week
+    status: decided
+    date: 2026-12-20
+    decision: 週の始まりの既定はロケール（CLDR）に従う。ja-JP は日曜始まり。明示の設定か BCP 47 の -u-fw- で変えられる。変えるのは組み込む人
+    layer: core
+  - id: D-091
+    scope: policy
+    ref: week-start
+    area: week
+    status: decided
+    date: 2026-12-20
+    decision: 週の始まり（暦の事実・カレンダーの表示）と、「来週」などの言い方が指す日（読みの方針）を分ける。指す日の決め方は未決（D-095）
+    layer: core
+  - id: D-092
+    scope: project
+    area: plugin
+    status: decided
+    date: 2026-12-20
+    decision: 年の読み方・暦の判定は、プラグインの拡張点の 1 つにする。元号はそのプラグインの 1 つとして作る。プラグインの中の作り方（元号の一覧の持ち方など）はプラグイン側が決める
+    layer: core
+  - id: D-093
+    scope: invariant
+    ref: I-1
+    area: calendar
+    status: decided
+    date: 2026-12-20
+    decision: 元号の範囲を越えた年（平成32年）は存在しない日付として拒否する
+    rationale: 保持する値は西暦の日付なので、設定したあとに元号が変わっても保持した値は食い違わない。改元前に新しい元号で読むことはできない
+    layer: core
+  - id: D-094
+    scope: project
+    area: keys
+    status: decided
+    date: 2026-12-20
+    decision: ライブラリーの公開 API では、出来事を返して外の関数に決めさせる形（L4）を出さない。プラグインの拡張点として扱うのはよい
+    rationale: 公開の契約が出来事の数だけ変わり、使いづらくなる
+    layer: ui
+  - id: D-095
+    scope: policy
+    area: week
+    status: open
+    decision: 「来週」（1 日を指すとき）・「今週の金曜」などが指す日の決め方
+    layer: core
+  - id: D-096
+    scope: ui
+    area: keys
+    status: open
+    decision: キーとホストの抽象化の段（L1 場面の型 / L2 振る舞いの軸 / L3 キーの表）。方向は L2 だが、軸を広く洗い直してから決める
+    layer: ui
