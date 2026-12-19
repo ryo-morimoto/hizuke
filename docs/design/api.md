@@ -1,18 +1,75 @@
 # API の設計（案）
 
-**結論:** パッケージを 3 つに分ける。decision モデルは「規則で読めなかったときに候補を 1 行足す」だけで、選択中にはしない。公開の型と、Enter で黙って入らない性質は変わらない。
+**結論:** 世界共通の層（暦・中間表現・方針）の上に、ロケールの束（語・正規化）を差し込む。地域・業務で答えが変わる点は policy として人が決め、製品の主張は invariant として設定にしない。decision モデルは候補を 1 行足すだけで、選択中にはしない。
 
-| 状態 | 案（pre-alpha）。実装は無い。「今ある関数」は参照実装（非公開）の API |
+| 状態 | 案（pre-alpha）。実装は無い。「参照実装の関数」は参照実装（非公開）の API |
 | -- | -- |
-| 根拠 | [`docs/research/`](../research/) |
+| 根拠 | [`docs/research/`](../research/)、[`docs/research/standards.md`](../research/standards.md) |
+| 人が決める点・決めさせない点 | [`data/policies.yaml`](../../data/policies.yaml) |
+
+## 層
+
+| 層 | 持つもの | 世界共通か | 標準 |
+| -- | -- | -- | -- |
+| 0. 値と暦 | 日付の値、暦の計算、週・週末、暦の体系、今日 | 共通 | ISO 8601・RFC 9557、Temporal、CLDR（`Intl.Locale`）、BCP 47 の `-u-fw-` `-u-ca-` `-u-tz-` |
+| 1. 中間表現と方針 | 相対表現の意味（下）。読みの数と順、選ぶか、寄せるか | 共通。invariant はここで守る | TIMEX3 の正規化の考え方 |
+| 2. ロケールの束 | 語から中間表現への写し、正規化、近い候補の比べ方、ラベルの文言 | ロケールごと | CLDR の相対表現（`Intl.RelativeTimeFormat`）を土台に足りない語を足す |
+| 3. 入力欄 | 開く契機、IME、ホストへのキー、ARIA | 共通 | WAI-ARIA APG |
+| 4. decision モデル | 中間表現の読みのうちどれか、を答えさせる | 共通 | — |
+
+### 中間表現
+
+| 演算 | 例（ja） | 例（en） |
+| -- | -- | -- |
+| `{ op: "date", y, m, d }` | `2026年12月25日` | `December 25, 2026` |
+| `{ op: "monthDay", m, d }` | `1/12` | `Jan 12` |
+| `{ op: "dayOfMonth", d }` | `12日` | `the 12th` |
+| `{ op: "offset", n, unit, anchor: "base" \| "today" }` | `4日遅れ` `3日後` | `4 days later` `in 3 days` |
+| `{ op: "weekday", weekday, which: "coming" \| "this-week" \| "next-week" }` | `金曜` `来週の金曜` | `Friday` `Friday next week` |
+| `{ op: "startOfWeek", weeks }` | `来週`（読みの 1 つ） | `next week`（読みの 1 つ） |
+| `{ op: "endOfMonth", months }` | `月末` `来月末` | `end of month` |
+| `{ op: "weekend", which }` | `週末` | `this weekend` |
+
+ロケールの束は、入力を**中間表現の読みの並び**に写すだけにする。読みが複数なら曖昧（I-2）。日付への解決・検証（I-1）・寄せた印（I-4）は層 1 が持つ。英語の `next Friday` も日本語の `次の金曜` と同じ 2 つの読みになる。
+
+### 人が決める点の決め方
+
+| 順 | 出どころ | 例 |
+| -- | -- | -- |
+| 1 | 組み込む人の明示の設定 | `{ weekStart: "iso" }` |
+| 2 | BCP 47 のタグの拡張 | `ja-JP-u-fw-mon`（月曜始まり）・`ja-JP-u-ca-japanese`（和暦） |
+| 3 | CLDR の言語・地域の既定 | `ja-JP` の firstDay は日曜、weekend は土日 |
+| 4 | hizuke の既定 | `data/policies.yaml` の `default` |
+
+```ts
+type Policy = {
+  weekStart?: "locale" | "iso" | Weekday
+  weekend?: "locale" | Weekday[]
+  calendar?: "gregory" | "locale"
+  today?: "device" | { timeZone: string } | { date: string }
+  monthOverflow?: "clamp" | "reject"
+  yearOmitted?: { order: "next-first" | "this-year-first"; select: "first" | "none" }
+  bareNumber?: ("day-of-month" | "day-offset")[]
+  // ほかは data/policies.yaml の policies と 1 対 1
+}
+
+createReader({ locale: "ja-JP-u-fw-mon", pack: ja, policy: { yearOmitted: { order: "next-first", select: "first" } } })
+```
+
+| 規則 | 理由 |
+| -- | -- |
+| policy の項目は `data/policies.yaml` と 1 対 1。足すときは YAML から足す | 人が決める点の一覧を 1 か所に保つ |
+| invariant は `Policy` の型に出さない | 設定で外せると主張を保証できない |
+| 解決した policy の値を結果に添える（`resolvedPolicy`） | どの値で読んだかを、人があとから確かめられる |
 
 ## パッケージ
 
 | パッケージ | 中身 | 依存 | 状態 |
 | -- | -- | -- | -- |
-| `hizuke` | 読み方。同期の純関数 | なし | 案 |
-| `@hizuke/react` | headless の hook（純粋な reducer ＋ prop getters） | React | 案 |
-| `@hizuke/resolver-*` | decision モデルのアダプター（任意） | `fetch` | 案 |
+| `hizuke` | 層 0〜1。中間表現・解決・検証・policy | なし（Temporal と Intl を使う。古い環境は polyfill） | 案 |
+| `@hizuke/locale-ja` | 層 2。日本語の語・正規化（全角・漢数字・助詞）・ひらがなの読みでの比べ方 | `hizuke` | 案 |
+| `@hizuke/react` | 層 3。headless の hook（純粋な reducer ＋ prop getters） | React | 案 |
+| `@hizuke/resolver-*` | 層 4。decision モデルのアダプター（任意） | `fetch` | 案 |
 
 ## core
 
@@ -82,6 +139,8 @@ interface DateResolver {
       base: string           // YYYY-MM-DD
       reason: "unreadable" | "ambiguous"
       candidates: DateCandidate[]   // 規則が出した閉じた候補の集合（近い候補を含む）
+      readings: Reading[]           // 候補の元の中間表現。モデルには言語によらない形で選ばせる
+      locale: string                // BCP 47
     },
     signal: AbortSignal,
   ): Promise<
@@ -106,7 +165,7 @@ function refineSuggestion(
 | -- | -- | -- |
 | 1 | `status: "decided"` の入力は送らない | 規則が決めたものを覆さない。回送を減らす（MESSY DATETIMES のカスケードは回送 24.1%） |
 | 2 | モデルの答えは `kind: "model"` の候補として足すだけ。**`selected` は変えない** | Enter で黙って入らない、という中心の性質を保つ |
-| 3 | 暦の計算は core が持つ。`parts` は core が組み立てる | TypeSafe の方針「日付はモデルに比べさせず、部品を Choice で読ませ、暦はコードで」 |
+| 3 | 暦の計算は層 0〜1 が持つ。`parts` は層 1 が組み立て、policy（週の始まり・暦）で解決する | TypeSafe の方針「日付はモデルに比べさせず、部品を Choice で読ませ、暦はコードで」 |
 | 4 | 検証で落とす: 候補の外（`pick`）、存在しない日、入力の曜日と食い違う日、年の範囲の外 | 答えの型は壊れないが、中身は誤りうる |
 | 5 | 失敗・タイムアウト・拒否（refusal）は元の `suggestion` を返す。投げるのは abort だけ | モデルの失敗で入力欄が壊れない |
 | 6 | 答えたモデルの ID（バージョンつき）を `source.model` に残す | decision モデルは seed・temperature が無く、別名（`jev-latest`）の先が変わる |

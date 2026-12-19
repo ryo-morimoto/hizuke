@@ -1,0 +1,231 @@
+# 人が決める点（policy）と、決めさせない点（invariant）。
+#
+# policy: 製品・地域・業務で答えが変わる点。設定として外に出し、人が決める。
+#   決め方の順（先に決まったものが勝つ）:
+#     1. option   — 組み込む人が明示した設定
+#     2. locale   — BCP 47 のタグの拡張（-u-fw- 週の始まり、-u-ca- 暦、-u-tz- 時差）
+#     3. cldr     — タグの言語・地域の既定（Intl.Locale.getWeekInfo など）
+#     4. default  — hizuke の既定
+#   owner: integrator = 組み込む人（製品のチーム）/ end-user = 使う人（ロケールの設定などで）
+#   choices: 実際の現場で選んだ値。根拠と日付つき。選んでいなければ status: undecided
+#
+# invariant: 製品の主張そのもの。設定にしない（設定で外せると「黙って読み違えない」を保証できない）。
+#
+# 確かめた環境: Node v26.15.0（Intl.Locale.getWeekInfo・Temporal あり）、2026-12-20
+schema: 1
+
+invariants:
+  - id: I-1
+    rule: 存在しない日付は補正しない。候補にしない
+    standard: "Temporal の overflow: reject に当たる。Temporal の既定（constrain）は 2/30 を黙って 2/28 にするので使わない"
+    decisions: [D-026]
+  - id: I-2
+    rule: 読みが複数ある（policy が曖昧と宣言した）入力では、どの候補も選択中にしない
+    decisions: [D-040, D-041]
+  - id: I-3
+    rule: 近い候補（もしかして）は数字を直さない。選択中にしない
+    decisions: [D-032, D-041]
+  - id: I-4
+    rule: 寄せた・補ったなど、入力と違う形で日付にしたときは、候補にそのことを出す
+    decisions: [D-025]
+  - id: I-5
+    rule: decision モデルの答えは候補を足すだけで、選択中にしない
+    see: docs/design/api.md
+  - id: I-6
+    rule: 読み方の層はネットワークを持たない
+  - id: I-7
+    rule: 同じ（入力・今日・基準日・policy の値）なら、同じ結果を返す
+
+policies:
+  # ── 暦と週（層 0。標準の口がある） ──
+  - id: week-start
+    question: 週は何曜日に始まるか
+    affects: [来週, 再来週, 今週の金曜, 来週の月曜（決まった候補）]
+    options:
+      - { value: locale, meaning: "BCP 47 の -u-fw- か CLDR の firstDay に従う" }
+      - { value: iso, meaning: 月曜（ISO 8601・JIS X 0301） }
+      - { value: "mon..sun", meaning: 曜日を明示する }
+    resolution: [option, locale, cldr]
+    default: locale
+    owner: integrator
+    standard: { bcp47: "-u-fw-", intl: "Intl.Locale.prototype.getWeekInfo().firstDay" }
+    facts:
+      - "CLDR の ja-JP の firstDay は 7（日曜）。en-US も 7、en-GB は 1（月曜）、ar-EG・fa-IR は 6（土曜）"
+      - "ja-JP-u-fw-mon と書けば、タグだけで月曜始まりにできる"
+    choices:
+      - { context: ja・仕入れ, value: iso, status: undecided, note: "D-023 は ISO の月曜で決めたが、CLDR の ja-JP（日曜）と食い違う。どちらにするかを人が決める" }
+
+  - id: weekend
+    question: 週末はどの曜日か
+    affects: [週末, 今週末]
+    options:
+      - { value: locale, meaning: "CLDR の weekend に従う" }
+      - { value: explicit, meaning: 曜日の並びを明示する }
+    resolution: [option, cldr]
+    default: locale
+    owner: integrator
+    standard: { intl: "Intl.Locale.prototype.getWeekInfo().weekend" }
+    facts: ["ja-JP・en-US は土日、ar-EG は金土、fa-IR は金だけ"]
+    choices:
+      - { context: ja・仕入れ, value: locale, status: decided, note: 土日（CLDR の ja-JP と同じ） }
+
+  - id: calendar
+    question: どの暦で読み、どの暦で見せるか
+    affects: [元号（令和8年）, 候補の右の日付の表示]
+    options:
+      - { value: gregory, meaning: グレゴリオ暦だけ }
+      - { value: locale, meaning: "BCP 47 の -u-ca- に従う（japanese・buddhist・islamic-umalqura など）" }
+    resolution: [option, locale]
+    default: gregory
+    owner: integrator
+    standard: { bcp47: "-u-ca-", temporal: "Temporal.PlainDate.prototype.withCalendar" }
+    facts: ["Temporal で japanese は reiwa 8、buddhist は 2569 を返す（2026-12-25）"]
+    choices:
+      - { context: ja・仕入れ, value: gregory, status: undecided, note: 元号を読むかは未決（G-60） }
+
+  - id: today
+    question: 「今日」をどこから取るか
+    affects: [今日を基準にするすべての言い方]
+    options:
+      - { value: device, meaning: 端末の地方時 }
+      - { value: time-zone, meaning: "時差を明示する（Temporal.Now.plainDateISO(timeZone)）" }
+      - { value: explicit, meaning: 日付を渡す }
+    resolution: [option, locale]
+    default: device
+    owner: integrator
+    standard: { bcp47: "-u-tz-", temporal: "Temporal.Now.plainDateISO" }
+    choices:
+      - { context: ja・仕入れ, value: device, status: decided, note: 参照実装の今の動き（G-16） }
+
+  - id: year-window
+    question: 読んでよい年の範囲
+    options:
+      - { value: "fixed:1900..2100", meaning: 参照実装の今の値 }
+      - { value: "relative:-N..+M", meaning: 今日からの年数で決める }
+    default: "fixed:1900..2100"
+    owner: integrator
+
+  # ── 読みの方針（層 1。言語によらない意味の上で決める） ──
+  - id: month-overflow
+    question: 「1か月後」が存在しない日（1/31 → 2/31）になるとき
+    options:
+      - { value: clamp, meaning: 月末に寄せ、寄せたことを出す（I-4） }
+      - { value: reject, meaning: 候補にしない }
+    default: clamp
+    owner: integrator
+    standard: { temporal: "add() の overflow: constrain | reject" }
+    choices:
+      - { context: ja・仕入れ, value: clamp, status: decided, date: 2026-12-19, decisions: [D-025] }
+
+  - id: year-omitted
+    question: 年を省いた月日（1/12）の読みの順と、選ぶか
+    options:
+      - { value: "order:next-first", meaning: 次に来る日を先頭、今年の日を 2 番目 }
+      - { value: "order:this-year-first", meaning: 今年の日を先頭 }
+      - { value: "select:first", meaning: 先頭を選択中にする（曖昧と宣言しない） }
+      - { value: "select:none", meaning: 曖昧と宣言し、選ばない（I-2） }
+    default: ["order:next-first", "select:none"]
+    owner: integrator
+    choices:
+      - { context: ja・仕入れ, value: ["order:next-first", "select:first"], status: decided, date: 2026-12-19, note: 予定変更で多い入力の手数を増やさない, decisions: [D-020, D-042] }
+
+  - id: bare-number
+    question: 数字だけ（12）をどう読むか
+    options:
+      - { value: "readings:[day-of-month, day-offset]", meaning: 次に来る 12 日、12 日後の順 }
+      - { value: "readings:[day-offset, day-of-month]", meaning: 逆の順 }
+      - { value: "readings:[]", meaning: 読まない }
+    default: "readings:[day-of-month, day-offset]"
+    owner: integrator
+    choices:
+      - { context: ja・仕入れ, value: "readings:[day-of-month, day-offset]", status: decided, date: 2026-12-19, decisions: [D-021] }
+
+  - id: next-week
+    question: 「来週」（next week）の読みの順
+    options:
+      - { value: "readings:[start-of-next-week, plus-7-days]", meaning: 翌週の初日（week-start に従う）、7 日後 }
+      - { value: "readings:[plus-7-days, start-of-next-week]", meaning: 逆の順 }
+    default: "readings:[start-of-next-week, plus-7-days]"
+    depends_on: [week-start]
+    owner: integrator
+    choices:
+      - { context: ja・仕入れ, value: "readings:[start-of-next-week, plus-7-days]", status: decided, date: 2026-12-19, decisions: [D-023] }
+
+  - id: next-weekday
+    question: 「次の金曜」（next Friday）の読みの順
+    options:
+      - { value: "readings:[weekday-of-next-week, coming-weekday]", meaning: 翌週の金曜、次に来る金曜 }
+      - { value: "readings:[coming-weekday, weekday-of-next-week]", meaning: 逆の順 }
+    default: "readings:[weekday-of-next-week, coming-weekday]"
+    depends_on: [week-start]
+    owner: integrator
+    facts: ["英語の next Friday も this か next かで割れる。日本語に固有の曖昧さではない"]
+    choices:
+      - { context: ja・仕入れ, value: "readings:[weekday-of-next-week, coming-weekday]", status: decided, date: 2026-12-19, decisions: [D-024] }
+
+  - id: offset-anchor
+    question: 入れ直すとき、差分の言い方（4日遅れ）を何から数えるか
+    options:
+      - { value: base, meaning: 設定してある日付 }
+      - { value: today, meaning: 今日 }
+    default: base
+    owner: integrator
+    choices:
+      - { context: ja・仕入れ, value: base, status: decided, date: 2026-12-17, decisions: [D-004] }
+
+  - id: defaults
+    question: 何も打っていないときに出す決まった候補（中間表現の並び）
+    default: [today, "offset:+1d", "offset:+2d", start-of-next-week, "offset:+7d", end-of-month]
+    owner: integrator
+    choices:
+      - { context: ja・仕入れ, value: [today, "offset:+1d", "offset:+2d", start-of-next-week, "offset:+7d", end-of-month], status: decided, date: 2026-12-20, decisions: [D-070, D-071] }
+
+  - id: fuzzy
+    question: 読めない入力に近い候補を出すか
+    options:
+      - { value: "on", meaning: ロケールの束の比べ方で出す（日本語はひらがなの読み） }
+      - { value: "off", meaning: 出さない }
+    default: "on"
+    owner: integrator
+    choices:
+      - { context: ja・仕入れ, value: "on", status: decided, date: 2026-12-19, decisions: [D-030, D-031] }
+
+  - id: resolver-reasons
+    question: どの入力を decision モデルへ送るか
+    options:
+      - { value: "[unreadable]", meaning: 規則で読めない入力だけ }
+      - { value: "[unreadable, ambiguous]", meaning: 曖昧な入力も送る（順位を付けさせるだけ。I-5） }
+    default: "[unreadable]"
+    owner: integrator
+    facts: ["decision モデルは意見が割れる問題でも 1 つに確率を寄せる（arXiv:2610.29217、要旨のみ）"]
+
+  # ── 入力欄（層 3） ──
+  - id: open-trigger
+    question: 候補リストをいつ開くか
+    options:
+      - { value: focus, meaning: 即時モード }
+      - { value: input, meaning: "起動モード（打ち始め。space は manual で開く）" }
+      - { value: manual, meaning: 呼び出し側が開く }
+    owner: integrator
+    choices:
+      - { context: 表のセル, value: input, status: decided, date: 2026-12-18, decisions: [D-012] }
+      - { context: フォームの欄, value: focus, status: decided, date: 2026-12-18 }
+  - id: pick-shortcut
+    question: 候補を 1 打で選ぶキー
+    options:
+      - { value: "alt+digit", meaning: "Alt（⌥）＋ 1〜9" }
+      - { value: "off", meaning: 使わない }
+    default: "alt+digit"
+    owner: integrator
+    facts: ["Linux の Firefox の Alt＋数字（タブの切り替え）と重なる"]
+    choices:
+      - { context: ja・仕入れ, value: "alt+digit", status: decided, date: 2026-12-20, decisions: [D-063, D-065] }
+  - id: host-keys
+    question: 閉じている間・開いている間に、どのキーをホストへ渡すか
+    options:
+      - { value: "closed:[Tab, Enter, ArrowUp, ArrowDown]", meaning: 起動モードで閉じている間 }
+      - { value: "open:[Alt+ArrowUp, Alt+ArrowDown]", meaning: 開いている間（閉じてから渡す） }
+    owner: integrator
+    choices:
+      - { context: 表のセル, value: ["closed:[Tab, Enter, ArrowUp, ArrowDown]", "open:[Alt+ArrowUp, Alt+ArrowDown]"], status: decided, decisions: [D-062] }
+      - { context: 表のセル, value: 開く・閉じるキーの組み合わせ, status: undecided, decisions: [D-066] }

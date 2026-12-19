@@ -63,6 +63,15 @@ criteria:
     evidence: [負けているのは元号と時刻を含む入力だけ（bench）]
     gaps:
       - { id: G-60, status: open, text: "元号・時刻・営業日（3営業日後）・期間（今週中）を読むかを決める" }
+  - id: internationalization
+    rating: weak
+    evidence: [層の分け方と policy の一覧（data/policies.yaml）]
+    gaps:
+      - { id: G-70, status: open, text: "週の始まりを決める（ISO の月曜か、CLDR の ja-JP の日曜か）。参照実装は月曜で決め打ち" }
+      - { id: G-71, status: open, text: "参照実装は語・意味・解決を 1 つの規則に混ぜている。中間表現を挟んで分ける" }
+      - { id: G-72, status: open, text: "CLDR の相対表現の語彙で、日本語の束の語のどこまでが賄えるかを確かめる" }
+      - { id: G-73, status: open, text: "bench の入力に locale の列を足し、2 つ目の束（en など）で invariant が保てるかを測る" }
+      - { id: G-74, status: open, text: "ラベル・候補の右の日付の書式を Intl.DateTimeFormat・Intl.RelativeTimeFormat から作る（参照実装は日本語の直書き）" }
 packaging:
   - { id: P-01, status: open, text: "@hizuke/react を headless で作るか決める（reducer ＋ prop getters の案）" }
   - { id: P-02, status: open, text: "@hizuke/resolver-systemone を作るか決める（fetch だけの案）" }

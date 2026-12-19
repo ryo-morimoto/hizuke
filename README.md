@@ -2,7 +2,7 @@
 
 > **pre-alpha.** 設計と調査だけのリポジトリ。実装は無い。
 
-日本語の相対日付（`明日`・`4日遅れ`・`来月12日`・`1/12`）を、**読み違えを黙って通さない**候補にする入力の、仕様・設計案・調査をまとめる。
+相対日付を、**読み違えを黙って通さない**候補にする入力の、仕様・設計案・調査をまとめる。暦と週は世界の標準（ISO 8601・CLDR・Temporal・BCP 47）に乗せ、言語ごとの語はロケールの束として差し込む。最初の束は日本語（`明日`・`4日遅れ`・`来月12日`・`1/12`）。
 
 | 性質（仕様） | 例 |
 | -- | -- |
@@ -26,7 +26,8 @@
 
 | データ | 中身 |
 | -- | -- |
-| [`data/decisions.yaml`](data/decisions.yaml) | 振る舞いで決まったこと。1 項目 1 決定・日付つき |
+| [`data/decisions.yaml`](data/decisions.yaml) | 振る舞いで決まったこと。1 項目 1 決定・日付つき。scope（invariant / policy / locale:ja / ui）つき |
+| [`data/policies.yaml`](data/policies.yaml) | 人が決める点（週の始まり・暦・読みの順など）と、決めさせない点（invariant） |
 | [`data/libraries.yaml`](data/libraries.yaml) | 比べた日付パーサーの版・日本語対応・件数 |
 | [`data/references.yaml`](data/references.yaml) | 先行研究と資料。確度（本文を確認 / 一部 / 要旨のみ）つき |
 | [`data/review.yaml`](data/review.yaml) | 論文査読の基準で見た評価と、不足（`G-xx`） |

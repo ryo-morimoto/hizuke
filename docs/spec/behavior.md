@@ -4,7 +4,8 @@
 
 | 項目 | 内容 |
 | -- | -- |
-| 決まったことの正本 | [`data/decisions.yaml`](../../data/decisions.yaml)（1 項目 1 決定・日付つき） |
+| 決まったことの正本 | [`data/decisions.yaml`](../../data/decisions.yaml)（1 項目 1 決定・日付つき・scope つき） |
+| 人が決める点 | [`data/policies.yaml`](../../data/policies.yaml)。この仕様の読み方は、日本語の束と「ja・仕入れ」が選んだ policy の値で書いている |
 | 実装 | このリポジトリには無い（参照実装は元のアプリにあり非公開） |
 | API の案 | [`docs/design/api.md`](../design/api.md) |
 | 書き方 | 散文を書かない。文は見出し・列名・ラベルの下にだけ置く。1 セル 1 事実 |
@@ -157,6 +158,7 @@
 
 | 項目 | 状態 |
 | -- | -- |
+| 週の始まり | 未決。今の読み（来週 = 翌週の月曜）は ISO。CLDR の `ja-JP` は日曜始まり（`data/policies.yaml` の `week-start`） |
 | 表で候補リストを開く・閉じるキーの組み合わせ | 未決（`D-066`） |
 | 起動モードのヒント | 仮に出さない（`D-014`）。測定で見直す |
 | 元号・時刻・営業日を読むか | 未決（`data/review.yaml` の `G-60`） |
