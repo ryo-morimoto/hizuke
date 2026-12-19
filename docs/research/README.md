@@ -11,6 +11,7 @@
 | [headless-ui.md](headless-ui.md) | headless の部品にするとき、どの型・どの要件に寄せるか |
 | [evaluation.md](evaluation.md) | 何をどう測れば、主張を支えられるか |
 | [standards.md](standards.md) | 世界の標準のどこに乗り、どこを人が決めるか |
+| [agent-friendly-api.md](agent-friendly-api.md) | AI が使って実装しやすい API（AI SDK の設計と先例） |
 
 ## 論文査読の基準で見た評価
 
