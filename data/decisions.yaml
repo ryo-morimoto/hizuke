@@ -407,3 +407,20 @@ decisions:
     status: open
     decision: キーとホストの抽象化の段（L1 場面の型 / L2 振る舞いの軸 / L3 キーの表）。方向は L2 だが、軸を広く洗い直してから決める
     layer: ui
+  - id: D-097
+    scope: ui
+    ref: host-keys
+    area: keys
+    status: provisional
+    date: 2026-12-20
+    decision: 外へ渡すキーの集合（閉じているとき A2・開いているとき A6）は設定の軸にしない。欄は自分が使うキーだけを処理し、それ以外は外へ渡す
+    note: pre-alpha の仮の判断。確定ではない
+    layer: ui
+  - id: D-098
+    scope: ui
+    area: commit
+    status: provisional
+    date: 2026-12-20
+    decision: 離脱（A7）は設定の軸にせず、決まった振る舞いにする（一意に読めるときだけ入れる。D-053）
+    note: pre-alpha の仮の判断。確定ではない
+    layer: ui
