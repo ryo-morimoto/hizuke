@@ -301,7 +301,7 @@ decisions:
     layer: ui
   - id: D-066
     scope: policy
-    ref: host-keys
+    ref: open-trigger
     area: keys
     status: open
     decision: 表の日付の欄で、候補リストを開くキーと閉じるキーの組み合わせ
@@ -408,8 +408,9 @@ decisions:
   - id: D-096
     scope: ui
     area: keys
-    status: open
-    decision: キーとホストの抽象化の段（L1 場面の型 / L2 振る舞いの軸 / L3 キーの表）。方向は L2 だが、軸を広く洗い直してから決める
+    status: decided
+    date: 2026-12-20
+    decision: キーとホストの抽象化は L2（振る舞いの軸）にする。軸は 4 つ（開く契機・確定した Enter を外へ渡すか・選択中なしの Enter・1 打で選ぶキー）。場面は軸の組み合わせとして出す（D-101）
     layer: ui
   - id: D-097
     scope: ui
@@ -442,3 +443,19 @@ decisions:
     status: decided
     date: 2026-12-20
     decision: 決定は変えない前提で決める。分からないが進めるために仮に置くものだけを provisional にする。pre-alpha でも「あとで変えられる」を前提にしない
+  - id: D-101
+    scope: ui
+    area: keys
+    status: decided
+    date: 2026-12-20
+    decision: '場面の組み合わせ（表のセル・フォームの欄）は、4 つの軸の値を全部明示して返す export 関数にする（例 grid()）。呼ぶ側の指定が勝つ（useDateInput({ ...grid(), openOn }) で上書きする）。文字列の選択肢（preset: "grid"）にも、文書のコピーにもしない'
+    rationale: 'AI SDK の isStepCount()・defaultSettingsMiddleware() と同じ形。型と補完でコーディングエージェントが確かめられる。関数なら、あとで引数を足しても破壊的変更にならない（docs/research/agent-friendly-api.md）'
+    layer: ui
+  - id: D-102
+    scope: ui
+    area: keys
+    status: decided
+    date: 2026-12-20
+    decision: '場面の組み合わせは、3 つ目の場面が揃うまで experimental_ を付けて出す（experimental_grid()・experimental_form()）。experimental_ はどの版でも変わりうると文書に書く'
+    rationale: 'AI SDK の「3 つの実装が揃うまで一般化しない」と、experimental_ の約束（どの版でも変わりうる）に従う'
+    layer: ui

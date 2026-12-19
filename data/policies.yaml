@@ -227,6 +227,7 @@ policies:
     choices:
       - { context: 表のセル, value: input, status: decided, date: 2026-12-18, decisions: [D-012] }
       - { context: フォームの欄, value: focus, status: decided, date: 2026-12-18 }
+      - { context: 表のセル, value: 開く・閉じるキーの組み合わせ, status: undecided, decisions: [D-066] }
   - id: pick-shortcut
     question: 候補を 1 打で選ぶキー
     options:
@@ -238,11 +239,30 @@ policies:
     choices:
       - { context: ja・仕入れ, value: "alt+digit", status: decided, date: 2026-12-20, decisions: [D-063, D-065] }
   - id: host-keys
-    question: 閉じている間・開いている間に、どのキーをホストへ渡すか
+    question: 欄が使わないキーをどうするか
+    fixed: 欄は自分が使うキーだけを処理し、それ以外はいつも外へ渡す。渡すキーの集合は設定にしない（D-097）
+    owner: hizuke
+    decisions: [D-062, D-097]
+
+  - id: pass-enter-after-commit
+    question: 候補を Enter で確定したあと、その Enter を外へ渡すか
     options:
-      - { value: "closed:[Tab, Enter, ArrowUp, ArrowDown]", meaning: 起動モードで閉じている間 }
-      - { value: "open:[Alt+ArrowUp, Alt+ArrowDown]", meaning: 開いている間（閉じてから渡す） }
+      - { value: true, meaning: 渡す（表のセルなら下の行へ移る） }
+      - { value: false, meaning: 渡さない（フォームの欄に留まる） }
     owner: integrator
     choices:
-      - { context: 表のセル, value: ["closed:[Tab, Enter, ArrowUp, ArrowDown]", "open:[Alt+ArrowUp, Alt+ArrowDown]"], status: decided, decisions: [D-062] }
-      - { context: 表のセル, value: 開く・閉じるキーの組み合わせ, status: undecided, decisions: [D-066] }
+      - { context: 表のセル, value: true, status: decided, date: 2026-12-20, decisions: [D-096, D-101] }
+      - { context: フォームの欄, value: false, status: decided, date: 2026-12-20, decisions: [D-096, D-101] }
+
+  - id: unresolved-enter
+    question: 選択中の候補が無いときの Enter
+    options:
+      - { value: pass, meaning: 外へ渡し、読めなかった値を赤字で残す }
+      - { value: stay, meaning: 欄に留まって案内する }
+    owner: integrator
+    facts:
+      - 表のセルでは外の Enter は下の行への移動で、留めると続けて打つ流れが止まる
+      - フォームの欄では外の Enter は送信で、渡すと読めない値のまま送られる
+    choices:
+      - { context: 表のセル, value: pass, status: decided, date: 2026-12-20, decisions: [D-096, D-101] }
+      - { context: フォームの欄, value: stay, status: decided, date: 2026-12-20, decisions: [D-096, D-101] }

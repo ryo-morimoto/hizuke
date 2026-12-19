@@ -118,9 +118,10 @@ interface DateSuggestion {
 | -- | -- | -- |
 | 形 | 純粋な reducer `(state, event) → { state, effects }` の上に `useDateSuggest()` が prop getters を返す | Zag（machine ＋ connect）・React Aria（stately ＋ aria）の二層。今の部品の 4 つの ref の二重管理を reducer に畳める |
 | prop getters | `getInputProps` `getListboxProps` `getOptionProps(row)` `getCalendarTriggerProps` | Downshift の語彙 |
-| 開く契機 | `menuTrigger: "focus" \| "input" \| "manual"`。即時モード = `focus`、起動モード = `input`（space は `manual` で開く） | React Aria の語彙 |
+| 振る舞いの軸 | 4 つ。開く契機（`focus` / `input` / `manual`）・確定した Enter を外へ渡すか・選択中なしの Enter（外へ渡す / 留まる）・1 打で選ぶキー。キーの集合と離脱は軸にしない（D-096〜D-098） | ファクトベースモデリングで、表のセルとフォームの欄を含む 6 つの場面から出した |
+| 場面の組み合わせ | 4 つの軸の値を全部明示して返す export 関数。呼ぶ側の指定が勝つ: `useDateInput({ ...experimental_grid(), onCommit })`。3 つ目の場面が揃うまで `experimental_` を付ける（D-101・D-102） | AI SDK の `isStepCount()`・`defaultSettingsMiddleware()`。3 つ揃うまで一般化しない |
 | ホストへキーを渡す | `effects` に `{ type: "propagate" }` を返す。adapter は `stopPropagation` しない | どのライブラリにも無い。表の高速入力を守る契約を型にする |
-| 状態の差し替え | `stateReducer`（Downshift 型） | 利用者が Enter の動きを変えられる |
+| 状態の差し替え | 公開 API には出さない。出来事を外の関数に決めさせる形は、プラグインの拡張点としてだけ扱う（D-094） | 出来事の数だけ公開の契約が変わる |
 | カレンダー | 描かない。`view: "calendar"` を状態に持ち、描くのは利用者 | react-day-picker 以外も使えるように |
 | IME | `isComposing \|\| keyCode === 229` を Enter のゲートの下に置く。変換中は Enter・Tab・Esc・↑↓ のどれもホストへ渡さない | WebKit bug 311717、Chrome の IME ガイド |
 | ARIA | `role=combobox` `aria-autocomplete=list` `aria-activedescendant`。カレンダー表示中は `aria-haspopup=dialog` にし `aria-controls` を外す。名前・形式のヒント・エラー文の id を受ける | APG |
@@ -196,3 +197,5 @@ function refineSuggestion(
 | 配布 | ESM only（Node 22.12 以降は `require(esm)` が使える）/ dual |
 | JSR | core だけ併用 / しない |
 | Temporal | 値の型に使う / 文字列のまま |
+| 軸の名前 | `menuTrigger`（React Aria の語彙）など。長くても明示的な名前にする |
+| AI 向けの同梱 | 版と一致する `docs/`・`skills/` を npm に同梱する（AI SDK・TanStack の形）/ しない |
