@@ -8,6 +8,15 @@ export default defineConfig({
   },
   test: {
     include: ['tests/**/*.test.ts', 'packages/**/test/**/*.test.ts'],
+    exclude: [
+      '**/node_modules/**',
+      '**/dist/**',
+      '**/coverage/**',
+      '**/test-results/**',
+      '**/playwright-report/**',
+      '**/artifacts/**',
+      'tests/ui/**',
+    ],
     clearMocks: true,
     watch: false,
   },

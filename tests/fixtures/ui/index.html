@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>hizuke UI fixture</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: system-ui, sans-serif;
+      }
+      body {
+        margin: 0;
+        padding: 2rem;
+        background: #fff;
+        color: #111;
+      }
+      main {
+        max-width: 44rem;
+      }
+      h1 {
+        font-size: 1.25rem;
+      }
+      form {
+        display: grid;
+        gap: 0.75rem;
+      }
+      label {
+        font-weight: 600;
+      }
+      .field {
+        position: relative;
+      }
+      input[role='combobox'] {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 0.5rem;
+        font: inherit;
+      }
+      input[aria-invalid='true'] {
+        border-color: #b00020;
+      }
+      [role='listbox'] {
+        position: absolute;
+        z-index: 10;
+        right: 0;
+        left: 0;
+        margin: 0.25rem 0 0;
+        padding: 0.25rem 0;
+        overflow: auto;
+        max-height: 12rem;
+        border: 1px solid #777;
+        background: #fff;
+        list-style: none;
+      }
+      [role='option'] {
+        padding: 0.375rem 0.5rem;
+        cursor: default;
+      }
+      [role='option'][aria-selected='true'] {
+        background: #dbeafe;
+        font-weight: 600;
+      }
+      #date-hint {
+        margin: 0;
+        color: #444;
+      }
+      #date-error {
+        min-height: 1.5em;
+        margin: 0;
+        color: #b00020;
+      }
+      #status {
+        min-height: 1.5em;
+        color: #255;
+      }
+      #date-dialog {
+        position: fixed;
+        inset: 0;
+        box-sizing: border-box;
+        width: min(30rem, calc(100vw - 2rem));
+        height: fit-content;
+        margin: auto;
+        padding: 1rem;
+        border: 1px solid #333;
+        background: #fff;
+      }
+      #date-dialog h2 {
+        margin-top: 0;
+        font-size: 1.1rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        padding: 0.25rem;
+        text-align: center;
+      }
+      [role='gridcell'] button {
+        width: 2.5rem;
+        height: 2rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>日付の入力（UI fixture）</h1>
+      <form id="date-form" novalidate>
+        <label for="date-input">日付</label>
+        <div class="field">
+          <input
+            id="date-input"
+            name="date"
+            type="text"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded="false"
+            aria-controls="date-listbox"
+            aria-describedby="date-hint date-error"
+            autocomplete="off"
+          />
+          <ul id="date-listbox" role="listbox" aria-label="日付の候補" hidden>
+            <li id="date-option-1" role="option" data-value="2026-02-01" aria-selected="false">2026-02-01</li>
+            <li id="date-option-2" role="option" data-value="2026-02-02" aria-selected="false">2026-02-02</li>
+            <li id="date-option-3" role="option" data-value="2026-02-03" aria-selected="false">2026-02-03</li>
+          </ul>
+        </div>
+        <p id="date-hint">候補を選ぶか、日付を入力して Enter で確定します。</p>
+        <p id="date-error" role="alert"></p>
+        <div>
+          <button type="button" id="open-calendar">カレンダーを開く</button>
+          <button type="submit" id="submit-date">確定</button>
+        </div>
+      </form>
+      <p id="status" role="status" aria-live="polite" aria-atomic="true"></p>
+    </main>
+    <div id="date-dialog" role="dialog" aria-modal="true" aria-labelledby="calendar-title" hidden>
+      <h2 id="calendar-title">カレンダー 2026年2月</h2>
+      <table role="grid" aria-labelledby="calendar-title">
+        <thead>
+          <tr role="row">
+            <th role="columnheader" scope="col">日</th>
+            <th role="columnheader" scope="col">月</th>
+            <th role="columnheader" scope="col">火</th>
+            <th role="columnheader" scope="col">水</th>
+            <th role="columnheader" scope="col">木</th>
+            <th role="columnheader" scope="col">金</th>
+            <th role="columnheader" scope="col">土</th>
+          </tr>
+        </thead>
+        <tbody id="calendar-body"></tbody>
+      </table>
+      <button type="button" id="close-calendar">閉じる</button>
+    </div>
+    <script type="module" src="/fixture.js"></script>
+  </body>
+</html>
