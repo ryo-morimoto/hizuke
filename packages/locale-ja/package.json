@@ -1,0 +1,24 @@
+{
+  "name": "@hizuke/locale-ja",
+  "version": "0.0.0",
+  "private": true,
+  "description": "hizuke の日本語ロケールの束",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "@hizuke/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}
