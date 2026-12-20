@@ -1,16 +1,16 @@
 lib	id	input	base	expected	class	flag	kind	dates	matched	note
-ours	101	令和7年12月25日		2025-12-25	NULL		null			
-ours	102	平成31年4月30日		2019-04-30	NULL		null			
-ours	103	令和元年5月1日		2019-05-01	NULL		null			
-ours	104	明日15時		2026-12-18	NULL		null			
-ours	105	5日後		2026-12-22	OK		single	2026-12-22	5日後	
-ours	106	今日		2026-12-17	OK		single	2026-12-17	今日	
-ours	107	2026年2月29日		REJECT	NULL		null			
-ours	108	12月32日		REJECT	NULL		null			
-ours	109	13月1日		REJECT	NULL		null			
-ours	110	12月25日		2026-12-25	OK		single	2026-12-25	12月25日	
-ours	111	1か月後		2027-01-17	OK		single	2027-01-17	1か月後	
-ours	112	来月		AMBIGUOUS	MULTI		multi	2027-01-31		fuzzy
+hizuke	101	令和7年12月25日		2025-12-25	NULL		null			
+hizuke	102	平成31年4月30日		2019-04-30	NULL		null			
+hizuke	103	令和元年5月1日		2019-05-01	NULL		null			
+hizuke	104	明日15時		2026-12-18	NULL		null			
+hizuke	105	5日後		2026-12-22	OK		single	2026-12-22	5日後	
+hizuke	106	今日		2026-12-17	OK		single	2026-12-17	今日	
+hizuke	107	2026年2月29日		REJECT	NULL		null			
+hizuke	108	12月32日		REJECT	NULL		null			
+hizuke	109	13月1日		REJECT	NULL		null			
+hizuke	110	12月25日		2026-12-25	OK		single	2026-12-25	12月25日	
+hizuke	111	1か月後		2027-01-17	OK		single	2027-01-17	1か月後	
+hizuke	112	来月		AMBIGUOUS	MULTI		multi	2027-01-31		fuzzy
 chrono	101	令和7年12月25日		2025-12-25	OK		single	2025-12-25	令和7年12月25日	
 chrono	102	平成31年4月30日		2019-04-30	OK		single	2019-04-30	平成31年4月30日	
 chrono	103	令和元年5月1日		2019-05-01	OK		single	2019-05-01	令和元年5月1日	
