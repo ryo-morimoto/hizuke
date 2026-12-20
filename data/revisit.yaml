@@ -27,11 +27,15 @@ questions:
     question: "D-010・D-011（2 つのモード）は、D-096（4 つの軸）で置き換わったか。置き換わったなら superseded にする"
     affects: [D-010, D-011]
   - id: Q-03
-    status: open
+    status: answered
+    date: 2026-12-20
+    answer: "b。先例を調べた。Todoist（日本語）と chrono-node は翌週の金曜、japanese-date は次に来る金曜で割れている。両方を出し翌週の金曜を先頭にする今の決定は先例の多い側と合う。D-024 の前提を事実に書き換えた"
     question: "「次の金曜」の読みの順（翌週の金曜が先）の根拠は英語のライブラリ。日本語でも同じと想定してよいか、根拠を取るか"
     affects: [D-024]
   - id: Q-04
-    status: open
+    status: answered
+    date: 2026-12-20
+    answer: "b。先例を調べた。Todoist（日本語）の既定が「来週 = 翌週の月曜」で、設定で変えられる。japanese-date は日曜始まり。今の決定（ja の読みの週は月曜、組み込む人が変えられる）と合う。D-095・D-099 の前提を事実に書き換えた"
     question: "「来週は月曜から始まる」の根拠は持ち主の感覚。この前提のまま決定としてよいか、調べた根拠を前提にするか"
     affects: [D-095, D-099]
   - id: Q-05
