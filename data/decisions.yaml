@@ -129,6 +129,7 @@ decisions:
     layer: ui
     unknown: "ヒントが無くても、起動の操作（打ち始め・space）に気づけるか"
     resolve_by: ["CP-impl", "CP-measure"]
+    note: "S2 の実測（react-aria-components 1.23.0・@base-ui/react 1.10.0、2026-12-20）では、どちらの部品も起動の案内文を出さずに構成できた。React Aria ComboBox は trigger ボタンを置かなくてもラッパーから開閉できた。案内も trigger も無い欄で打ち始め・space に気づけるかは未測定で、CP-impl/CP-measure で見る"
 
   # ── 読み方 ──
   - id: D-020
@@ -846,10 +847,10 @@ decisions:
     rationale: 扱うのは日付の 1 つだけで、層と軸を全部自分で保守すると厚すぎる。競合で空いていたのはロジックの側で、ARIA の combobox・キー・フォーカスは既存の部品が持っている（data/references.yaml の hot-date・chatwoot-natural-date・ui-sdk）。出来合いを作り直さない
     replaces: [D-103]
     assumes:
-      - {"kind": "事実", "text": "React Aria の ComboBox と Base UI の Combobox（shadcn）が、APG に沿った combobox を持つ"}
+      - {"kind": "事実", "text": "React Aria の ComboBox と Base UI の Autocomplete（shadcn の Command は使わない）が、APG に沿った自由入力の combobox を持つ"}
       - {"kind": "価値", "text": "作るものの厚さは、扱う具体の広さに見合わせる（C-27）"}
     revisit_when: ["CP-impl: examples で、既存の部品だけでは指針（Enter を外へ渡す・IME で変換中の Enter を通さない など）を満たせないと分かったとき", "CP-domain3: 日付の他に、同じ問題を持つ型が 3 つそろったとき"]
-    note: 公開 API に場面ごとの必須の軸は無くなる（D-103 を置き換えた）。場面から設定を選ぶ表は、examples と文書に置く
+    note: 公開 API に場面ごとの必須の軸は無くなる（D-103 を置き換えた）。場面から設定を選ぶ表は、examples と文書に置く。S2 の実測で Base UI の Combobox は自由入力を受け付けないため、examples/shadcn-baseui-command では Base UI の Autocomplete を使う（D-135）。React Aria は ComboBox と Calendar を使う（D-134）
   - id: D-121
     scope: project
     area: api-shape
@@ -973,8 +974,6 @@ decisions:
     assumes:
       - {"kind": "使い方", "text": "期限切れの警告が要る場面と要らない場面がある"}
     revisit_when: ["CP-scene3"]
-
-  # ── S1 読み取り縦切りスパイクで決めた API（D-109 の実装時決定） ──
   - id: D-132
     scope: project
     area: api-shape
@@ -1000,3 +999,31 @@ decisions:
     assumes:
       - {"kind": "事実", "text": "Intl.Locale.prototype.getWeekInfo() は 2026-07-21 に Baseline Newly available（Chrome・Edge 130、Firefox 153、Safari 17、Node 24 以降）"}
     revisit_when: ["CP-std: 対応ブラウザの前提か getWeekInfo() の形が変わったとき", "CP-alpha: 対応ブラウザを決めるとき"]
+
+  # ── S2 の入力欄の部品（examples） ──
+  - id: D-134
+    scope: project
+    area: dependency
+    status: decided
+    date: 2026-12-20
+    decision: examples/react-aria-combobox の土台は react-aria-components 1.23.0 の ComboBox と Calendar にする。ComboBox は menuTrigger=manual で外から開閉と選択中の候補を制御し、capture のキー処理で D-108・D-129・D-061・D-063 と IME・失焦・Enter の透過を補う。Calendar は Dialog の中に置き、ホストと dialog の ARIA（aria-haspopup=dialog・aria-controls）をラッパーで差し替え、フォーカスを欄へ戻し、Home/End を週の端へ直す
+    rationale: ComboBox は候補リストの role・aria-controls・キー処理・Calendar の基本キーを持ち、React Aria だけで日付候補と暦を揃えられる。S2 の実測で、既存部品が持たないのは開閉の契機とキーの透過、Calendar の Home/End（月の端）、Dialog を閉じた後のフォーカス先、外側の live region の扱いだった（data/references.yaml の react-aria）。どれも薄いラッパーで補え、自由入力の入力欄を作り直さずに済む
+    assumes:
+      - {"kind": "事実", "text": "react-aria-components 1.23.0（react-aria 3.54.0）の ComboBox は menuTrigger=manual で state.setOpen と selectionManager.setFocusedKey を外から操作できる（2026-12-20、Chromium 159 で実測）"}
+      - {"kind": "事実", "text": "ComboBox の input は aria-haspopup を持たず、Calendar の Home/End は月の端へ動き、DialogTrigger は閉じるとトリガーへフォーカスを戻す。Popover は開いている間、外側の要素を aria-hidden にするが data-live-announcer を付けた要素は残す（実測）"}
+      - {"kind": "事実", "text": "Safari の変換確定は isComposing:false・keyCode:229 で届くが、React Aria のキー処理は isComposing だけを見る（data/references.yaml の react-aria・issue #11025）"}
+    revisit_when: ["CP-impl: B3a で hizuke の読み取り結果をつなぐとき", "CP-std: React Aria のメジャー更新・APG の変更", "CP-sr: 実機の Safari の IME とスクリーンリーダーで確かめるとき"]
+    note: 実装の写しは examples/react-aria-combobox。S2 の確認は Chromium のみ（Safari の IME は合成イベント、実機の読み上げは未確認）
+  - id: D-135
+    scope: project
+    area: dependency
+    status: decided
+    date: 2026-12-20
+    decision: examples/shadcn-baseui-command の土台は @base-ui/react 1.10.0 の Autocomplete と react-day-picker 10.0.3 のカレンダーにする。Base UI の Combobox は自由入力を受け付けないため使わず、shadcn の Command（cmdk 1.1.1）も使わない。autocomplete は filter=null・mode=none・loopFocus=false で候補を hizuke 側が持ち、open・value・autoHighlight を制御し、capture のキー処理と失焦・IME・Enter の透過を補う。カレンダーは Base UI Dialog（modal=false）の中に置き、react-day-picker のキーと日本語 locale を使い、フォーカスと ARIA の差し替えをラッパーで補う
+    rationale: Base UI の Autocomplete は自由入力と active descendant を持ち、S2 の実測では開閉・選択なし・一覧の重なりを保てた。Combobox は Enter で打った文字が選択肢の文字に置き換わり、読めない文字を残せなかった。cmdk は常に開いて先頭を選択中にし、Esc や Alt+↓ で開閉しない。react-day-picker は Home/End が週の端で D-081 のキーに合い、日本語の locale を同梱する（data/references.yaml の base-ui・cmdk・react-day-picker）。Ark UI DatePicker は Home/End が月の端で、dialog の role・aria-haspopup・日本語ラベルを自前で補う必要があった
+    assumes:
+      - {"kind": "事実", "text": "@base-ui/react 1.10.0 の Autocomplete は selectionMode=none で自由入力を保ち、open/value/autoHighlight を外から制御でき、filter=null・mode=none・loopFocus=false で候補をそのまま出せる（2026-12-20、Chromium 159 で実測）"}
+      - {"kind": "事実", "text": "Base UI の Input のキー処理は event.which===229 で全キーを早期 return し、開いている間は aria-live の無い外側の要素を aria-hidden にする。Dialog は modal=true だと外側の入力欄も aria-hidden になる（実測）"}
+      - {"kind": "事実", "text": "react-day-picker 10.0.3 は ←→ 日・↑↓ 週・PageUp/Down 月・Shift+PageUp/Down 年・Home/End 週の端・Enter/Space での選択を満たし、locale/ja を持つ（実測と同梱ファイル）"}
+    revisit_when: ["CP-impl: B3b で hizuke の読み取り結果をつなぐとき", "CP-std: Base UI・react-day-picker のメジャー更新、APG の変更", "CP-sr: 実機の Safari の IME とスクリーンリーダーで確かめるとき"]
+    note: 実装の写しは examples/shadcn-baseui-command。Base UI はポップアップ中に外側の live region へ aria-live を明示し、Dialog は modal=false にする。S2 の確認は Chromium のみ（Safari の IME は合成イベント、実機の読み上げは未確認）
