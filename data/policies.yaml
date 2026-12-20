@@ -33,7 +33,7 @@ invariants:
     decisions: [D-025]
   - id: I-5
     rule: decision モデルの答えは候補を足すだけで、選択中にしない
-    see: docs/design/api.md
+    see: packages/hizuke/README.md
   - id: I-6
     rule: 読み方の層はネットワークを持たない
   - id: I-7

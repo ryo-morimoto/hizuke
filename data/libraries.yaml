@@ -125,7 +125,7 @@ ui_components:
   - { name: "@octax-app/hot-date-react", version: 0.1.4, released: 2026-05-17, headless: false, ja: false }
   - { name: "@dannysmith/datepicker", version: 0.1.6, released: 2026-01-27, headless: false, ja: false }
   - { name: "@ui-sdk/react DatePicker", version: 0.1.0-beta.26, released: 2026-12-18, headless: true, ja: false, note: "Vercel Labs。Enter か離脱で絶対日付だけを読む（ロケールの並び・ISO・月の名前）。相対の日付はアプリが計算する。候補リストなし" }
-  - { name: "@stolinski/hot-date", released: 2026-04-20, headless: false, ja: false, note: "Web Component。曖昧なときに確定を止める（ambiguous の状態・commit-blocked）。combobox ではない。docs/research/competitors.md" }
+  - { name: "@stolinski/hot-date", released: 2026-04-20, headless: false, ja: false, note: "Web Component。曖昧なときに確定を止める（ambiguous の状態・commit-blocked）。combobox ではない。data/references.yaml の hot-date" }
   - { name: "@chatwoot/natural-date", released: 2026-11-30, headless: true, ja: false, note: "読み取り器だけ。候補を最大 5 件。週 1.6 万ダウンロード" }
   - { name: "@tabworthy/components", released: 2026-11-20, headless: false, ja: false, note: "chrono-node で 1 つだけ読む。APG の datepicker dialog" }
   - { name: shadcn/ui Natural Language Picker, headless: false, ja: false, note: "公式の例。chrono-node で 1 つだけ読む。コピペで入る", url: https://ui.shadcn.com/docs/components/radix/date-picker }

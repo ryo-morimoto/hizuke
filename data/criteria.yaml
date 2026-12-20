@@ -33,7 +33,7 @@ criteria:
     rule: 世界の標準に決める口があるものは、その口で決めさせる。独自の設定を並べない
     check: CLDR・BCP 47・Temporal・Intl に、同じことを決める値か拡張はあるか
     because: 利用者の環境の設定がそのまま効き、世界に広げたときに外さなくて済む
-    from: [D-090, week-start, weekend, calendar, docs/research/standards.md]
+    from: [D-090, week-start, weekend, calendar, cldr-intl]
   - id: C-03
     group: decidable
     status: draft
@@ -80,7 +80,7 @@ criteria:
     rule: 慣習に揃えるときは、いちばんシェアが多く、人のメンタルモデルが共有されている標準に揃える。今の既定もそれに合わせて変えてよい
     check: この振る舞いは、シェアの多いアプリと標準（Excel・APG・OS の部品など）の多くで同じか
     because: 使う人が別のアプリで覚えた操作が、そのまま通じる
-    from: [D-090, docs/research/headless-ui.md, docs/research/standards.md]
+    from: [D-090, apg-combobox, apg-datepicker-dialog, excel-keyboard-shortcuts]
     tension: "C-10（外の事実を部品に持ち込まない）。標準のキーが外（ホスト）のキーとぶつかるときは、標準を優先し、ぶつかることを文書に書く"
 
   - id: C-27
@@ -90,7 +90,7 @@ criteria:
     rule: 作るものの厚さ（層・軸・拡張点）は、扱う具体の広さに見合わせる。具体が 1 つの領域なら、既存の部品が持つものは作らず、自分にしか無いロジックに寄せる
     check: この層や部品は、既存のもので代わりが利くか。代わりが利かないのは、どの部分か
     because: 1 つの領域のために汎用の層を全部保守すると、厚さに見合う使い道が無い
-    from: [D-120, D-121, docs/research/competitors.md]
+    from: [D-120, D-121, hot-date, chatwoot-natural-date, ui-sdk]
     tension: "C-15（一般化は具体が 3 つそろうまで約束しない）とは同じ向き。広げるのは CP-domain3 のとき"
 
   # ── どの層・どの拡張点に置くか ──
@@ -100,7 +100,7 @@ criteria:
     rule: 世の中の出来事で直す必要が出るもの（言語・暦・制度・その一覧や表）は、core に写して持たない。外の仕組み（ICU・CLDR・ブラウザ）が持つなら実行時に引き、持たないならプラグインに出す
     check: これは改元・祝日・制度・ICU の更新で直す必要が出るか。出るなら、外が持っているか
     because: 写した表は古くなり、直すのが自分の仕事になる。保守の手間と判断を、それを一番よく知る側に置く
-    from: [D-092, docs/research/standards.md]
+    from: [D-092, cldr-intl, temporal-mdn]
     merged: [C-09]
   - id: C-08
     group: layering
@@ -108,7 +108,7 @@ criteria:
     rule: 拡張点は、不変条件を外せない形にする。プラグインは中間表現か値を返すだけで、検証と選ぶかどうかは core が決める
     check: 悪いプラグインを入れたとき、C-01 の性質が崩れるか
     because: 拡張できることと、主張が守られることを両立させる
-    from: [D-092, I-5, docs/design/api.md]
+    from: [D-092, I-5]
   - id: C-09
     group: layering
     status: merged
@@ -131,7 +131,7 @@ criteria:
     rule: 抽象化の段は、具体の場面を複数集めて事実の型にしてから決める。場面ごとに値が違う事実だけを軸にする
     check: 軸ごとに、値が違う場面を 2 つ以上言えるか
     because: 頭で考えた軸は、使われない軸と足りない軸を同時に生む
-    from: [D-096, docs/design/api.md]
+    from: [D-096]
   - id: C-12
     group: abstraction
     status: draft
@@ -159,7 +159,7 @@ criteria:
     rule: 一般化は、具体が 3 つ揃うまで約束しない。揃う前に出すなら、安定でないと識別子に印を付ける
     check: この一般化を支える具体の場面・実装は、いくつあるか
     because: 2 つの具体からの一般化は、3 つ目で崩れやすい（AI SDK の方針。3 つ目のコマンドパレットで「外の事実 1 つにまとめる」案が崩れた）
-    from: [D-102, D-103, docs/research/agent-friendly-api.md]
+    from: [D-102, D-103, ai-sdk, ui-sdk]
 
   # ── 公開 API の形 ──
   - id: C-16
@@ -168,7 +168,7 @@ criteria:
     rule: API の形は、防ぎたいエージェントの間違い（E1〜E6）で選ぶ。型で捕まるのは存在しない名前（E1）だけだと心得る
     check: この形は、E1〜E6 のどれを防ぎ、どれを防がないか
     because: 「export したから間違えにくい」は E1 にしか効かない。意味の取り違え（E2）や作り直し（E6）は別の手当てが要る
-    from: [docs/research/agent-friendly-api.md]
+    from: [ai-sdk, ui-sdk, webmcp-spec]
   - id: C-17
     group: public-api
     status: merged
@@ -181,21 +181,21 @@ criteria:
     rule: 名前は長くても明示的にし、隣の標準・ライブラリと同じ語彙を使う
     check: hizuke を知らないエージェントが推測で書いた名前は、当たるか
     because: hizuke はモデルの記憶に無い。推測が当たる名前なら、推測が正解になる
-    from: [docs/research/agent-friendly-api.md]
+    from: [ai-sdk, ui-sdk, webmcp-spec]
   - id: C-19
     group: public-api
     status: draft
     rule: 振る舞いを差し込む口は、値を返す export 関数か、実装を渡すインターフェースにする。文字列の選択肢は 1 つの軸の小さな閉じた集合に限る
     check: これを文字列で受けると、綴りの揺れや存在しない値を誰が捕まえるか
     because: AI SDK（isStepCount・ChatTransport）と UI SDK（createPopup）が同じ形を取る
-    from: [D-096, docs/research/agent-friendly-api.md]
+    from: [D-096, ai-sdk, ui-sdk]
   - id: C-20
     group: public-api
     status: draft
     rule: 呼ぶ側の指定が、いつも既定に勝つ。上書きの規則は 1 つにする
     check: 上書きの書き方を、JS のスプレッド以外で説明する必要があるか
     because: 新しい概念を覚えさせない
-    from: [docs/research/agent-friendly-api.md]
+    from: [ai-sdk, ui-sdk, webmcp-spec]
 
   # ── 判断の進め方 ──
   - id: C-21
@@ -225,4 +225,4 @@ criteria:
     rule: 調べたことは、一次の出典か実物で確かめ、確度（確認済み・要約のみ・推測）を付けて残す
     check: この事実は、自分で読んだか、要約を読んだだけか
     because: 要約と推測が事実の顔をして判断に入るのを防ぐ
-    from: [docs/research/agent-friendly-api.md, docs/research/standards.md]
+    from: [ai-sdk, ui-sdk, cldr-intl]
