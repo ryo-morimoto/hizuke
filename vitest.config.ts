@@ -16,6 +16,7 @@ export default defineConfig({
       '**/playwright-report/**',
       '**/artifacts/**',
       'tests/ui/**',
+      'tests/fixtures/**',
     ],
     clearMocks: true,
     watch: false,

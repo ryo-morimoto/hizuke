@@ -13,7 +13,7 @@
     "build": "pnpm -r --filter \"./packages/*\" run build",
     "check:context": "vitest run tests/context/check-context.test.ts",
     "check:trace": "vitest run tests/verification/traceability.test.ts",
-    "mutate": "node -e \"const fs=require('node:fs');const ok=['js','mjs','cjs','json','ts'].some((ext)=>fs.existsSync('stryker.config.'+ext)||fs.existsSync('stryker.conf.'+ext));if(!ok){console.error('mutate: stryker の設定がまだ無い（P5 で作る契約）');process.exit(1)}\" && stryker run",
+    "mutate": "node tests/verification/mutate-gate.mjs",
     "mutate:self": "vitest run tests/verification/mutation-gate.test.ts",
     "bench": "node bench/run_hizuke.mjs",
     "verify": "node tests/harness/verify-runner.mjs",
