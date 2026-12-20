@@ -683,4 +683,30 @@ decisions:
       - {"kind": "使い方", "text": "数字だけで済む手数の速さは、一般の利用者にも価値がある"}
     revisit_when: ["CP-report: 数字だけの入力が誤りのもとになっていると分かったとき", "CP-measure"]
     layer: core
+  - id: D-106
+    scope: policy
+    ref: defaults
+    area: defaults
+    status: decided
+    date: 2026-12-20
+    decision: 一般の既定では、何も打っていないときの決まった候補は 今日・明日・来週の月曜・1週間後。明後日と今月末は業務の表の選んだ値に残す
+    rationale: 既定は選択肢を減らし、人の判断を減らすためのもの。いちばん多い使い方に合わせ、他の場面でも気にせず使える値にする（C-25）
+    assumes:
+      - {"kind": "使い方", "text": "いちばん多い使い方は、近い先の日を入れること"}
+      - {"kind": "使い方", "text": "4 つの候補は、関係のない場面（誕生日など）で出ても邪魔にならない"}
+    revisit_when: ["CP-report: 既定の候補が使われない・邪魔だという報告", "CP-measure"]
+    layer: core
+  - id: D-107
+    scope: policy
+    ref: offset-anchor
+    area: base-date
+    status: decided
+    date: 2026-12-20
+    decision: 一般の既定では、入れ直すとき、ずらす言い方（4日遅れ・3日早め）は設定してある日から数える。後・前の言い方（3日後・2週間前）は、設定してある日からと今日からの両方を出し、設定してある日を先頭にして選ばない。業務の表は D-004（全部、設定してある日から）を選んだ値に残す
+    assumes:
+      - {"kind": "事実", "text": "ずらす言い方は、言葉そのものが設定してある日からずらす意味を持つ"}
+      - {"kind": "使い方", "text": "フォームで入れ直すとき、後・前を今日から数える人もいる"}
+      - {"kind": "価値", "text": "読みが割れたら選ばない（I-2）"}
+    revisit_when: ["CP-locale2: ずらす言い方と後・前の区別が無い言語を足すとき", "CP-report"]
+    layer: core
 

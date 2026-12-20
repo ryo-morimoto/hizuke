@@ -185,18 +185,19 @@ policies:
   - id: offset-anchor
     question: 入れ直すとき、差分の言い方（4日遅れ）を何から数えるか
     options:
-      - { value: base, meaning: 設定してある日付 }
-      - { value: today, meaning: 今日 }
-    default: base
-    default_status: open   # 業務の表の値を写しただけ。一般の既定は data/revisit.yaml の質問で決める（Q-01）
+      - { value: base, meaning: 差分の言い方は全部、設定してある日から }
+      - { value: today, meaning: 差分の言い方は全部、今日から }
+      - { value: "shift:base,relative:both", meaning: "ずらす言い方（遅れ・早め）は設定してある日から。後・前は両方を出し、設定してある日を先頭にして選ばない" }
+    default: "shift:base,relative:both"
+    default_status: decided   # 一般の既定（D-107）
     owner: integrator
     choices:
       - { context: ja・業務の表, value: base, status: decided, date: 2026-12-17, decisions: [D-004] }
 
   - id: defaults
     question: 何も打っていないときに出す決まった候補（中間表現の並び）
-    default: [today, "offset:+1d", "offset:+2d", start-of-next-week, "offset:+7d", end-of-month]
-    default_status: open   # 業務の表の値を写しただけ。一般の既定は data/revisit.yaml の質問で決める（Q-01）
+    default: [today, "offset:+1d", start-of-next-week, "offset:+7d"]
+    default_status: decided   # 一般の既定（D-106）。いちばん多い使い方に合わせ、他の場面でも邪魔にならない候補だけ
     owner: integrator
     choices:
       - { context: ja・業務の表, value: [today, "offset:+1d", "offset:+2d", start-of-next-week, "offset:+7d", end-of-month], status: decided, date: 2026-12-20, decisions: [D-070, D-071] }
