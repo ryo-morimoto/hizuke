@@ -9,7 +9,9 @@
 | `results/main.tsv` `results/extra.tsv` | 判定（`OK` / `MIS` / `NULL` / `MULTI`）・返した日付・マッチした文字列 |
 | `results/matrix.md` | 判定表と件数表 |
 | `results/raw/<main\|extra>/*.json` | 各ライブラリの生出力 |
-| `runners/` | ライブラリごとの実行スクリプトと判定（`judge.py`） |
+| `metrics.md` | draft で出す数値の定義と実測の範囲（D-123） |
+| `runners/` | ライブラリごとの実行スクリプトと判定（`judge.py`）・集計（`metrics.py`） |
+| `runners/test_metrics.py` | `metrics.py` の回帰テスト |
 
 ## `expected` の値
 

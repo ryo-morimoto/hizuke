@@ -870,4 +870,17 @@ decisions:
       - {"kind": "事実", "text": "CLDR（Node 26 の Intl）で、週の始まりは ja-JP・ko-KR・en-US が日曜、zh-CN・en-GB が月曜。日付の並びは ja-JP・ko-KR・zh-CN が年月日、en-US が月日年、en-GB が日月年"}
     revisit_when: ["CP-locale2: 2 つ目のロケールを足すとき", "CP-report: 5 つの他のロケールを求められたとき"]
     note: 中国は簡体字（zh-CN）。台湾・香港（zh-TW・zh-HK）は範囲の外
+  - id: D-123
+    scope: project
+    area: process
+    status: decided
+    date: 2026-12-20
+    decision: draft で出す数値は、47 件の bench で silent wrong 0/47（片側 95% 上限 6.2%）・罠 0/15・仕様の読める一意入力で false rejection 0/26・候補網羅 26/26 とし、chrono-node との差は McNemar p = 0.25 と有意でないことも書く。影響は数値・前提・限界・比較対象を 1 組にした推計式で範囲として出し、速さは KLM のモデル見積もりに留める。draft の前に corpus を 300 件以上に広げ、target workflow の実入力 10〜20 件を held-out で確かめる。利用者実験と 2 人目のラベル付けは alpha に回す
+    rationale: 47 件の 0 件は上限 6.2% で、chrono-node 3/47 との差も有意でない。このままでは影響の数字として弱い。0/300 なら上限 1.0% になり、draft の「数値の見込み」に使える。一方、draft は npm に出さず（D-119）、n = 12 の利用者実験は alpha の CP-measure で行うのが範囲に合う。詳細は bench/metrics.md と bench/runners/metrics.py
+    assumes:
+      - {"kind": "事実", "text": "47 件の bench は main 35 件が hizuke のテスト由来、extra 12 件が独立、ラベルは 1 人。0/47 の片側 95% 上限は 6.2%"}
+      - {"kind": "事実", "text": "0/300 の片側 95% 上限は 1.0%。300 件以上なら影響の見込みの上限を 1% にできる"}
+      - {"kind": "使い方", "text": "draft の影響の説明は、実利用者の測定ではなく bench と KLM の見込みで足りる"}
+    revisit_when: ["CP-measure: 300 件以上の corpus と held-out の結果が出たとき", "CP-alpha: 2 人ラベルと利用者実験を alpha で行うとき"]
+    note: 数値は bench/runners/metrics.py で出し直す。判定は bench/runners/test_metrics.py
 

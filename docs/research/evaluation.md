@@ -4,6 +4,8 @@
 
 文献の書誌と確度は [`data/references.yaml`](../../data/references.yaml)。
 
+**draft で出す数字:** 指標の定義・47 件で言えること・実測の範囲は [`bench/metrics.md`](../../bench/metrics.md)（D-123）。draft は 47 件の値と上限、KLM をモデルの見積もりとして出し、利用者実験は alpha に回す。
+
 ## 指標
 
 MESSY DATETIMES（Both / Silent / False rejection）と同じ分け方にする。
@@ -29,7 +31,7 @@ MESSY DATETIMES（Both / Silent / False rejection）と同じ分け方にする�
 | 基準日 | 曜日・月末・年末・うるう年の位置を変えて複数 |
 | 正解 | 2 人が独立にラベルを付け、一致率と κ を出す |
 | 規模 | カテゴリごとに 50 件以上、合計 600〜1,000 件 |
-| 今ある分 | [`bench/`](../../bench/)（47 件・1 人のラベル） |
+| 今ある分 | [`bench/`](../../bench/)（47 件・1 人のラベル）。draft の範囲は [`bench/metrics.md`](../../bench/metrics.md) |
 
 ## 実験 2: 利用者（n = 5 → 12）
 
