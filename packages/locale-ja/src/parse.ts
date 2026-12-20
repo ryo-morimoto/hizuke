@@ -8,7 +8,7 @@ function parsed(reading: Reading, label: string): ParsedReading[] {
 }
 
 const WEEKDAY_PREFIX =
-  /^(来週の|次の|今週の|今週)?([月火水木金土日])曜日?$/u
+  /^(来週の|来週|次の|今週の|今週)?([月火水木金土日])曜日?$/u
 
 /**
  * 日本語の入力を中間表現の読みの並びに写す。
@@ -22,7 +22,7 @@ export function parseJapaneseDateText(input: string): ParsedReading[] {
   if (value === '') return []
 
   const fixed = findLexiconEntry(value)
-  if (fixed !== undefined) return parsed(fixed.reading, value)
+  if (fixed !== undefined) return parsed(fixed.reading, fixed.label)
 
   // 年つきの日付（ISO・スラッシュ・日本語・数字 8 桁）
   {
@@ -132,7 +132,7 @@ export function parseJapaneseDateText(input: string): ParsedReading[] {
         return parsed({ op: 'nextWeekday', weekday }, value)
       }
       const which =
-        prefix === '来週の'
+        prefix === '来週の' || prefix === '来週'
           ? 'next-week'
           : prefix === '今週の' || prefix === '今週'
             ? 'this-week'

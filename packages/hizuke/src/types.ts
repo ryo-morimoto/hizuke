@@ -120,6 +120,14 @@ export interface LocalePack {
   parse(input: string): ParsedReading[];
   near?(input: string): ParsedReading[];
   defaultLabel?(token: DefaultToken, resolved: ResolvedPolicy): string;
+  /** 数字だけの入力の読みごとのラベル。無いときは `parse` が付けた label を使う。 */
+  bareNumberLabel?(
+    reading: Extract<Reading, { op: "bareNumber" }>,
+    option: "day-of-month" | "day-offset",
+    resolved: ResolvedPolicy,
+  ): string;
+  /** 月末に寄せたときの note。無いときはロケール非依存の `clamped` を使う。 */
+  monthClampedNote?(resolved: ResolvedPolicy): string;
 }
 
 /** 候補の種類。`model` は 1.0 の前に union へ入れておく（D-120）。 */
