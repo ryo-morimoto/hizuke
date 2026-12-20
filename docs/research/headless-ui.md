@@ -56,3 +56,23 @@
 | 公開 | npm の trusted publishing（OIDC）。npm CLI 11.5.1 以上・Node 22.14.0 以上・GitHub Actions の `id-token: write`。最初の公開は設定から 2 日以内 |
 | JSR | ESM のみ、slow types は既定で禁止 |
 | 名前 | `hizuke`・`kotoba-date`・`ja-date` は npm で空き（2026-12-20、404）。スコープ `@hizuke` の空きは未確認 |
+
+## 候補を開く・閉じるキーの慣習（2026-12-20）
+
+○ 公式に確認、△ 任意・限定的、✕ 別の用途、－ 記載なし。
+
+| キー | Excel（Win・Mac） | Excel（Web） | Google スプレッドシート | APG combobox | APG grid | ネイティブ select（Win） | AG Grid | MUI X | Handsontable | Airtable |
+| -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- |
+| Alt+↓ で開く | ○（Mac は Option+↓） | ○ | ✕（次のシート） | ○（任意） | － | ○（要約のみ） | ✕（列のメニュー） | ✕（行の並べ替えを有効にしたとき行を動かす） | ✕ | ✕（行を動かす） |
+| Alt+↑ で閉じる | － | ○ | ✕（前のシート） | ○（任意） | － | ○（要約のみ） | － | ✕ | － | ✕ |
+| Esc で閉じる・取り消す | ○ | ○ | － | ○ | ○ | － | △ | ○ | ○ | － |
+| Enter で確定 | ○ | ○ | － | ○ | △ | － | ○ | ○ | ○ | － |
+| Enter・F2 で編集を始める | ○（F2） | ○（F2） | － | － | ○ | － | ○ | △（Enter だけ） | ○ | － |
+
+出典: support.microsoft.com の Excel のショートカット、support.google.com/docs/answer/181110、w3.org/WAI/ARIA/apg の combobox・grid・combobox-datepicker、ag-grid.com、mui.com/x、handsontable.com、support.airtable.com。
+
+分かったこと:
+
+- いちばん共有されているのは、閉じる Esc、開く Alt+↓（Excel・APG・Windows のネイティブ select）。Alt+↑ で閉じるのは APG の任意と Excel の Web 版だけ。
+- Alt+↑↓ を行の移動に使うのは Airtable と MUI X（行の並べ替えを有効にしたとき）で、少数。Excel はセルで Alt+↓ を候補を開くのに使う。
+

@@ -73,6 +73,16 @@ criteria:
     from: [D-106]
     tension: "C-06（文脈で正解が変わるものに既定を置かない）。黙って間違えるもの（選ぶ・確定する）は C-06、出しても害の無いもの（選ばない候補）は C-25"
 
+  - id: C-26
+    group: decidable
+    status: stated
+    date: 2026-12-20
+    rule: 慣習に揃えるときは、いちばんシェアが多く、人のメンタルモデルが共有されている標準に揃える。今の既定もそれに合わせて変えてよい
+    check: この振る舞いは、シェアの多いアプリと標準（Excel・APG・OS の部品など）の多くで同じか
+    because: 使う人が別のアプリで覚えた操作が、そのまま通じる
+    from: [D-090, docs/research/headless-ui.md, docs/research/standards.md]
+    tension: "C-10（外の事実を部品に持ち込まない）。標準のキーが外（ホスト）のキーとぶつかるときは、標準を優先し、ぶつかることを文書に書く"
+
   # ── どの層・どの拡張点に置くか ──
   - id: C-07
     group: layering

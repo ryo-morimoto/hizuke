@@ -11,6 +11,8 @@ checkpoints:
   - { id: CP-touch,   when: "指で操作する端末を主に使う利用者が出たとき", check: "キーボード前提の決定が成り立つか" }
   - { id: CP-std,     when: "依存する標準・ブラウザが変わったとき（Temporal・CLDR・ICU・APG・ブラウザのキーの割り当て・IME のイベント）", check: "前提の kind: 事実 が今も正しいか" }
   - { id: CP-measure, when: "bench・使い勝手の測定・エージェントの実験の結果が出たとき", check: "前提の kind: 使い方 が測った値と合うか" }
+  - { id: CP-sr,      when: "スクリーンリーダー（NVDA・JAWS・VoiceOver・TalkBack）で確かめたとき", check: "ARIA と読み上げの決定が、実際の読み上げで伝わるか" }
+  - { id: CP-users,   when: "利用者の数が一定を超えたとき（目安は人が決める）", check: "破壊的変更の重さが変わったので、まだ変えられる決定を変えるなら今か" }
   - { id: CP-report,  when: "利用者やエージェントの報告で、前提と違う使われ方が分かったとき", check: "その使われ方が一部か、主か" }
 
 questions:
@@ -43,7 +45,9 @@ questions:
     question: "表のセルで、候補リストを開くキーと閉じるキーの組み合わせ"
     affects: [D-066]
   - id: Q-06
-    status: open
+    status: answered
+    date: 2026-12-20
+    answer: "2 つ足す。CP-sr（スクリーンリーダーで確かめたとき）と CP-users（利用者の数が一定を超えたとき）"
     question: "見直しの時機（checkpoints）の一覧は、これで足りるか"
     affects: []
   - id: Q-07
