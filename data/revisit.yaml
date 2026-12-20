@@ -1,0 +1,40 @@
+# 見直しの時機と、前提を確かめるための質問（正本）。
+# checkpoints: 決定を見直す時機。decisions の revisit_when・resolve_by から id で引く
+# questions:   前提が人に確かめられていないもの。1〜2 件ずつ答えてもらい、answer と date を書く
+schema: 1
+checkpoints:
+  - { id: CP-impl,    when: "実装を始めるとき（今はリポジトリに実装を置かない）", check: "仮の決定（provisional）を、動くもので確かめる" }
+  - { id: CP-alpha,   when: "最初に npm へ出す前", check: "公開 API に関わる決定と、まだ決めていないこと（open）を全部閉じる" }
+  - { id: CP-1.0,     when: "1.0 を出す前", check: "公開 API の安定を約束してよいか。experimental の印を外せるか" }
+  - { id: CP-locale2, when: "2 つ目のロケールの束を足すとき", check: "日本語の束で決めたことが、core の決定に紛れていないか" }
+  - { id: CP-scene3,  when: "表のセル・フォームの欄の他に、3 つ目の場面（ホスト）で使うとき", check: "軸が足りるか、全場面で同じと置いた振る舞いが崩れないか" }
+  - { id: CP-touch,   when: "指で操作する端末を主に使う利用者が出たとき", check: "キーボード前提の決定が成り立つか" }
+  - { id: CP-std,     when: "依存する標準・ブラウザが変わったとき（Temporal・CLDR・ICU・APG・ブラウザのキーの割り当て・IME のイベント）", check: "前提の kind: 事実 が今も正しいか" }
+  - { id: CP-measure, when: "bench・使い勝手の測定・エージェントの実験の結果が出たとき", check: "前提の kind: 使い方 が測った値と合うか" }
+  - { id: CP-report,  when: "利用者やエージェントの報告で、前提と違う使われ方が分かったとき", check: "その使われ方が一部か、主か" }
+
+questions:
+  - id: Q-01
+    status: open
+    question: "OSS としての主な利用の場は、今の決定の元にした「業務の表で予定を入れ直す」のままか。一般のフォームも同じ重みで扱うか"
+    affects: [D-003, D-004, D-020, D-021, D-042, D-051, D-070, D-071]
+  - id: Q-02
+    status: open
+    question: "D-010・D-011（2 つのモード）は、D-096（4 つの軸）で置き換わったか。置き換わったなら superseded にする"
+    affects: [D-010, D-011]
+  - id: Q-03
+    status: open
+    question: "「次の金曜」の読みの順（翌週の金曜が先）の根拠は英語のライブラリ。日本語でも同じと想定してよいか、根拠を取るか"
+    affects: [D-024]
+  - id: Q-04
+    status: open
+    question: "「来週は月曜から始まる」の根拠は持ち主の感覚。この前提のまま決定としてよいか、調べた根拠を前提にするか"
+    affects: [D-095, D-099]
+  - id: Q-05
+    status: open
+    question: "表のセルで、候補リストを開くキーと閉じるキーの組み合わせ"
+    affects: [D-066]
+  - id: Q-06
+    status: open
+    question: "見直しの時機（checkpoints）の一覧は、これで足りるか"
+    affects: []
