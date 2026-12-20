@@ -824,4 +824,15 @@ decisions:
       - {"kind": "事実", "text": "今日の日付と暦の表示は Intl で取れる（Node 24 で実測）"}
     revisit_when: ["CP-std: Node 24 の保守が終わったとき（2028-04）。中を組み込みの Temporal に替えるか見直す", "CP-impl: 暦のプラグインを実装するとき（Intl で足りるかを確かめる）"]
     note: テストでは、自分で書いた計算の結果を Node 26 の組み込みの Temporal と突き合わせる
+  - id: D-119
+    scope: project
+    area: distribution
+    status: decided
+    date: 2026-12-20
+    decision: draft release は npm に出さない。動くものは、リポジトリの中か試しのページで見せる。npm に出す最初の版は alpha release にする
+    rationale: draft は範囲を絞った試しで、API が固まっていない。npm に出すと、固まっていない API に頼る利用者が生まれる。alpha を最初の版にすれば、CP-alpha（最初に npm へ出す前）の文がそのまま当てはまる
+    assumes:
+      - {"kind": "価値", "text": "固まっていない API を npm の利用者に渡さない"}
+    revisit_when: ["CP-impl: 実装を始めたとき（draft を見せる場所を決める）"]
+    note: 今はリポジトリに実装を置かない。draft の実装をリポジトリに置くのは、持ち主が許してから
 

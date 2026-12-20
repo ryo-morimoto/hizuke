@@ -23,6 +23,7 @@ milestones:
     done_when:
       - 絞った範囲が動く
       - 影響の説明が、数値の見込みつきで書けている
+    note: npm には出さない（D-119）。動くものは、リポジトリの中か試しのページで見せる
     checkpoints: [CP-impl, CP-measure]
   - id: M-alpha
     name: alpha release
