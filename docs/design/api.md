@@ -197,5 +197,5 @@ function refineSuggestion(
 | 配布 | ESM only（Node 22.12 以降は `require(esm)` が使える）/ dual |
 | JSR | core だけ併用 / しない |
 | Temporal | 値の型に使う / 文字列のまま |
-| 軸の名前 | `menuTrigger`（React Aria の語彙）など。長くても明示的な名前にする |
-| AI 向けの同梱 | 版と一致する `docs/`・`skills/` を npm に同梱する（AI SDK・TanStack の形）/ しない |
+| 軸と API の名前 | 実装するときに決める（D-109）。候補は `menuTrigger`（React Aria の語彙）など。長くても明示的な名前にする |
+| AI 向けの同梱 | 同梱する。最初の版ではせず、alpha の後に入れる（D-110） |

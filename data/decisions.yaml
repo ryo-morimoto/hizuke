@@ -598,12 +598,13 @@ decisions:
   - id: D-098
     scope: ui
     area: commit
-    status: provisional
+    status: decided
     date: 2026-12-20
     decision: 離脱（A7）は設定の軸にせず、決まった振る舞いにする（一意に読めるときだけ入れる。D-053）
     layer: ui
-    unknown: "離脱で値を変えたくない場面があるか"
-    resolve_by: ["CP-scene3"]
+    assumes:
+      - {"kind": "事実", "text": "集めた 6 つの場面で、離脱の振る舞いは同じだった"}
+    revisit_when: ["CP-scene3: 離脱で値を変えたくない場面が出たとき"]
   - id: D-099
     scope: policy
     ref: week-reckoning
@@ -719,4 +720,24 @@ decisions:
       - {"kind": "事実", "text": "Alt+↑↓ で行を動かす表は少数"}
     revisit_when: ["CP-std: Excel・APG のキーが変わったとき", "CP-report: Alt+↑↓ で行を動かす表で使われ、ぶつかりが問題になったとき"]
     note: Alt+↑↓ で行を動かす表（Airtable 型）では、日付の欄にフォーカスがある間は行を動かせない。文書に書く
+  - id: D-109
+    scope: project
+    area: api-shape
+    status: decided
+    date: 2026-12-20
+    decision: 軸と公開 API の名前は、実装するときに決める。それまでは敢えて決めない
+    rationale: 名前は、実装と使い方の例と一緒に見て決めるほうが当たる。先に決めると、実装の都合で変えたくなったときに変えにくい
+    assumes:
+      - {"kind": "価値", "text": "名前を決めるのは、実装と使い方の例が揃ってから"}
+    revisit_when: ["CP-impl: 実装を始めたとき"]
+  - id: D-110
+    scope: project
+    area: agent
+    status: decided
+    date: 2026-12-20
+    decision: 版と一致する docs と skill を npm のパッケージに同梱する。最初の版ではせず、alpha になった後に入れる
+    rationale: AI SDK・TanStack の形で、エージェントが版の違う説明を読む間違い（E3）を防ぐ。alpha の前は API が動くので、同梱した説明がすぐ古くなる
+    assumes:
+      - {"kind": "事実", "text": "エージェントは node_modules の中の docs と skill を読める（AI SDK が同梱している）"}
+    revisit_when: ["CP-alpha: alpha を出すとき"]
 

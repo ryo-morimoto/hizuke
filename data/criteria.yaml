@@ -1,5 +1,5 @@
 # 判断基準（正本）。個々の決定（decisions.yaml）を具体として抽象化したもの。
-# 1 項目に 1 つの基準。追加・統合・変更がある前提で置く（status: draft = 書き出しただけで、人が確かめていない。stated = 人が言葉にした）。
+# 1 項目に 1 つの基準。追加・統合・変更がある前提で置く（status: draft = 書き出しただけで、人が確かめていない。stated = 人が言葉にした。merged = 別の基準に統合した。merged_into に統合先を書き、id は使い回さない）。
 # rule:     基準そのもの
 # check:    当てはめるときに自分に問うこと
 # because:  なぜその基準か
@@ -87,10 +87,11 @@ criteria:
   - id: C-07
     group: layering
     status: draft
-    rule: 言語・文化・制度ごとに保守が要るものは、プラグインに出す。core は持たない
-    check: これは世の中の出来事（改元・祝日・制度の変更）で直す必要が出るか
-    because: 保守の手間と判断を、それを一番よく知る側に置く
-    from: [D-092]
+    rule: 世の中の出来事で直す必要が出るもの（言語・暦・制度・その一覧や表）は、core に写して持たない。外の仕組み（ICU・CLDR・ブラウザ）が持つなら実行時に引き、持たないならプラグインに出す
+    check: これは改元・祝日・制度・ICU の更新で直す必要が出るか。出るなら、外が持っているか
+    because: 写した表は古くなり、直すのが自分の仕事になる。保守の手間と判断を、それを一番よく知る側に置く
+    from: [D-092, docs/research/standards.md]
+    merged: [C-09]
   - id: C-08
     group: layering
     status: draft
@@ -100,18 +101,18 @@ criteria:
     from: [D-092, I-5, docs/design/api.md]
   - id: C-09
     group: layering
-    status: draft
-    rule: 外の仕組みが既に持つ一覧や表は、写して持たず、実行時に引く
-    check: この表は、ICU・CLDR・ブラウザの更新で勝手に新しくなるか
-    because: 写した表は古くなり、直すのが自分の仕事になる
-    from: [D-092, docs/research/standards.md]
+    status: merged
+    merged_into: C-07
+    rule: （C-07 に統合した）外の仕組みが既に持つ一覧や表は、写して持たず、実行時に引く
+    from: [D-092]
   - id: C-10
     group: layering
     status: draft
-    rule: 外（ホスト）の事実は、部品の API に持ち込まない。部品が持つのは「渡すか、渡さないか」までで、外が何をするかは外が決める
-    check: この値の名前に、行・セル・送信など外の言葉が出てくるか
-    because: 外の場面は無数にあり、部品が知ると場面ごとに部品が変わる
+    rule: 外（ホスト）の事実と場面は、部品の公開 API に持ち込まない。部品が持つのは、渡すか渡さないかと、場面ごとに値が違う必須の軸まで。場面の名前を付けた束（preset・場面ごとの関数）は出さず、場面から軸の値を選ぶ表を文書に置く
+    check: この名前に行・セル・送信など外の言葉が出てくるか。場面を 1 つ足したとき、公開 API の名前が増えるか
+    because: 外の場面は無数にあり、部品が知ると場面ごとに部品が変わる。束は場面の数だけ増え、選び違いと、束を使わない作り直しを生む（UI SDK も preset は部品を作る層にだけ置く）
     from: [D-096, D-097, D-103]
+    merged: [C-17]
 
   # ── どこまで抽象化するか ──
   - id: C-11
@@ -131,16 +132,16 @@ criteria:
   - id: C-13
     group: abstraction
     status: draft
-    rule: 設定の値は、小さな閉じた選択肢にする。集合・表・関数を受ける設定は、公開 API に出さない
-    check: この設定の値の組み合わせを、全部テストに書けるか
-    because: 集合や表を受けると、検査できない組み合わせが利用者の側に生まれる
+    rule: 公開 API の設定は、小さな閉じた選択肢にする。集合・表・関数を受ける設定と、出来事を外の関数に決めさせる形（逃げ道）は、拡張点にだけ置き、公開 API に出さない
+    check: この設定の値の組み合わせを、全部テストに書けるか。出来事の種類が 1 つ増えたら、利用者のコードが壊れるか
+    because: 集合・表・関数を受けると、検査できない組み合わせが利用者の側に生まれ、出来事の数だけ公開の契約が変わる
     from: [D-097, D-094]
+    merged: [C-14]
   - id: C-14
     group: abstraction
-    status: draft
-    rule: 出来事を外の関数に決めさせる形（逃げ道）は、拡張点としてだけ扱い、公開 API に出さない
-    check: 出来事の種類が 1 つ増えたら、利用者のコードが壊れるか
-    because: 出来事の数だけ公開の契約が変わり、使いづらくなる
+    status: merged
+    merged_into: C-13
+    rule: （C-13 に統合した）出来事を外の関数に決めさせる形は、拡張点としてだけ扱う
     from: [D-094]
   - id: C-15
     group: abstraction
@@ -160,10 +161,9 @@ criteria:
     from: [docs/research/agent-friendly-api.md]
   - id: C-17
     group: public-api
-    status: draft
-    rule: 場面の名前を付けた束（preset・場面ごとの関数）を、アプリを作る層に出さない。場面は、必須の軸と、場面から値を選ぶ表で表す
-    check: 場面を 1 つ足したとき、公開 API の名前が増えるか
-    because: 束は場面の数だけ増え、選び違いと、束を使わない作り直しを生む（UI SDK も preset は部品を作る層にだけ置く）
+    status: merged
+    merged_into: C-10
+    rule: （C-10 に統合した）場面の名前を付けた束を、アプリを作る層に出さない
     from: [D-103]
   - id: C-18
     group: public-api
