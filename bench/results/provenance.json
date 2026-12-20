@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-20T13:01:43.678Z",
+  "command": "pnpm bench",
+  "today": "2026-12-17",
+  "timezone": "Asia/Tokyo",
+  "git": {
+    "branch": "ryo-81",
+    "commit": "c4a766cdccefe41aecdbb22be6bbc9cea9a9d18e",
+    "dirty": false
+  },
+  "environment": {
+    "node": "v26.15.1",
+    "python": "Python 3.14.10",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "corpus": {
+    "main": {
+      "path": "bench/corpus/main.tsv",
+      "sha256": "355bfa0b9e4463028dba807cdd7b1f162d0e5d670f169cd5dac60e6755f070f0"
+    },
+    "extra": {
+      "path": "bench/corpus/extra.tsv",
+      "sha256": "8e75c99c9bc8e84b903bdfa66651a27fb5f1d344e315c1094304c4b543d769ec"
+    }
+  },
+  "runners": {
+    "runner": {
+      "path": "bench/run_hizuke.mjs",
+      "sha256": "23fce4a6064565e21a8557606bb90c6148f0d9e14e48721990e1e64f28a9be17"
+    },
+    "judge": {
+      "path": "bench/runners/judge.py",
+      "sha256": "7890bfd832b3f1eb3d0dc6418524484be249e24d3441c68a84189a9fa53e291a"
+    },
+    "metrics": {
+      "path": "bench/runners/metrics.py",
+      "sha256": "444981f6f67044674d03a5efa92b7bd15eaaa0b23fb7af26c86a73b6ef2633bc"
+    },
+    "tests": {
+      "path": "bench/runners/test_metrics.py",
+      "sha256": "9bf6bfb7ced1e2d1bb9a429f50979b4a7c5e872ad947186f70a3f6b6a086c7db"
+    }
+  },
+  "hizuke": {
+    "source": "a439cbbd33b3298aa9eaacb7577e4e5f113131a5cecd64d860898b4b19a8670c",
+    "localeJaSource": "798f458cea9b86010f60aa718f9e9c219038cb02e9bdcfa66ae830cbb1976ddc",
+    "build": [
+      {
+        "path": "packages/hizuke/dist/index.js",
+        "sha256": "b103c70a5c1328c4f84809590ffced77670e571dab24dcce40eaaeba6707a137"
+      },
+      {
+        "path": "packages/locale-ja/dist/index.js",
+        "sha256": "e212de5ba9e95b69c0d38edbaab541996c4b057275c045b39313deec40d66c31"
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "path": "artifacts/bench/raw/main/hizuke.json",
+      "sha256": "de85a4b883a0786b0ab17d45be153904ad1dab6e533ee7b718f9f5a10cf965f4"
+    },
+    {
+      "path": "artifacts/bench/raw/extra/hizuke.json",
+      "sha256": "44dc00e42cb247fd6cb7628c92150daafcb973b1d5269b07de5064b6c32a8661"
+    },
+    {
+      "path": "artifacts/bench/matrix.md",
+      "sha256": "5d38aedd09b834c8436057e93a6450d0c32b665cb6b5cf408a7670d93bbb01b3"
+    },
+    {
+      "path": "artifacts/bench/summary.json",
+      "sha256": "2286debe9ea475e286cb0b4a9097f66a5d02592c0c3f158141f10c20dac3c28d"
+    },
+    {
+      "path": "artifacts/bench/metrics.md",
+      "sha256": "69c528668ebf1560878ca6a79db2f5f02b0f12410aca29e27f5dfb9acb706aa6"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "bench/results/main.tsv",
+      "sha256": "626777209559090b4679b576d5e81e116dd7e4bcf460e60803f3db7d7ba393b6"
+    },
+    {
+      "path": "bench/results/extra.tsv",
+      "sha256": "e204c5b8236c60a2375cb9018e8cd2437960e30496efae260b6548ef7174ac6b"
+    },
+    {
+      "path": "bench/results/matrix.md",
+      "sha256": "5d38aedd09b834c8436057e93a6450d0c32b665cb6b5cf408a7670d93bbb01b3"
+    },
+    {
+      "path": "bench/results/metrics.md",
+      "sha256": "69c528668ebf1560878ca6a79db2f5f02b0f12410aca29e27f5dfb9acb706aa6"
+    }
+  ]
+}

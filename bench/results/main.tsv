@@ -1,39 +1,39 @@
 lib	id	input	base	expected	class	flag	kind	dates	matched	note
-ours	1	明日		2026-12-18	OK		single	2026-12-18	明日	
-ours	2	あした		2026-12-18	OK		single	2026-12-18	あした	
-ours	3	明後日		2026-12-19	OK		single	2026-12-19	明後日	
-ours	4	一昨日		2026-12-15	OK		single	2026-12-15	一昨日	
-ours	5	3日後		2026-12-20	OK		single	2026-12-20	3日後	
-ours	6	三日後		2026-12-20	OK		single	2026-12-20	三日後	
-ours	7	4日遅れ	2026-12-15	2026-12-19	OK		single	2026-12-19	4日遅れ	
-ours	8	2週間後		2026-12-31	OK		single	2026-12-31	2週間後	
-ours	9	1か月後	2027-01-31	2027-02-28	OK		single	2027-02-28	1か月後	
-ours	10	来月12日		2027-01-12	OK		single	2027-01-12	来月12日	
-ours	11	1/12		2027-01-12	OK		single	2027-01-12	1/12	+他1候補
-ours	12	12		AMBIGUOUS	MULTI		multi	2027-01-12 | 2026-12-29		exact/exact
-ours	13	12日		2027-01-12	OK		single	2027-01-12	12日	
-ours	14	来週		AMBIGUOUS	MULTI		multi	2026-12-21 | 2026-12-24		exact/exact
-ours	15	次の金曜		AMBIGUOUS	MULTI		multi	2026-12-25 | 2026-12-18		exact/exact
-ours	16	来週の金曜		2026-12-25	OK		single	2026-12-25	来週の金曜	
-ours	17	金曜		2026-12-18	OK		single	2026-12-18	金曜	
-ours	18	月末		2026-12-31	OK		single	2026-12-31	月末	
-ours	19	来月末		2027-01-31	OK		single	2027-01-31	来月末	
-ours	20	今週末		AMBIGUOUS	MULTI		multi	2026-12-19 | 2026-12-20		exact/exact
-ours	21	再来週		AMBIGUOUS	MULTI		multi	2026-12-28 | 2026-12-31		exact/exact
-ours	22	2026-12-25		2026-12-25	OK		single	2026-12-25	2026-12-25	
-ours	23	２０２６／１２／２５		2026-12-25	OK		single	2026-12-25	２０２６／１２／２５	
-ours	24	20261225		2026-12-25	OK		single	2026-12-25	20261225	
-ours	25	2026年12月25日		2026-12-25	OK		single	2026-12-25	2026年12月25日	
-ours	26	25日に		2026-12-25	OK		single	2026-12-25	25日に	
-ours	27	2月30日		REJECT	NULL		null			
-ours	28	2026-02-30		REJECT	NULL		null			
-ours	29	あすた		NO_PARSE_OR_SUGGEST	MULTI		multi	2026-12-18		fuzzy
-ours	30	昨日		2026-12-16	OK		single	2026-12-16	昨日	
-ours	31	令和8年12月25日		2026-12-25	NULL		null			
-ours	32	今週中		AMBIGUOUS	NULL		null			
-ours	33	12/25 15時		2026-12-25	NULL		null			
-ours	34	来年1月		AMBIGUOUS	NULL		null			
-ours	35	3営業日後		AMBIGUOUS	NULL		null			
+hizuke	1	明日		2026-12-18	OK		single	2026-12-18	明日	
+hizuke	2	あした		2026-12-18	OK		single	2026-12-18	あした	
+hizuke	3	明後日		2026-12-19	OK		single	2026-12-19	明後日	
+hizuke	4	一昨日		2026-12-15	OK		single	2026-12-15	一昨日	
+hizuke	5	3日後		2026-12-20	OK		single	2026-12-20	3日後	
+hizuke	6	三日後		2026-12-20	OK		single	2026-12-20	三日後	
+hizuke	7	4日遅れ	2026-12-15	2026-12-19	OK		single	2026-12-19	4日遅れ	
+hizuke	8	2週間後		2026-12-31	OK		single	2026-12-31	2週間後	
+hizuke	9	1か月後	2027-01-31	2027-02-28	OK		single	2027-02-28	1か月後	
+hizuke	10	来月12日		2027-01-12	OK		single	2027-01-12	来月12日	
+hizuke	11	1/12		2027-01-12	OK		single	2027-01-12	1/12	+他1候補
+hizuke	12	12		AMBIGUOUS	MULTI		multi	2027-01-12 | 2026-12-29		exact/exact
+hizuke	13	12日		2027-01-12	OK		single	2027-01-12	12日	
+hizuke	14	来週		AMBIGUOUS	MULTI		multi	2026-12-21 | 2026-12-24		exact/exact
+hizuke	15	次の金曜		AMBIGUOUS	MULTI		multi	2026-12-25 | 2026-12-18		exact/exact
+hizuke	16	来週の金曜		2026-12-25	OK		single	2026-12-25	来週の金曜	
+hizuke	17	金曜		2026-12-18	OK		single	2026-12-18	金曜	
+hizuke	18	月末		2026-12-31	OK		single	2026-12-31	月末	
+hizuke	19	来月末		2027-01-31	OK		single	2027-01-31	来月末	
+hizuke	20	今週末		AMBIGUOUS	MULTI		multi	2026-12-19 | 2026-12-20		exact/exact
+hizuke	21	再来週		AMBIGUOUS	MULTI		multi	2026-12-28 | 2026-12-31		exact/exact
+hizuke	22	2026-12-25		2026-12-25	OK		single	2026-12-25	2026-12-25	
+hizuke	23	２０２６／１２／２５		2026-12-25	OK		single	2026-12-25	２０２６／１２／２５	
+hizuke	24	20261225		2026-12-25	OK		single	2026-12-25	20261225	
+hizuke	25	2026年12月25日		2026-12-25	OK		single	2026-12-25	2026年12月25日	
+hizuke	26	25日に		2026-12-25	OK		single	2026-12-25	25日に	
+hizuke	27	2月30日		REJECT	NULL		null			
+hizuke	28	2026-02-30		REJECT	NULL		null			
+hizuke	29	あすた		NO_PARSE_OR_SUGGEST	MULTI		multi	2026-12-18		fuzzy
+hizuke	30	昨日		2026-12-16	OK		single	2026-12-16	昨日	
+hizuke	31	令和8年12月25日		2026-12-25	NULL		null			
+hizuke	32	今週中		AMBIGUOUS	NULL		null			
+hizuke	33	12/25 15時		2026-12-25	NULL		null			
+hizuke	34	来年1月		AMBIGUOUS	NULL		null			
+hizuke	35	3営業日後		AMBIGUOUS	NULL		null			
 chrono	1	明日		2026-12-18	OK		single	2026-12-18	明日	
 chrono	2	あした		2026-12-18	OK		single	2026-12-18	あした	
 chrono	3	明後日		2026-12-19	NULL		null			
