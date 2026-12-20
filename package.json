@@ -1,0 +1,39 @@
+{
+  "name": "hizuke-workspace",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=26.15.1"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json && pnpm -r --filter \"./packages/*\" run typecheck",
+    "test": "vitest run",
+    "build": "pnpm -r --filter \"./packages/*\" run build",
+    "check:context": "vitest run tests/context/check-context.test.ts",
+    "check:trace": "vitest run tests/verification/traceability.test.ts",
+    "mutate": "node -e \"const fs=require('node:fs');const ok=['js','mjs','cjs','json','ts'].some((ext)=>fs.existsSync('stryker.config.'+ext)||fs.existsSync('stryker.conf.'+ext));if(!ok){console.error('mutate: stryker の設定がまだ無い（P5 で作る契約）');process.exit(1)}\" && stryker run",
+    "mutate:self": "vitest run tests/verification/mutation-gate.test.ts",
+    "bench": "node bench/run_hizuke.mjs",
+    "verify": "node tests/harness/verify-runner.mjs",
+    "verify:quick": "node tests/harness/verify-runner.mjs quick",
+    "verify:ui": "node tests/harness/verify-runner.mjs ui",
+    "verify:full": "node tests/harness/verify-runner.mjs full",
+    "test:harness": "vitest run tests/harness"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@hizuke/locale-ja": "workspace:*",
+    "@playwright/test": "1.66.1",
+    "@stryker-mutator/core": "10.2.0",
+    "@stryker-mutator/vitest-runner": "10.2.0",
+    "@types/node": "26.6.12",
+    "fast-check": "5.0.1",
+    "hizuke": "workspace:*",
+    "tsdown": "0.23.11",
+    "typescript": "7.1.2",
+    "vite": "8.4.4",
+    "vitest": "5.1.2",
+    "yaml": "2.9.1"
+  }
+}
