@@ -5,7 +5,7 @@
 schema: 1
 reference_date: 2026-12-17
 libraries:
-  - name: hizuke（参照実装・非公開）
+  - name: hizuke（このリポジトリの実装）
     language: TypeScript
     version: 0.0.0
     ja_support_source: run
