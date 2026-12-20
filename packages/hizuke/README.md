@@ -37,8 +37,8 @@
 
 | パッケージ | 中身 | 依存 | 状態 |
 | -- | -- | -- | -- |
-| `hizuke` | 層 0〜1。中間表現・解決・検証・policy | なし（ISO の暦の計算は自前、今日と暦の表示は Intl。Temporal は使わない。D-118） | 設計 |
-| `@hizuke/locale-ja` | 層 2。日本語の語・正規化（全角・漢数字・助詞）・ひらがなの読みでの比べ方 | `hizuke` | 設計 |
+| `hizuke` | 層 0〜1。中間表現・解決・検証・policy | なし（ISO の暦の計算は自前、今日と暦の表示は Intl。Temporal は使わない。D-118） | スパイク実装（層 1 の縦切り） |
+| `@hizuke/locale-ja` | 層 2。日本語の語・正規化（全角・漢数字・助詞）・ひらがなの読みでの比べ方 | `hizuke` | スパイク実装（層 2 の日本語の束） |
 | `examples/` | 層 3。既存の combobox につなぐ例（npm には出さない） | `hizuke` ほか | 設計 |
 | `@hizuke/resolver-*` | 層 4。decision モデルのアダプター（任意） | `fetch` | 設計 |
 
@@ -87,7 +87,36 @@ core は依存を持たず Temporal を使わない（D-118）。公開する日
 
 ## 公開 API の契約
 
-設計型は [`packages/hizuke/src/types.ts`](src/types.ts) にある。
+設計型は [`packages/hizuke/src/types.ts`](src/types.ts) にある。名前は実装時に決めた（D-109 → D-132）。
+
+### 入口（D-132）
+
+層 1 の入口は `createDateReader(pack)` が返す `DateReader` の `suggest(input, context?)` と
+`resolvePolicy(context?)`。層 2 の束は `LocalePack` として渡し、日本語の束は
+`@hizuke/locale-ja` の `jaLocalePack` を使う。`context` は `today`・`base`・`locale`・`policy` を持つ。
+
+```ts
+import { createDateReader } from 'hizuke'
+import { jaLocalePack } from '@hizuke/locale-ja'
+
+const reader = createDateReader(jaLocalePack)
+const suggestion = reader.suggest('明日', { today: '2026-12-17', locale: 'ja-JP' })
+const resolved = reader.resolvePolicy({ locale: 'ja-JP', policy: {} })
+```
+
+`resolvePolicy` は一般の既定を補う。`data/policies.yaml` の「ja・業務の表」が選んだ値は、
+呼ぶ側が `policy` で渡す（一般の既定と業務の表の値を core に埋め込まない）。
+
+| 層 2 の束（`LocalePack`） | 役割 |
+| -- | -- |
+| `parse(input)` | 入力を中間表現 `ParsedReading`（`Reading` と `label`）の並びに写す |
+| `near(input)` | 読めない入力に近い読みを返す（近い候補は数字を直さない。I-3） |
+| `weekReckoning` | policy `week-reckoning` の `pack` が使う既定 |
+| `defaultLabel(token, resolved)` | 決まった候補のラベル |
+
+中間表現 `Reading` は `date`・`monthDay`・`dayOfMonth`・`monthDayOffset`・`day`・`offset`・
+`week`・`weekday`・`nextWeekday`・`bareNumber`・`endOfMonth`・`weekend` のタグ付き union。
+暦の計算・検証（I-1）・寄せた印（I-4）・policy の適用は層 1 が持つ。
 
 ### 読み取りの結果
 
@@ -98,7 +127,7 @@ core は依存を持たず Temporal を使わない（D-118）。公開する日
 | `decided` | 読みが 1 つ | 0 |
 | `ambiguous` | 読みが割れる | -1 |
 | `unreadable` | どの規則でも読めない（近い候補はあってもよい） | -1 |
-| `nonexistent` | 形は読めたが存在しない日 | -1 |
+| `nonexistent` | 形は読めたが存在しない日（年の範囲外・月の寄せの拒否を含む） | -1 |
 | `empty` | 空の入力 | -1 |
 
 `selected: -1` だけでは decision モデルへ回すか、どのエラー文を出すかを決められないため、
@@ -156,9 +185,26 @@ policy を足すときは `data/policies.yaml` から足す。
 出典は [`data/references.yaml`](../../data/references.yaml) の `typesafe-jaggedness`・`typesafe-date-cookbook`・
 `decision-model-apis`・`decision-calibration-2026`・`jev-refusal-2026`。
 
+## S1 スパイクで分かったこと
+
+層 1 の縦切り（`packages/hizuke/src`）と日本語の束（`packages/locale-ja/src`）を置き、
+契約スイート（`tests/spike/core-contract.test.ts`）・受け入れ例（`tests/spike/acceptance.test.ts`）・
+bench 47 件（`pnpm bench`）を通した。仕様と実装の食い違い・未決の解釈・追加が必要な決定とテストは次のとおり。
+
+| 種類 | 内容 |
+| -- | -- |
+| 意図した差 | bench の期待列の `今週中`・`来年1月`・`3営業日後` は目標値（AMBIGUOUS）。D-128 が open なので実装は読まない（候補なし） |
+| 解釈を決めた | `再来週` は D-127 の「読みの順は next-week に従う」に従い、来週と同じ 2 読み（翌週の初日 +14 日、今日 +14 日）を並べる。bench 21 と一致 |
+| 解釈を決めた | `来月31日` のように明示した月の日が存在しないときは `month-overflow` を適用せず `nonexistent` にする。`month-overflow` は差分の月計算だけに使う |
+| 未決の解釈 | fuzzy の近い候補は `あすた→明日`・`Nにちご→N日後`・`来月→来月月末` の最小限。規則と語彙は未決（G-60 と関連） |
+| 未決の解釈 | ラベルの文言は正規化した入力や読みの数字をそのまま使う。読みごとの説明的なラベル（「翌週の金曜日」「7日後」など）は層 2 の未決 |
+| 未決の解釈 | `calendar: "locale"` の非グレゴリオ暦は暦プラグイン（D-092）が未実装のため `locale` のまま返す |
+| 未決の解釈 | D-119 の note は「今はリポジトリに実装を置かない」。このスパイクは使い捨ての縦切りとして置いた。残すかは持ち主が決める |
+| 追加が必要なテスト | 月の日の存在しない日（`来月31日`）の扱い、fuzzy の規則と語彙、ラベル文言、暦プラグインの解決 |
+
 ## 後で決めること
 
 | 項目 | いつ・どう決めるか |
 | -- | -- |
-| API の名前 | 実装するときに決める（D-109） |
+| 公開 API の名前 | 実装時に決めた（D-109 → D-132） |
 | AI 向けの同梱 | alpha の後に入れる（D-110） |

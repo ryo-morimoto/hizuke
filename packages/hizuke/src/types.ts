@@ -4,11 +4,20 @@
  * このファイルは hizuke の設計型と契約を置く正本。
  * 層・policy の解決順・decision モデルの契約は `packages/hizuke/README.md`、
  * 決定は `data/decisions.yaml`、人が決める点は `data/policies.yaml` にある。
- * 公開 API の名前は実装時に決める（D-109）。ここでの名前は設計上の仮のもの。
+ * 公開 API の名前は実装時に決める（D-109 → D-132）。
  */
 
 /** 曜日。曜日の値は `data/policies.yaml` の `week-start` などと対応する。 */
 export type Weekday = "sun" | "mon" | "tue" | "wed" | "thu" | "fri" | "sat";
+
+/** 決まった候補（何も打っていないとき）の 1 行。 */
+export type DefaultToken =
+  | "today"
+  | "offset:+1d"
+  | "offset:+2d"
+  | "start-of-next-week"
+  | "offset:+7d"
+  | "end-of-month";
 
 /**
  * 組み込む人が設定できる policy。
@@ -49,14 +58,7 @@ export type Policy = {
   /** 入れ直すとき、差分の言い方を何から数えるか。 */
   offsetAnchor?: "base" | "today" | "shift:base,relative:both";
   /** 何も打っていないときに出す決まった候補。 */
-  defaults?: (
-    | "today"
-    | "offset:+1d"
-    | "offset:+2d"
-    | "start-of-next-week"
-    | "offset:+7d"
-    | "end-of-month"
-  )[];
+  defaults?: DefaultToken[];
   /** 読めない入力に近い候補を出すか。 */
   fuzzy?: "on" | "off";
   /** どの入力を decision モデルへ送るか。 */
@@ -66,20 +68,59 @@ export type Policy = {
 /** 解決して実効値になった policy。`data/policies.yaml` の全項目が埋まる。 */
 export type ResolvedPolicy = Required<Policy>;
 
-/** ロケールの束が返す中間表現（読み）。日付への解決は層 1 が行う。 */
+/** 差分の単位。 */
+export type ReadingUnit = "day" | "week" | "month" | "year";
+
+/** 差分の言い方。遅れ・早めはずらす言い方、後・前は相対の言い方。 */
+export type OffsetDirection = "after" | "before" | "delay" | "early";
+
+/**
+ * ロケールの束が返す中間表現（読み）。
+ *
+ * 日付への解決・検証（I-1）・寄せた印（I-4）・policy の適用は層 1 が行う。
+ * ここには語の意味だけを置き、日付の計算結果は置かない。
+ */
 export type Reading =
   | { op: "date"; y: number; m: number; d: number }
   | { op: "monthDay"; m: number; d: number }
   | { op: "dayOfMonth"; d: number }
-  | { op: "offset"; n: number; unit: "day" | "week" | "month" | "year"; anchor: "base" | "today" }
+  | { op: "monthDayOffset"; months: number; d: number }
+  | { op: "day"; offset: number }
   | {
-      op: "weekday";
-      weekday: Weekday;
-      which: "coming" | "this-week" | "next-week";
+      op: "offset";
+      n: number;
+      unit: ReadingUnit;
+      direction: OffsetDirection;
+      /** "today" は fuzzy などで policy の基準日を使わず今日から数える。 */
+      anchor?: "policy" | "today";
     }
-  | { op: "startOfWeek"; weeks: number }
+  | { op: "week"; which: "last" | "this" | "next" | "after-next" }
+  | { op: "weekday"; weekday: Weekday; which: "coming" | "this-week" | "next-week" }
+  | { op: "nextWeekday"; weekday: Weekday }
+  | { op: "bareNumber"; n: number }
   | { op: "endOfMonth"; months: number }
   | { op: "weekend"; which: "this" | "next" };
+
+/** 中間表現に、ロケールの束が付ける「何と読んだか」の文言を添えたもの。 */
+export interface ParsedReading {
+  reading: Reading;
+  label: string;
+}
+
+/**
+ * 層 2 のロケールの束。
+ *
+ * `parse` は入力を中間表現の読みの並びに写す。`near` は読めない入力に近い読みを返す。
+ * `weekReckoning` は policy `week-reckoning` の `pack` が使う既定。
+ */
+export interface LocalePack {
+  /** BCP 47 のタグ。 */
+  locale: string;
+  weekReckoning?: Weekday;
+  parse(input: string): ParsedReading[];
+  near?(input: string): ParsedReading[];
+  defaultLabel?(token: DefaultToken, resolved: ResolvedPolicy): string;
+}
 
 /** 候補の種類。`model` は 1.0 の前に union へ入れておく（D-120）。 */
 export type DateCandidateKind = "exact" | "fuzzy" | "model";
@@ -125,6 +166,12 @@ export interface DateSuggestContext {
   /** BCP 47 のタグ。 */
   locale?: string;
   policy?: Policy;
+}
+
+/** 読み取りの入口。`createDateReader(pack)` が返す。 */
+export interface DateReader {
+  suggest(input: string, context?: DateSuggestContext): DateSuggestion;
+  resolvePolicy(context?: DateSuggestContext): ResolvedPolicy;
 }
 
 /** decision モデルへ渡す要求。 */

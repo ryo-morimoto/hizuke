@@ -724,7 +724,8 @@ decisions:
   - id: D-109
     scope: project
     area: api-shape
-    status: decided
+    status: superseded
+    superseded_by: D-132
     date: 2026-12-20
     decision: 軸と公開 API の名前は、実装するときに決める。それまでは敢えて決めない
     rationale: 名前は、実装と使い方の例と一緒に見て決めるほうが当たる。先に決めると、実装の都合で変えたくなったときに変えにくい
@@ -972,3 +973,17 @@ decisions:
     assumes:
       - {"kind": "使い方", "text": "期限切れの警告が要る場面と要らない場面がある"}
     revisit_when: ["CP-scene3"]
+
+  # ── S1 読み取り縦切りスパイクで決めた API（D-109 の実装時決定） ──
+  - id: D-132
+    scope: project
+    area: api-shape
+    status: decided
+    date: 2026-12-20
+    decision: 層 1 の公開 API は createDateReader(pack) が返す DateReader の suggest(input, context?) と resolvePolicy(context?) にし、層 2 の日本語の束は @hizuke/locale-ja の jaLocalePack にする。context は today・base・locale・policy を持ち、一般既定は resolvePolicy が補い、ja・業務の表の値は呼ぶ側が policy で渡す。中間表現 Reading と候補 DateCandidate・status は types.ts に置く
+    rationale: スパイクで層 2 の束を差し替えられる形と、一般既定と業務の表の policy を渡し分ける形が動いた。テストと bench から同じ口を呼べる
+    replaces: [D-109]
+    layer: core
+    assumes:
+      - {"kind": "事実", "text": "層 2 の日本語の束を hizuke に依存させ、hizuke は束を import しない形で縦切りが動いた"}
+    revisit_when: ["CP-1.0", "CP-locale2: 2 つ目のロケールの束を足すとき（LocalePack の口が足りるか）"]
