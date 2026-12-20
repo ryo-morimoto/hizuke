@@ -1,4 +1,14 @@
 node_modules/
 dist/
+coverage/
+test-results/
+playwright-report/
 bench/runners/.venv*/
 bench/runners/rust-*/target/
+
+# 削除可能ディレクトリ: 消しても恒久の成果が失われない。恒久コードを置かない
+/docs/
+/.agents/
+/artifacts/
+/spikes/
+/scripts/
