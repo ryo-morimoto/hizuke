@@ -740,4 +740,35 @@ decisions:
     assumes:
       - {"kind": "事実", "text": "エージェントは node_modules の中の docs と skill を読める（AI SDK が同梱している）"}
     revisit_when: ["CP-alpha: alpha を出すとき"]
+  - id: D-111
+    scope: project
+    area: agent
+    status: decided
+    date: 2026-12-20
+    decision: エージェントが入力欄を使う入口を、最初の版からサポートの対象にする。対象は WebMCP・browser use・computer use の 3 つ
+    rationale: 日付の入力は、人の代わりにエージェントが埋める欄になる。後から足すと、読み上げの名前・候補の出し方・確定の仕方を作り直すことになる
+    assumes:
+      - {"kind": "価値", "text": "エージェントが使えることは、最初から約束する品質の 1 つ"}
+    revisit_when: ["CP-std: WebMCP が標準化の道に乗るか、取りやめになったとき"]
+  - id: D-112
+    scope: ui
+    area: agent
+    status: decided
+    date: 2026-12-20
+    decision: browser use と computer use には、専用の口を作らず、人と同じ画面で使えるようにする。欄と候補は role と名前を持ち（アクセシビリティツリーに出る）、候補には読み取った日付を文字で見せ、キーボードだけで開く・選ぶ・確定するまでできる。状態を色や位置だけで表さず、候補が出ても欄が動かない配置にする
+    rationale: Playwright MCP と Claude の browser use はアクセシビリティツリー（role・名前・ref）で操作する。computer use は画面の写真と座標で操作し、ドロップダウンはマウスでは難しいのでキーボードを勧めている。web.dev の指針もラベル・role・安定した配置を求める（docs/research/agent-friendly-api.md）
+    assumes:
+      - {"kind": "事実", "text": "browser use はアクセシビリティツリーを、computer use は画面の写真とキーボードを頼りにする"}
+    revisit_when: ["CP-sr: スクリーンリーダーで確かめたとき（同じツリーを使う）", "CP-std: 主なエージェントの操作の仕方が変わったとき"]
+  - id: D-113
+    scope: ui
+    area: agent
+    status: decided
+    date: 2026-12-20
+    decision: WebMCP には、hizuke が自分で tool を登録しない。アプリが登録する tool の定義（名前・説明・入力の JSON Schema・実行する関数）を渡す。入力は ISO 8601 の日付か、欄に打つのと同じ文字にする。読みが 1 つに決まらないときは候補を返し、選ばない（I-2）。WebMCP の API は安定でない印を付けて出す
+    rationale: WebMCP は W3C の Community Group のドラフトで標準ではなく、実装は Chrome と Edge の Origin Trial だけ。API は版ごとに壊れている（navigator.modelContext から document.modelContext へ移った）。登録はページ単位で、ライブラリ用の口は仕様に無い。定義を渡す形なら、ページの持ち主が登録と解除を決められ、API が変わっても hizuke の公開 API は変わらない（C-15）
+    assumes:
+      - {"kind": "事実", "text": "WebMCP の登録はページ単位で、ライブラリ用の口は無い（2026-12-18 版の仕様）"}
+      - {"kind": "事実", "text": "WebMCP は標準ではなく、API がまだ変わっている"}
+    revisit_when: ["CP-std: WebMCP の API が変わったとき・標準化の道に乗ったとき", "CP-impl: 実装を始めたとき（そのときの API を読み直す）"]
 

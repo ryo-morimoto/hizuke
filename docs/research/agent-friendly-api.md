@@ -98,3 +98,35 @@ hizuke はまだ世に出ていないので、モデルの記憶に hizuke は�
 
 4 つの軸のうち 3 つ（開く契機・確定した Enter・選択中なしの Enter）は、場面が表のセルかフォームの欄かで決まり、1 打で選ぶキーはどちらも同じ（D-096 の表）。
 
+## エージェントが入力欄を使う入口（2026-12-20）
+
+決定は D-111〜D-113。
+
+### WebMCP
+
+| 事実 | 確度 | 出典 |
+| -- | -- | -- |
+| WebML Community Group のドラフト（2026-12-18 版）。W3C の標準でも、標準化の道（Standards Track）でもない | 確認済み | webmachinelearning.github.io/webmcp |
+| 実装は Chrome 149 以降の Origin Trial（フラグ `#enable-webmcp-testing` でも試せる）と Edge 150 の Origin Trial だけ。Firefox・Safari は立場を問う issue があるだけ | 確認済み | github.com/webmachinelearning/webmcp の implementation-status.md、developer.chrome.com/blog/ai-webmcp-origin-trial |
+| API は版ごとに壊れている。147 で `provideContext` を、148 で `unregisterTool` を消した（解除は `registerTool(tool, {signal})` の abort）。150 で `navigator.modelContext` を非推奨にし、152 で消した。今は `document.modelContext`。159 で `outputSchema`、160 で `waitForToolsUntil` が入った | 確認済み | developer.chrome.com/docs/ai/webmcp/updates |
+| 登録の口は、Chrome の文書では `document.modelContext.registerTool()`、仕様の最新の IDL では `window.toolManager.registerTool()` で、食い違っている | 確認済み | 同上・仕様 |
+| 登録はページ単位。ライブラリ用の口は仕様に無い | 確認済み | 仕様 |
+| tool は名前・説明・入力の JSON Schema・`execute(input, {signal})`。結果は JSON にできる値。モデルに変換させない入力（ISO の日付・自己説明的な enum）にし、コードの側でも確かめる。結果は実際のアプリの状態と合ったときだけ成功にする | 確認済み | developer.chrome.com/docs/ai/webmcp/best-practices・imperative-api |
+| フォームを宣言で tool にする形もある（`<form toolname tooldescription>`）。欄の説明は `toolparamdescription`、無ければ `<label>`、次に `aria-description` を使う | 確認済み | developer.chrome.com/docs/ai/webmcp/declarative-api |
+| 取り返しのつかない操作には `annotations.consequentialHint` を付ける。利用者の確認の仕組みは議論中 | 確認済み（注釈）・要約のみ（確認） | developer.chrome.com/docs/ai/webmcp/secure-tools |
+
+### browser use と computer use
+
+| 対象 | 頼るもの | 確度 | 出典 |
+| -- | -- | -- | -- |
+| Playwright MCP | アクセシビリティツリーの写し（role・名前・ref）。座標は `--caps=vision` のときだけ | 確認済み | playwright.dev/mcp/introduction |
+| Claude の browser use | アクセシビリティツリーと、画面の写真・座標 | 確認済み | platform.claude.com の browser-use-tool |
+| Claude の computer use | 画面の写真と座標。ドロップダウンやスクロールバーはマウスでは難しく、キーボードを勧める。操作ごとに写真で確かめる | 確認済み | platform.claude.com の computer-use-tool |
+| web.dev の指針 | `<button>`・`<label for>`・role を使う。透明な重ねを避ける。配置を安定させる。アクセシビリティツリーを確かめる | 確認済み | web.dev/articles/ai-agent-site-ux |
+
+分かったこと:
+
+- browser use と computer use に要るのは、人とスクリーンリーダーに要るものと同じ（role・名前・見える文字・キーボード・動かない配置）。専用の口は要らない。
+- WebMCP は標準ではなく API が動いている。hizuke は登録せず、アプリに tool の定義を渡す。API が変わっても hizuke の公開 API は変わらない。
+- 日付の入力を名指しした、エージェント向けの公式の指針は見つからなかった。
+
