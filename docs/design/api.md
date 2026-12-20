@@ -66,7 +66,7 @@ createReader({ locale: "ja-JP-u-fw-mon", pack: ja, policy: { yearOmitted: { orde
 
 | パッケージ | 中身 | 依存 | 状態 |
 | -- | -- | -- | -- |
-| `hizuke` | 層 0〜1。中間表現・解決・検証・policy | なし（Temporal と Intl を使う。古い環境は polyfill） | 案 |
+| `hizuke` | 層 0〜1。中間表現・解決・検証・policy | なし（ISO の暦の計算は自前、今日と暦の表示は Intl。Temporal は使わない。D-118） | 案 |
 | `@hizuke/locale-ja` | 層 2。日本語の語・正規化（全角・漢数字・助詞）・ひらがなの読みでの比べ方 | `hizuke` | 案 |
 | `@hizuke/react` | 層 3。headless の hook（純粋な reducer ＋ prop getters） | React | 案 |
 | `@hizuke/resolver-*` | 層 4。decision モデルのアダプター（任意） | `fetch` | 案 |
@@ -196,11 +196,11 @@ function refineSuggestion(
 | 配布 | ESM だけ（D-114） |
 | ビルド | tsdown、版を固定（D-116） |
 | JSR | 出さない。npm だけ（D-117） |
+| 依存 | 持たない。core では Temporal を使わない（D-118） |
 
 ## まだ決めていないこと
 
 | 項目 | 選択肢 |
 | -- | -- |
-| Temporal が無い環境 | core に持ち込まない（ISO の計算は自前・今日と暦の表示は Intl）/ temporal-polyfill を必須の peer にして関数版を使う（FullCalendar v7 の形）/ temporal-polyfill に依存する（ネイティブがあればそちら） |
 | 軸と API の名前 | 実装するときに決める（D-109）。候補は `menuTrigger`（React Aria の語彙）など。長くても明示的な名前にする |
 | AI 向けの同梱 | 同梱する。最初の版ではせず、alpha の後に入れる（D-110） |

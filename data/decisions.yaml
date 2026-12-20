@@ -812,4 +812,16 @@ decisions:
       - {"kind": "事実", "text": "Deno の開発は Cloudflare への合流で縮む（deno.com/blog/cloudflare、2026-10-09）"}
       - {"kind": "事実", "text": "Deno と Bun は npm のパッケージを読める"}
     revisit_when: ["CP-report: JSR で出してほしいという要望が来たとき"]
+  - id: D-118
+    scope: project
+    area: dependency
+    status: decided
+    date: 2026-12-20
+    decision: core では Temporal を使わず、依存も持たない。ISO の暦の計算（日を足す・曜日・月の日数・存在しない日を断る）は自分で書き、今日の日付と暦の表示は Intl で取る。和暦などの暦のプラグインも、まず Intl で書く。足りないときだけ、そのプラグインが temporal-polyfill を使う
+    rationale: 足す大きさは 0 kB で、使う人は何もしなくてよい（Node 24 LTS でもそのまま動く）。core が使う暦は ISO だけで、計算は小さい。Node 24 の Intl だけで、タイムゾーンを指定した今日と和暦の境が取れた（docs/research/standards.md）。公開 API は文字列（D-115）なので、後で中を Temporal に替えても公開 API は変わらない
+    assumes:
+      - {"kind": "事実", "text": "サポートする環境に、Temporal が無いものが残る（Node 24 LTS は 2028-04 まで）"}
+      - {"kind": "事実", "text": "今日の日付と暦の表示は Intl で取れる（Node 24 で実測）"}
+    revisit_when: ["CP-std: Node 24 の保守が終わったとき（2028-04）。中を組み込みの Temporal に替えるか見直す", "CP-impl: 暦のプラグインを実装するとき（Intl で足りるかを確かめる）"]
+    note: テストでは、自分で書いた計算の結果を Node 26 の組み込みの Temporal と突き合わせる
 
