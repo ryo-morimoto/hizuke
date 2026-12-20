@@ -1,25 +1,13 @@
 import { createDateReader } from 'hizuke'
 import { jaLocalePack } from '@hizuke/locale-ja'
 import { describe, expect, it } from 'vitest'
-import type { Policy } from 'hizuke'
+import { loadBusinessPolicy } from '../acceptance/policy.js'
 
 const TODAY = '2026-12-17'
 const reader = createDateReader(jaLocalePack)
 
 /** data/policies.yaml の「ja・業務の表」が選んだ値。 */
-const BUSINESS_POLICY: Policy = {
-  weekReckoning: 'mon',
-  yearOmitted: { order: 'next-first', select: 'first' },
-  offsetAnchor: 'base',
-  defaults: [
-    'today',
-    'offset:+1d',
-    'offset:+2d',
-    'start-of-next-week',
-    'offset:+7d',
-    'end-of-month',
-  ],
-}
+const BUSINESS_POLICY = loadBusinessPolicy()
 
 function suggest(input: string, base = TODAY) {
   return reader.suggest(input, {
@@ -34,19 +22,58 @@ function isos(input: string, base = TODAY): string[] {
   return suggest(input, base).candidates.map((candidate) => candidate.iso)
 }
 
+describe('[D-132] [G-14] status の 5 種と選択規則', () => {
+  it('[G-14] decided は先頭を選択中にする', () => {
+    expect(suggest('明日')).toMatchObject({
+      status: 'decided',
+      selected: 0,
+    })
+  })
+
+  it('[I-2] [D-040] [D-041] ambiguous はどの候補も選択中にしない', () => {
+    expect(suggest('12')).toMatchObject({
+      status: 'ambiguous',
+      selected: -1,
+    })
+  })
+
+  it('[I-1] [D-026] nonexistent は候補を出さず補正もしない', () => {
+    expect(suggest('2026-02-30')).toMatchObject({
+      status: 'nonexistent',
+      selected: -1,
+      candidates: [],
+    })
+  })
+
+  it('[D-128] [policy:fuzzy] unreadable は近い候補だけを出し選択中にしない', () => {
+    expect(suggest('あすた')).toMatchObject({
+      status: 'unreadable',
+      selected: -1,
+      candidates: [{ iso: '2026-12-18', kind: 'fuzzy', label: '明日' }],
+    })
+  })
+
+  it('[D-106] empty は決まった候補を出し選択中にしない', () => {
+    const result = suggest('')
+    expect(result.status).toBe('empty')
+    expect(result.selected).toBe(-1)
+    expect(result.candidates.length).toBeGreaterThan(0)
+  })
+})
+
 describe('受け入れシナリオ（tests/acceptance/features の core）', () => {
-  it('relative-date-from-today: 日本語の相対日付', () => {
+  it('[D-124] [D-125] [D-126] relative-date-from-today: 日本語の相対日付', () => {
     expect(isos('明日')[0]).toBe('2026-12-18')
     expect(isos('来月12日')[0]).toBe('2027-01-12')
   })
 
-  it('reset-uses-configured-date: 差分は設定日から', () => {
+  it('[D-004] [D-107] [policy:offset-anchor] reset-uses-configured-date: 差分は設定日から', () => {
     const result = suggest('4日遅れ', '2026-12-15')
     expect(result.candidates[0]?.iso).toBe('2026-12-19')
     expect(isos('4日遅れ', '2026-12-15')).not.toContain('2026-12-21')
   })
 
-  it('ambiguous-not-selected: 割れる読みは選ばない', () => {
+  it('[I-2] [D-040] [D-041] [policy:bare-number] [policy:next-week] [policy:next-weekday] ambiguous-not-selected: 割れる読みは選ばない', () => {
     expect(suggest('12')).toMatchObject({
       status: 'ambiguous',
       selected: -1,
@@ -58,7 +85,7 @@ describe('受け入れシナリオ（tests/acceptance/features の core）', () 
     expect(suggest('次の金曜').selected).toBe(-1)
   })
 
-  it('year-omitted-has-two-candidates: 年を省いた月日', () => {
+  it('[D-020] [D-042] [D-104] [policy:year-omitted] year-omitted-has-two-candidates: 年を省いた月日', () => {
     const result = suggest('1/12')
     expect(result.status).toBe('decided')
     expect(result.selected).toBe(0)
@@ -66,7 +93,7 @@ describe('受け入れシナリオ（tests/acceptance/features の core）', () 
   })
 })
 
-describe('読める入力（README の表と D-124〜D-127）', () => {
+describe('[D-124] [D-125] [D-126] [D-127] [D-021] [D-105] 読める入力（README の表と D-124〜D-127）', () => {
   const cases: readonly [string, string[], string?][] = [
     // 年月日（D-124）
     ['2026-12-25', ['2026-12-25']],
@@ -118,7 +145,7 @@ describe('読める入力（README の表と D-124〜D-127）', () => {
     })
   }
 
-  it('月末に寄せた差分は note を出す（I-4）', () => {
+  it('[I-4] [D-025] [policy:month-overflow] 月末に寄せた差分は note を出す', () => {
     const result = suggest('1か月後', '2027-01-31')
     expect(result.candidates[0]).toMatchObject({
       iso: '2027-02-28',
@@ -127,14 +154,14 @@ describe('読める入力（README の表と D-124〜D-127）', () => {
   })
 })
 
-describe('読まない入力（D-128）と近い候補', () => {
+describe('[D-128] 読まない入力（D-128）と近い候補', () => {
   for (const input of [
     '令和8年12月25日',
     '12/25 15時',
     '今週中',
     '3営業日後',
   ]) {
-    it(`${input} は候補にしない`, () => {
+    it(`[D-128] ${input} は候補にしない`, () => {
       const result = suggest(input)
       expect(result.status).toBe('unreadable')
       expect(result.candidates).toEqual([])
@@ -142,7 +169,7 @@ describe('読まない入力（D-128）と近い候補', () => {
     })
   }
 
-  it('あすた は 明日 を近い候補に出すが選ばない', () => {
+  it('[I-2] [I-3] [D-032] [policy:fuzzy] あすた は 明日 を近い候補に出すが選ばない', () => {
     const result = suggest('あすた')
     expect(result.status).toBe('unreadable')
     expect(result.selected).toBe(-1)
@@ -151,7 +178,7 @@ describe('読まない入力（D-128）と近い候補', () => {
     ])
   })
 
-  it('3にちご は 3日後 を近い候補に出すが数字を直さない', () => {
+  it('[I-2] [I-3] [D-032] [policy:fuzzy] 3にちご は 3日後 を近い候補に出すが数字を直さない', () => {
     const result = suggest('3にちご')
     expect(result.status).toBe('unreadable')
     expect(result.selected).toBe(-1)
