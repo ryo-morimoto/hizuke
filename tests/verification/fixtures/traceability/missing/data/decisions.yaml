@@ -1,0 +1,7 @@
+schema: 1
+decisions:
+  - id: D-025
+    scope: policy
+    area: reading
+    status: decided
+    decision: fixture の決定
