@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>hizuke UI contract fixture</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: system-ui, sans-serif;
+      }
+      body {
+        margin: 0;
+        padding: 2rem;
+        background: #fff;
+        color: #111;
+      }
+      main {
+        max-width: 44rem;
+      }
+      h1 {
+        font-size: 1.25rem;
+      }
+      label {
+        display: block;
+        margin-bottom: 0.25rem;
+        font-weight: 600;
+      }
+      .field {
+        position: relative;
+      }
+      input[role='combobox'] {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 0.5rem;
+        font: inherit;
+      }
+      input[aria-invalid='true'] {
+        border-color: #b00020;
+      }
+      [role='listbox'] {
+        position: absolute;
+        z-index: 10;
+        right: 0;
+        left: 0;
+        margin: 0.25rem 0 0;
+        padding: 0.25rem 0;
+        overflow: auto;
+        max-height: 12rem;
+        border: 1px solid #777;
+        background: #fff;
+        list-style: none;
+      }
+      [role='option'] {
+        padding: 0.375rem 0.5rem;
+        cursor: default;
+      }
+      [role='option'][aria-selected='true'] {
+        background: #dbeafe;
+        font-weight: 600;
+      }
+      #date-hint {
+        margin: 0.25rem 0 0;
+        color: #444;
+      }
+      #date-error {
+        min-height: 1.5em;
+        margin: 0;
+        color: #b00020;
+      }
+      #status {
+        min-height: 1.5em;
+        margin: 0;
+        color: #225555;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        padding: 0.25rem;
+        text-align: left;
+        vertical-align: top;
+      }
+      form {
+        display: grid;
+        gap: 0.75rem;
+      }
+      [role='gridcell'] button {
+        width: 2.5rem;
+        height: 2rem;
+      }
+      #date-dialog {
+        position: fixed;
+        inset: 0;
+        box-sizing: border-box;
+        width: min(30rem, calc(100vw - 2rem));
+        height: fit-content;
+        margin: auto;
+        padding: 1rem;
+        border: 1px solid #333;
+        background: #fff;
+      }
+      #date-dialog h2 {
+        margin-top: 0;
+        font-size: 1.1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="contract-root">
+      <h1>日付の入力（UI 契約 fixture）</h1>
+      <div id="scene-root"></div>
+    </main>
+    <script type="module" src="/contract.js"></script>
+  </body>
+</html>
