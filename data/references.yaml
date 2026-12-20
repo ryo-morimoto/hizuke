@@ -214,3 +214,318 @@ references:
     confidence: full
     use: [design]
     findings: [keyCode 229 の判定は Enter のゲートの下に置く（モバイルの仮想キーボードを巻き込まない）]
+
+  # ── 標準・暦・配布環境 ──
+  - id: cldr-intl
+    title: CLDR / Intl.Locale（getWeekInfo・BCP 47 の拡張）
+    url: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale
+    confidence: full
+    use: [design]
+    findings:
+      - "ja-JP・en-US の firstDay は日曜、en-GB は月曜、ar-EG・fa-IR は土曜"
+      - "ja-JP の週末は土日、ar-EG は金土、fa-IR は金"
+      - "BCP 47 の -u-fw- で週の始まり、-u-ca- で暦、-u-tz- で時差を上書きできる"
+  - id: temporal-mdn
+    title: MDN / Temporal のブラウザ対応と概要
+    url: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Temporal
+    confidence: full
+    use: [design]
+    findings:
+      - "Firefox 139（2025-05）・Chrome/Edge 144（2026-01）・Safari 27.3（2026-12-14）が対応。TC39 Stage 4（2026-03）"
+      - "Temporal の既定 overflow は constrain で、2/30 を黙って 2/28 にする。reject を使う"
+  - id: node-26
+    title: Node.js v26（Temporal 既定有効・LTS）
+    url: https://nodejs.org/dist/v26.0.0/docs/api/
+    confidence: full
+    use: [design, evaluation]
+    findings:
+      - "Node 26 は 2026-10 に LTS。Temporal は既定で有効。Node 22・24 には無い"
+      - "Node 24 LTS の Intl だけで、タイムゾーン指定の今日と和暦の境（平成31/4/30・令和1/5/1）が取れた"
+  - id: temporal-polyfill
+    title: temporal-polyfill 1.0.9
+    url: https://www.npmjs.com/package/temporal-polyfill
+    confidence: full
+    use: [design]
+    findings:
+      - "既定（ISO・グレゴリオ暦）は min+gzip 約 19 kB、全部の暦は約 23 kB"
+      - "fns 版は使った関数だけ（PlainDate の読み取り・加算・暦変換・今日で約 7.5 kB）"
+  - id: safari-27-3
+    title: Safari 27.3 リリースノート
+    url: https://webkit.org/blog/
+    confidence: full
+    use: [design]
+    findings: ["Temporal のネイティブ対応（2026-12-14）"]
+  - id: npm-trusted-publishing
+    title: npm / Trusted publishing (OIDC)
+    url: https://docs.npmjs.com/generating-provenance-statements
+    confidence: full
+    use: [design]
+    findings: ["npm CLI 11.5.1 以上・Node 22.14.0 以上・GitHub Actions の id-token: write。最初の公開は設定から 2 日以内"]
+
+  # ── 競合・製品・週の言い方 ──
+  - id: todoist-japanese-help
+    title: Todoist ヘルプ（日本語・日付の入力）
+    url: https://todoist.com/ja/help/articles/205150554
+    confidence: partial
+    use: [design, related-work]
+    findings:
+      - "来週は翌週の月曜で、設定で曜日を変えられる"
+      - "次の金曜は次の次の金曜（次に来る金曜を飛ばす）。説明と例が食い違っている"
+      - "今週末は次の土曜。表示の週とは別に言葉の週の解釈を持つ"
+  - id: excel-gene-names
+    title: Excel の遺伝子名の日付変換（PMC8357140）
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8357140/
+    confidence: full
+    use: [significance]
+    findings:
+      - "SEPT2→2-Sep・MARCH1→1-Mar。2014〜2020 年の論文 11,117 本のうち 3,436 本（30.9%）に誤り、83.2% が日付形"
+  - id: baymard-forms
+    title: Baymard / 形式の決まった入力欄
+    url: https://baymard.com/
+    confidence: full
+    use: [significance]
+    findings: ["書式の例を見せても 89% の人が例と違う形で打った"]
+  - id: hot-date
+    title: "@stolinski/hot-date（Web Component）"
+    url: https://www.npmjs.com/package/@stolinski/hot-date
+    confidence: full
+    use: [related-work]
+    findings:
+      - "曖昧なときに確定を止める（ambiguous・resolveAmbiguity・commit-blocked）。英語だけ・combobox ではない・aria-live だけ"
+      - "週 151 DL・star 76・2026-04-20（npm、2026-12-20 時点）"
+  - id: chatwoot-natural-date
+    title: "@chatwoot/natural-date"
+    url: https://www.npmjs.com/package/@chatwoot/natural-date
+    confidence: full
+    use: [related-work]
+    findings:
+      - "読み取り器だけ。候補を最大 5 件。未来の日だけ返す。ja の訳語は無い"
+      - "週 16,078 DL・2026-11-30 初版（npm、2026-12-20 時点）"
+  - id: shadcn-natural-date
+    title: shadcn/ui Natural Language Picker（公式の例）
+    url: https://ui.shadcn.com/docs/components/radix/date-picker
+    confidence: full
+    use: [related-work]
+    findings: ["chrono-node で 1 つだけ読む。コピペで広まりやすい形"]
+  - id: ui-sdk
+    title: Vercel Labs @ui-sdk/* 0.1.0-beta.26
+    url: https://www.npmjs.com/package/@ui-sdk/core
+    confidence: full
+    use: [design, related-work]
+    findings:
+      - "headless の振る舞いの部品集。core と React/Vue/Svelte/Solid/Web Components/Angular の adapter。Apache-2.0 beta"
+      - "場面の組み合わせ（preset）は core の層だけ。option が preset に勝つ。@experimental の印"
+      - "文書と .d.ts を同梱し docs/llms.txt を目次にする。createAgent() で画面を読み書き"
+      - "DatePicker は絶対日付だけを読み、相対日付はアプリが計算する。候補リストは無い"
+
+  # ── AI が実装しやすい API・エージェント ──
+  - id: ai-sdk
+    title: Vercel AI SDK 7.1.15
+    url: https://www.npmjs.com/package/ai
+    confidence: full
+    use: [design]
+    findings:
+      - "docs・skills・src を同梱し、記憶で書かず同梱の文書を読むよう skill で指示する"
+      - "停止条件・middleware は値を返す export 関数。呼ぶ側の指定が既定に勝つ（defaultSettingsMiddleware）"
+      - "文字列の選択肢は 1 軸の閉じた集合だけ。experimental_ はどの版でも変わりうる。v7 で stepCountIs→isStepCount"
+      - "3 つの実装が揃うまで一般化しない。名前は長くても明示的にする"
+  - id: ai-docs-code-examples
+    title: arXiv 2503.15231（文書のコード例と精度）
+    url: https://arxiv.org/abs/2503.15231
+    confidence: abstract
+    use: [design]
+    findings: ["あまり知られていないライブラリでコード例が精度に最も効き 83〜220% 改善（要約のみ）"]
+  - id: ai-docs-llm
+    title: arXiv 2504.09798（LLM 向け文書）
+    url: https://arxiv.org/abs/2504.09798
+    confidence: abstract
+    use: [design]
+    findings: ["LLM 向けに書いた文書を付けると精度が上がる（要約のみ）"]
+  - id: nonexistent-api
+    title: arXiv 2503.22821（存在しない API の誤り）
+    url: https://arxiv.org/abs/2503.22821
+    confidence: abstract
+    use: [design]
+    findings: ["存在しない API・引数を作る誤りが続いている（要約のみ）"]
+  - id: llms-txt-ahrefs
+    title: Ahrefs / llms.txt の調査
+    url: https://ahrefs.com/blog/
+    confidence: abstract
+    use: [design]
+    findings: ["AI のボットにほとんど読まれていない。コーディングエージェントでの対照実験は無い（要約のみ）"]
+  - id: tanstack-intent
+    title: TanStack / From docs to agents（@tanstack/intent）
+    url: https://tanstack.com/blog/from-docs-to-agents
+    confidence: full
+    use: [design]
+    findings: ["コピーした rules ファイルは版と更新経路を持たずにずれるとして、skill を npm に同梱して入れた版に合わせる"]
+  - id: react-aria-ai
+    title: React Aria / AI 向けの窓口
+    url: https://react-aria.adobe.com/ai
+    confidence: full
+    use: [design]
+    findings: ["llms.txt・MCP・ページごとの .md を出している"]
+  - id: ark-ui-mcp
+    title: Ark UI / MCP server
+    url: https://ark-ui.com/docs/ai/mcp-server
+    confidence: full
+    use: [design]
+    findings: ["llms.txt・MCP・ページごとの .md を出している"]
+  - id: webmcp-spec
+    title: WebMCP（W3C WebML CG ドラフト、2026-12-18 版）
+    url: https://webmachinelearning.github.io/webmcp
+    confidence: full
+    use: [design]
+    findings:
+      - "W3C 標準ではなく、実装は Chrome 149+ と Edge 150 の Origin Trial だけ"
+      - "API は版ごとに壊れている（navigator.modelContext → document.modelContext）。仕様の IDL は window.toolManager.registerTool()"
+      - "登録はページ単位。ライブラリ用の口は無い。tool は名前・説明・入力 JSON Schema・execute(input, {signal})"
+      - "フォームを宣言で tool にできる。取り返しのつかない操作に annotations.consequentialHint"
+  - id: playwright-mcp
+    title: Playwright MCP
+    url: https://playwright.dev/docs/mcp
+    confidence: full
+    use: [design]
+    findings: ["アクセシビリティツリーの写し（role・名前・ref）。座標は --caps=vision のときだけ"]
+  - id: claude-browser-use
+    title: Claude / browser use tool
+    url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool
+    confidence: full
+    use: [design]
+    findings: ["アクセシビリティツリーと画面の写真・座標"]
+  - id: claude-computer-use
+    title: Claude / computer use tool
+    url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool
+    confidence: full
+    use: [design]
+    findings: ["画面の写真と座標。ドロップダウンやスクロールバーはマウスでは難しいのでキーボードを勧める"]
+  - id: webdev-ai-agent-site-ux
+    title: web.dev / AI agent site UX
+    url: https://web.dev/articles/ai-agent-site-ux
+    confidence: full
+    use: [design]
+    findings: ["button・label for・roleを使う。透明な重ねを避ける。配置を安定させる。アクセシビリティツリーを確かめる"]
+
+  # ── headless UI・キーの慣習・公開の作法 ──
+  - id: downshift
+    title: Downshift useCombobox 9.6.0
+    url: https://www.downshift-js.com/
+    confidence: full
+    use: [design]
+    findings: ["prop getters。stateReducer(state, {type, changes}) で差し替える。制御 inputValue で日本語 IME が壊れる Issue #1452 が open"]
+  - id: react-aria
+    title: React Aria useComboBox 3.54.0
+    url: https://react-spectrum.adobe.com/react-aria/useComboBox.html
+    confidence: full
+    use: [design]
+    findings: ["hooks（aria と stately を分ける）。open/commit/revert。menuTrigger: focus | input | manual。IME は isComposing だけを見る"]
+  - id: ariakit
+    title: Ariakit 0.4.44
+    url: https://ariakit.org/
+    confidence: full
+    use: [design]
+    findings: ["components + store。showOnChange・showOnKeyPress・showOnClick。2026-12 の PR #8868 で composing を早期 return"]
+  - id: base-ui
+    title: Base UI 1.10.0
+    url: https://base-ui.com/
+    confidence: full
+    use: [design]
+    findings: ["components + render。eventDetails.cancel()。openOnInputClick。自由入力は Autocomplete"]
+  - id: headless-ui
+    title: Headless UI 2.2.10
+    url: https://headlessui.com/
+    confidence: full
+    use: [design]
+    findings: ["components。状態遷移の差し替えなし。immediate"]
+  - id: zag
+    title: Zag.js 1.49.5
+    url: https://zagjs.com/
+    confidence: full
+    use: [design]
+    findings: ["状態機械 + connect。openOnChange・openOnKeyPress・openOnClick。date-picker に parse(text)"]
+  - id: excel-keyboard-shortcuts
+    title: Excel のキーボード ショートカット（Windows・Mac・Web）
+    url: https://support.microsoft.com/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f
+    confidence: full
+    use: [design]
+    findings: ["Alt+↓（Mac は Option+↓）で開く。Esc で閉じる。Enter で確定。F2 で編集開始"]
+  - id: google-sheets-shortcuts
+    title: Google スプレッドシートのキーボード ショートカット
+    url: https://support.google.com/docs/answer/181110
+    confidence: full
+    use: [design]
+    findings: ["Alt+↑↓ はシートの移動。Esc の閉じる用途の記載なし"]
+  - id: ag-grid-keyboard
+    title: AG Grid のキーボード操作
+    url: https://www.ag-grid.com/
+    confidence: full
+    use: [design]
+    findings: ["Alt+↓ は列のメニュー。Enter で確定・編集開始"]
+  - id: mui-x-date-pickers
+    title: MUI X Date Pickers
+    url: https://mui.com/x/react-date-pickers/
+    confidence: full
+    use: [design, related-work]
+    findings: ["行の並べ替えを有効にしたとき Alt+↑↓ を行の移動に使う。日付部品は自然な言い方を読まない"]
+  - id: npm-trusted-publishing-cli
+    title: npm trusted publishing の要件
+    url: https://docs.npmjs.com/generating-provenance-statements
+    confidence: full
+    use: [design]
+    findings: ["npm CLI 11.5.1 以上・Node 22.14.0 以上・GitHub Actions の id-token: write"]
+
+  # ── decision モデル API ──
+  - id: decision-model-apis
+    title: TypeSafe systemone・OpenAI Decisions API・Google Gemini Decisions API
+    url: https://docs.typesafe.ai/
+    confidence: full
+    use: [design]
+    findings:
+      - "3 社とも型のついた質問（predicate/choice/score）に確率つきで答え、temperature・seed は無い"
+      - "TypeSafe systemone は POST /v1/systemone（OpenCode Go 経由は /inference/go/systemone/v1/systemone）。モデル jev-1.14・jev-1.16（LTS は 2028-12-16 まで）"
+      - "料金は入力のみ（jev-1.14 $0.042/100 万トークン、Gemini $0.10/100 万トークン）。遅延の主張は 70〜500 ms・150〜250 ms"
+      - "OpenCode は type: decision に揃え、答えのキーが質問名と一致しないと応答全体を落とす。上流が断ると refusal"
+  - id: opencode-decision
+    title: anomalyco/opencode の decision 実装
+    url: https://github.com/anomalyco/opencode
+    confidence: full
+    use: [design]
+    findings: ["packages/ai/src/decision.ts・protocols/system-one.ts。predicate/choice/score を揃える"]
+  - id: decision-overconfidence-2026
+    venue: arXiv:2610.03935
+    year: 2026
+    confidence: abstract
+    use: [design]
+    findings: ["最有力の答えは当てるが、その確率を過大に出す"]
+  - id: decision-benchmark-2026
+    venue: arXiv:2611.40528
+    year: 2026
+    confidence: abstract
+    use: [design]
+    findings: ["13 システム中 3 つが基準率の推測より誤る。確率の形は常に正しいので 1 件では失敗が見えない"]
+
+  # ── カレンダーの週の始まり・シェア ──
+  - id: google-calendar-settings
+    title: Google Calendar API settings
+    url: https://developers.google.com/workspace/calendar/api/v3/reference/settings
+    confidence: full
+    use: [design]
+    findings: ["週の始まりは日・月・土から選べる。API の既定は日曜。日本の既定の公式記載は無い"]
+  - id: outlook-week-start
+    title: Microsoft Outlook の週の始まり
+    url: https://support.microsoft.com/office/
+    confidence: full
+    use: [design]
+    findings: ["クラシック Outlook の既定は日曜で変えられる。Web 版・Samsung・TimeTree・iOS も変えられる"]
+  - id: statcounter-mobile
+    title: StatCounter / 日本のモバイル OS シェア
+    url: https://gs.statcounter.com/os-market-share/mobile/japan
+    confidence: partial
+    use: [significance]
+    findings: ["Web のアクセスで iOS 約 60%。メイン端末の調査では Android がやや多い"]
+  - id: zaikei-calendar-share
+    title: 日本のカレンダーシェア調査（小規模）
+    url: https://www.zaikei.co.jp/releases/3093117
+    confidence: partial
+    use: [significance]
+    findings: ["全国規模の信頼できる調査は無い。n=1,000 の Web 調査で Google カレンダーが約 33% で 1 位"]

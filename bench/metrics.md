@@ -13,7 +13,7 @@ python3 bench/runners/test_metrics.py
 
 | 出す主張 | 出さない主張 |
 | -- | -- |
-| 日本語（ja-JP）の仕様の「読める入力」で、確定した値が違う日付になる（黙った読み違え）ことはない。いまの 47 件で 0 件、その上限は 6.2% | 速さで勝つ。KLM はモデルの見積もりで、実測は無い。近い日付ではカレンダーのほうが速い見積もり（[evaluation.md](../docs/research/evaluation.md)） |
+| 日本語（ja-JP）の仕様の「読める入力」で、確定した値が違う日付になる（黙った読み違え）ことはない。いまの 47 件で 0 件、その上限は 6.2% | 速さで勝つ。KLM はモデルの見積もりで、実測は無い。近い日付ではカレンダーのほうが速い見積もり（[data/references.yaml](../data/references.yaml)） |
 | 曖昧な入力・存在しない日・誤字（罠 15 件）では、1 つの日付に確定しない（0/15） | chrono-node より黙った読み違えが有意に少ない。47 件では差が有意でない（McNemar p = 0.25） |
 | 仕様の「読める入力」の一意な日付は、必ず候補の先頭に正解を出す（false rejection 0/26、候補網羅 26/26） | 実利用者の誤り率や、業務の入力の頻度で重みづけした影響。母集団の標本ではない（G-01） |
 | 読まない入力（元号・時刻・期間・営業日）は、読まないと明記する。全一意入力では 6/32 を断る（18.8%） | 元号・時刻・期間・営業日を読める。全一意入力の false rejection が 0 である |
@@ -37,9 +37,9 @@ python3 bench/runners/test_metrics.py
 | 言えること | 根拠 |
 | -- | -- |
 | 固定した 47 件（main 35＋後から独立に足した extra 12、今日 2026-12-17、TZ Asia/Tokyo、基準時刻は正午）で、hizuke は黙った読み違え 0/47、罠 0/15、読める一意入力の false rejection 0/26、候補網羅 26/26 | `metrics.py`、`bench/results/` |
-| 同じ 47 件で chrono-node ja は黙った読み違え 3/47（罠 1/15）。main 35 件では hizuke 0 件に対して他の 8 ライブラリは 3〜12 件（[prior-art.md](../docs/research/prior-art.md)） | `metrics.py`、`../docs/research/prior-art.md` |
+| 同じ 47 件で chrono-node ja は黙った読み違え 3/47（罠 1/15）。main 35 件では hizuke 0 件に対して他の 8 ライブラリは 3〜12 件（[data/libraries.yaml](../data/libraries.yaml)） | `metrics.py`、`results/matrix.md`・`../data/libraries.yaml` |
 | chrono-node ja との差は、対応のある 47 件で b = 3、c = 0、McNemar の正確検定 p = 0.25。47 件では有意でない | `metrics.py` |
-| 読まないと決めた元号・時刻の 6 件は、確定せず拒否する（silent wrong にはならない） | `metrics.py`、`docs/spec/behavior.md` |
+| 読まないと決めた元号・時刻の 6 件は、確定せず拒否する（silent wrong にはならない） | `metrics.py`、`packages/hizuke/README.md` |
 
 | 言えないこと | 理由 |
 | -- | -- |
@@ -89,7 +89,7 @@ draft の文書では、次の 4 つを 1 組で書く。どれか 1 つだけ�
 | -- | -- | -- | -- | -- | -- |
 | いま | 47 件（main 35＋extra 12） | 1 人（作り手） | `metrics.py` | 無し | 上の 47 件の表。上限 6.2% |
 | draft の前 | 300 件以上。仕様の「読める入力」12 種類を各 15 件以上、罠 60 件以上（曖昧・存在しない日・誤字・範囲外を含む）、基準日の位置（曜日・月末・年末・うるう年）を変える。加えて target workflow の実入力 10〜20 件を held-out にし、後から直さない | draft は 1 人。実入力は出典を残す | 同じ 47 件の判定器で hizuke と chrono-node を測る。0/300 なら上限 1.0% | 無し（alpha に回す） | 300 件以上の silent wrong・罠・false rejection・候補網羅、chrono-node との McNemar、カテゴリ別は件数と上限だけ。KLM は hizuke の行を定義して見積もり |
-| alpha | 600〜1,000 件。上の corpus に 5 ロケールの入力を足す | 2 人が独立にラベルし、一致率と κ を出す | Both / Silent / False rejection を全ライブラリで出す（G-20） | n = 5 の発話思考法 → n = 12 の被験者内実験（[evaluation.md](../docs/research/evaluation.md) の実験 2） | 未訂正誤り率、時間・操作数、KLM と実測の差。draft の見込みを置き換える |
+| alpha | 600〜1,000 件。上の corpus に 5 ロケールの入力を足す | 2 人が独立にラベルし、一致率と κ を出す | Both / Silent / False rejection を全ライブラリで出す（G-20） | n = 5 の発話思考法 → n = 12 の被験者内実験（data/review.yaml の G-21） | 未訂正誤り率、時間・操作数、KLM と実測の差。draft の見込みを置き換える |
 
 draft で利用者実験をしない理由: draft は npm に出さず（D-119）、影響は「数値の見込み」で足りる。KLM と bench の範囲で見込みを出し、n = 12 の利用者実験は alpha の CP-measure で行う。2 人目のラベルも同じく alpha に回すが、draft の数字は 1 人ラベルであることを必ず併記する。
 
@@ -99,7 +99,7 @@ draft で利用者実験をしない理由: draft は npm に出さず（D-119�
 
 | 出典 | 言い方 | 仕様の表 | 結果 |
 | -- | -- | -- | -- |
-| Todoist の日本語（[competitors.md](../docs/research/competitors.md)） | 明日 | 日の言い方 | ある |
+| Todoist の日本語（[data/references.yaml](../data/references.yaml)） | 明日 | 日の言い方 | ある |
 | Todoist の日本語 | 来週 | 週 | ある |
 | Todoist の日本語 | 来月 | どちらにも無い（`来月12日` はある） | 無い（RYO-115） |
 | 米国 Census の課題（`data/references.yaml` の census-2026） | 1週間後 | 差分の型（`2週間前` がある） | ある（型として） |
