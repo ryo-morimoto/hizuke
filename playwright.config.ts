@@ -27,12 +27,22 @@ export default defineConfig({
     { name: 'webkit', use: { browserName: 'webkit' } },
     { name: 'firefox', use: { browserName: 'firefox' } },
   ],
-  webServer: {
-    command: 'node tests/fixtures/ui/server.mjs',
-    url: baseURL,
-    reuseExistingServer: !process.env.CI,
-    timeout: 15_000,
-    stdout: 'ignore',
-    stderr: 'pipe',
-  },
+  webServer: [
+    {
+      command: 'node tests/fixtures/ui/server.mjs',
+      url: baseURL,
+      reuseExistingServer: !process.env.CI,
+      timeout: 15_000,
+      stdout: 'ignore',
+      stderr: 'pipe',
+    },
+    {
+      command: 'pnpm --filter @hizuke/example-shadcn-baseui-command dev',
+      url: 'http://127.0.0.1:5182/',
+      reuseExistingServer: !process.env.CI,
+      timeout: 30_000,
+      stdout: 'ignore',
+      stderr: 'pipe',
+    },
+  ],
 })

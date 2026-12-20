@@ -8,7 +8,7 @@ function App() {
 
   return (
     <main>
-      <h1>hizuke S2 スパイク: Base UI Autocomplete + react-day-picker</h1>
+      <h1>hizuke example: Base UI Autocomplete + react-day-picker</h1>
       <p>shadcn/Base UI 側の実装方式。Base UI の Combobox ではなく自由入力できる Autocomplete を使う。</p>
 
       <h2>表のセル（開始モード: 打ち始め / 空白 / Alt+↓ で開く）</h2>
@@ -22,12 +22,20 @@ function App() {
                 label="日付1"
                 onHostKey={(key) => {
                   record('table-cell-1', key)
-                  document.getElementById('cell-2')?.focus()
+                  if (key === 'Enter') document.getElementById('cell-2')?.focus()
                 }}
               />
             </td>
+          </tr>
+          <tr>
             <td>
-              <DateInput scene="table-cell" inputId="cell-2" label="日付2" onHostKey={(key) => record('table-cell-2', key)} />
+              <DateInput
+                scene="table-cell"
+                inputId="cell-2"
+                label="日付2"
+                hostFocus="table-next-row"
+                onHostKey={(key) => record('table-cell-2', key)}
+              />
             </td>
           </tr>
         </tbody>
