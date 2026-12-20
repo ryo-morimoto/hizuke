@@ -142,7 +142,7 @@ policies:
       - { value: "select:first", meaning: 先頭を選択中にする（曖昧と宣言しない） }
       - { value: "select:none", meaning: 曖昧と宣言し、選ばない（I-2） }
     default: ["order:next-first", "select:none"]
-    default_status: open   # 業務の表の値を写しただけ。一般の既定は data/revisit.yaml の質問で決める（Q-01）
+    default_status: decided   # 一般の既定として決めた（D-104）
     owner: integrator
     choices:
       - { context: ja・業務の表, value: ["order:next-first", "select:first"], status: decided, date: 2026-12-19, note: 予定変更で多い入力の手数を増やさない, decisions: [D-020, D-042] }
@@ -154,7 +154,7 @@ policies:
       - { value: "readings:[day-offset, day-of-month]", meaning: 逆の順 }
       - { value: "readings:[]", meaning: 読まない }
     default: "readings:[day-of-month, day-offset]"
-    default_status: open   # 業務の表の値を写しただけ。一般の既定は data/revisit.yaml の質問で決める（Q-01）
+    default_status: decided   # 一般の既定として決めた（D-105）
     owner: integrator
     choices:
       - { context: ja・業務の表, value: "readings:[day-of-month, day-offset]", status: decided, date: 2026-12-19, decisions: [D-021] }

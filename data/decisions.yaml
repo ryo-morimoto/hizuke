@@ -659,3 +659,28 @@ decisions:
       - {"kind": "事実", "text": "エージェントは型検査を走らせる"}
       - {"kind": "事実", "text": "場面で値が変わる軸は 3 つ"}
     revisit_when: ["CP-scene3", "CP-measure"]
+  - id: D-104
+    scope: policy
+    ref: year-omitted
+    area: reading
+    status: decided
+    date: 2026-12-20
+    decision: 一般の既定では、年を省いた月日（1/12）は、次に来る日を先頭、今年の日を 2 番目に並べ、どちらも選ばない
+    assumes:
+      - {"kind": "価値", "text": "読みが割れたら選ばない（I-2）"}
+      - {"kind": "使い方", "text": "先を指す場面（予約）と過去を指す場面（誕生日）があり、hizuke にはどちらか分からない"}
+    revisit_when: ["CP-report: 過去を指す場面で、2 番目を選ぶ手間が問題になったとき", "CP-measure"]
+    layer: core
+  - id: D-105
+    scope: policy
+    ref: bare-number
+    area: reading
+    status: decided
+    date: 2026-12-20
+    decision: 一般の既定では、数字だけ（12）は、次に来るその日と N 日後の両方を出し、先頭は次に来るその日、どちらも選ばない
+    assumes:
+      - {"kind": "価値", "text": "読みが割れたら選ばない（I-2）"}
+      - {"kind": "使い方", "text": "数字だけで済む手数の速さは、一般の利用者にも価値がある"}
+    revisit_when: ["CP-report: 数字だけの入力が誤りのもとになっていると分かったとき", "CP-measure"]
+    layer: core
+

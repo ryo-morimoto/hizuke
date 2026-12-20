@@ -43,14 +43,18 @@ questions:
     question: "見直しの時機（checkpoints）の一覧は、これで足りるか"
     affects: []
   - id: Q-07
-    status: open
+    status: answered
+    date: 2026-12-20
+    answer: "a。次に来る日を先頭に並べ、選ばない（今の既定のまま）。D-104"
     question: "一般の既定: 年を省いた月日（1/12）。今の既定は「次に来る日を先頭に並べ、選ばない」。誕生日のように過去を指す場面もある"
-    affects: []
+    affects: [D-104]
     policy: year-omitted
   - id: Q-08
-    status: open
+    status: answered
+    date: 2026-12-20
+    answer: "a。次に来るその日と N 日後の両方を出し、先頭は次に来るその日、選ばない。D-105"
     question: "一般の既定: 数字だけ（12）。今の既定は業務の表と同じ「次に来る 12 日、12 日後の順」"
-    affects: []
+    affects: [D-105]
     policy: bare-number
   - id: Q-09
     status: open
