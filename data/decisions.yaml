@@ -859,4 +859,15 @@ decisions:
     assumes:
       - {"kind": "事実", "text": "今の具体は日付の 1 つだけ"}
     revisit_when: ["CP-domain3: 日付の他に、同じ問題を持つ型が 3 つそろったとき"]
+  - id: D-122
+    scope: project
+    area: locale
+    status: decided
+    date: 2026-12-20
+    decision: alpha release で対応するロケールは、日本（ja-JP）・韓国（ko-KR）・中国（zh-CN）・英語の米（en-US）と英（en-GB）の 5 つにする。draft release は日本だけ
+    rationale: 持ち主が決めた範囲。5 つで、週の始まり（日曜 3・月曜 2）と日付の並び（年月日・月日年・日月年）の違いがそろう。en-US と en-GB は同じ言語で `1/2` の読みが割れる組で、既定をロケールから決める仕組みを確かめられる
+    assumes:
+      - {"kind": "事実", "text": "CLDR（Node 26 の Intl）で、週の始まりは ja-JP・ko-KR・en-US が日曜、zh-CN・en-GB が月曜。日付の並びは ja-JP・ko-KR・zh-CN が年月日、en-US が月日年、en-GB が日月年"}
+    revisit_when: ["CP-locale2: 2 つ目のロケールを足すとき", "CP-report: 5 つの他のロケールを求められたとき"]
+    note: 中国は簡体字（zh-CN）。台湾・香港（zh-TW・zh-HK）は範囲の外
 
