@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""metrics.py が D-123 の数値を再現するかの回帰テスト。"""
+"""metrics.py と judge.py が D-123 の数値と件数を再現するかの回帰テスト。"""
+import csv
 import os
 import sys
+import tempfile
 import unittest
 
 sys.path.insert(0, os.path.dirname(__file__))
+import judge
 import metrics
 
 
@@ -14,33 +17,59 @@ class MetricsTest(unittest.TestCase):
         cls.corpus = metrics.load_corpus()
         cls.results = metrics.load_results()
         cls.s = metrics.summarize(cls.corpus, cls.results)
+        cls.cats = metrics.category_counts(cls.corpus, cls.results)
 
     def test_corpus_counts(self):
         self.assertEqual(len(self.corpus), 47)
         self.assertEqual(sum(1 for r in self.corpus.values() if r['set'] == 'main'), 35)
         self.assertEqual(sum(1 for r in self.corpus.values() if r['set'] == 'extra'), 12)
-        ours = self.s['ours']
-        self.assertEqual(ours['n_traps'], 15)
-        self.assertEqual(ours['trap_kinds']['AMBIGUOUS'], 9)
-        self.assertEqual(ours['trap_kinds']['REJECT'], 5)
-        self.assertEqual(ours['trap_kinds']['NO_PARSE_OR_SUGGEST'], 1)
-        self.assertEqual(ours['n_unique'], 32)
-        self.assertEqual(ours['n_supported'], 26)
-        self.assertEqual(ours['n_unsupported'], 6)
+        hizuke = self.s['hizuke']
+        self.assertEqual(hizuke['n_traps'], 15)
+        self.assertEqual(hizuke['trap_kinds']['AMBIGUOUS'], 9)
+        self.assertEqual(hizuke['trap_kinds']['REJECT'], 5)
+        self.assertEqual(hizuke['trap_kinds']['NO_PARSE_OR_SUGGEST'], 1)
+        self.assertEqual(hizuke['n_unique'], 32)
+        self.assertEqual(hizuke['n_supported'], 26)
+        self.assertEqual(hizuke['n_unsupported'], 6)
 
     def test_hizuke_draft_metrics(self):
-        ours = self.s['ours']
-        self.assertEqual(ours['silent_wrong'], 0)
-        self.assertEqual(ours['trap_silent_wrong'], 0)
-        self.assertEqual(ours['ambiguous_silent_wrong'], 0)
-        self.assertEqual(ours['reject_silent_wrong'], 0)
-        self.assertEqual(ours['false_rejection_supported'], 0)
-        self.assertEqual(ours['false_rejection_all'], 6)
-        self.assertEqual(ours['deferred_selection_supported'], 0)
-        self.assertEqual(ours['coverage_k1_supported'], 26)
-        self.assertEqual(ours['coverage_k3_supported'], 26)
-        self.assertEqual(ours['coverage_k1_all'], 26)
-        self.assertEqual(ours['ambiguous_candidates_returned'], 6)
+        hizuke = self.s['hizuke']
+        self.assertEqual(hizuke['silent_wrong'], 0)
+        self.assertEqual(hizuke['trap_silent_wrong'], 0)
+        self.assertEqual(hizuke['ambiguous_silent_wrong'], 0)
+        self.assertEqual(hizuke['reject_silent_wrong'], 0)
+        self.assertEqual(hizuke['false_rejection_supported'], 0)
+        self.assertEqual(hizuke['false_rejection_all'], 6)
+        self.assertEqual(hizuke['deferred_selection_supported'], 0)
+        self.assertEqual(hizuke['coverage_k1_supported'], 26)
+        self.assertEqual(hizuke['coverage_k3_supported'], 26)
+        self.assertEqual(hizuke['coverage_k1_all'], 26)
+        self.assertEqual(hizuke['ambiguous_candidates_returned'], 6)
+
+    def test_category_counts_per_set(self):
+        main = self.cats['hizuke']['main']
+        self.assertEqual(main['n'], 35)
+        self.assertEqual(main['traps'], 11)
+        self.assertEqual(main['correct'], 22)
+        self.assertEqual(main['silent_wrong'], 0)
+        self.assertEqual(main['no_read'], 7)
+        self.assertEqual(main['multiple'], 6)
+        self.assertEqual(main['trap_misread'], 0)
+        extra = self.cats['hizuke']['extra']
+        self.assertEqual(extra['n'], 12)
+        self.assertEqual(extra['traps'], 4)
+        self.assertEqual(extra['correct'], 4)
+        self.assertEqual(extra['silent_wrong'], 0)
+        self.assertEqual(extra['no_read'], 7)
+        self.assertEqual(extra['multiple'], 1)
+        self.assertEqual(extra['trap_misread'], 0)
+        total = self.cats['hizuke']['all']
+        self.assertEqual(total['n'], 47)
+        self.assertEqual(total['traps'], 15)
+        self.assertEqual(total['correct'], 26)
+        self.assertEqual(total['silent_wrong'], 0)
+        self.assertEqual(total['no_read'], 14)
+        self.assertEqual(total['multiple'], 7)
 
     def test_zero_upper_bound(self):
         self.assertAlmostEqual(
@@ -51,12 +80,12 @@ class MetricsTest(unittest.TestCase):
             round(100.0 * metrics.upper_zero_one_sided(15), 1), 18.1)
 
     def test_chrono_and_mcnemar(self):
-        ours = self.s['ours']
+        hizuke = self.s['hizuke']
         chrono = self.s['chrono']
         self.assertEqual(chrono['silent_wrong'], 3)
         self.assertEqual(chrono['trap_silent_wrong'], 1)
         b, c, p = metrics.compare(
-            ours['silent_wrong_flags'], chrono['silent_wrong_flags'])
+            hizuke['silent_wrong_flags'], chrono['silent_wrong_flags'])
         self.assertEqual((b, c), (3, 0))
         self.assertAlmostEqual(p, 0.25)
 
@@ -69,6 +98,74 @@ class MetricsTest(unittest.TestCase):
         self.assertIn('silent wrong: 0/47', text)
         self.assertIn('false rejection (読める一意入力): 0/26', text)
         self.assertIn('p=0.25', text)
+        self.assertIn('## hizuke の件数', metrics.brief(self.corpus, self.results))
+        self.assertIn('| hizuke | main | 35 | 22 | 0 | 7 | 6 | 0/11 |', text)
+        self.assertIn('| hizuke | extra | 12 | 4 | 0 | 7 | 1 | 0/4 |', text)
+
+
+class JudgeTest(unittest.TestCase):
+    def test_extra_columns_keeps_locale(self):
+        self.assertEqual(
+            judge.extra_columns(['id', 'input', 'base', 'expected', 'note', 'locale']),
+            ['locale'],
+        )
+
+    def test_run_keeps_extra_columns(self):
+        original_libs = judge.LIBS
+        original_load = judge.load
+        try:
+            judge.LIBS = [('hizuke', 'hizuke', 'hizuke')]
+            judge.load = lambda dirn, key, key_file: {
+                1: {
+                    'id': 1,
+                    'selected': 0,
+                    'candidates': [
+                        {'iso': '2026-12-18', 'kind': 'exact', 'label': '明日'}
+                    ],
+                }
+            }
+            with tempfile.TemporaryDirectory() as d:
+                corpus = os.path.join(d, 'corpus.tsv')
+                with open(corpus, 'w', encoding='utf-8', newline='') as fh:
+                    writer = csv.writer(fh, delimiter='\t')
+                    writer.writerow(['id', 'input', 'base', 'expected', 'note', 'locale'])
+                    writer.writerow(['1', '明日', '', '2026-12-18', '', 'ja-JP'])
+                judge.run(corpus, 'main', 'out.tsv', results_dir=d)
+                with open(os.path.join(d, 'out.tsv'), encoding='utf-8') as fh:
+                    rows = list(csv.DictReader(fh, delimiter='\t'))
+                self.assertEqual(len(rows), 1)
+                self.assertEqual(rows[0]['locale'], 'ja-JP')
+                self.assertEqual(rows[0]['class'], 'OK')
+        finally:
+            judge.LIBS = original_libs
+            judge.load = original_load
+
+    def test_norm_hizuke_reads_selected_and_multi(self):
+        single = judge.norm(
+            'hizuke',
+            {
+                'selected': 0,
+                'candidates': [
+                    {'iso': '2026-12-18', 'kind': 'exact', 'label': '明日'}
+                ],
+            },
+            '明日',
+        )
+        self.assertEqual(single['kind'], 'single')
+        self.assertEqual(single['dates'], ['2026-12-18'])
+        multi = judge.norm(
+            'hizuke',
+            {
+                'selected': -1,
+                'candidates': [
+                    {'iso': '2026-12-21', 'kind': 'exact', 'label': '来週'},
+                    {'iso': '2026-12-24', 'kind': 'exact', 'label': '来週'},
+                ],
+            },
+            '来週',
+        )
+        self.assertEqual(multi['kind'], 'multi')
+        self.assertEqual(multi['dates'], ['2026-12-21', '2026-12-24'])
 
 
 if __name__ == '__main__':

@@ -1,5 +1,5 @@
 ## main matrix
-| id | 入力 | 期待 | ours | chrono | sugar | dateparser | rec_js | whichtime | rosetta | jatimex | japanese_date |
+| id | 入力 | 期待 | hizuke | chrono | sugar | dateparser | rec_js | whichtime | rosetta | jatimex | japanese_date |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 明日 | 2026-12-18 | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ |
 | 2 | あした | 2026-12-18 | ✅ | ✅ | ➖ | ➖ | ➖ | ✅ | ✅ | ➖ | ✅ |
@@ -77,9 +77,9 @@
 | 35 | 3営業日後 | AMBIGUOUS | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ |
 
 ## counts
-| ライブラリ | 正しい | 黙った読み違え | 読まない | 候補として複数 | (うち罠11件で黙った読み違え) |
+| ライブラリ | 正しい | 黙った読み違え | 読まない | 候補として複数 | 罠での黙った読み違え |
 |---|---|---|---|---|---|
-| 自作 | 22 | 0 | 7 | 6 | 0/11 |
+| hizuke | 22 | 0 | 7 | 6 | 0/11 |
 | chrono-node ja | 10 | 3 | 22 | 0 | 1/11 |
 | chrono-node ja (forwardDate) | 10 | 3 | 22 | 0 | 1/11 |
 | Sugar ja | 13 | 8 | 14 | 0 | 6/11 |
@@ -96,7 +96,7 @@
 | (参考)Recognizers JS zh-cn | 5 | 1 | 23 | 6 | 0/11 |
 
 ## extra matrix
-| id | 入力 | 期待 | ours | chrono | sugar | dateparser | rec_js | whichtime | rosetta | jatimex | japanese_date | chrono_fwd | dateparser_future |
+| id | 入力 | 期待 | hizuke | chrono | sugar | dateparser | rec_js | whichtime | rosetta | jatimex | japanese_date | chrono_fwd | dateparser_future |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 101 | 令和7年12月25日 | 2025-12-25 | ➖ | ✅ | ➖ | ➖ | ➖ | ✅ | ❌26-02-07 | ✅ | ❌~26-12-25 | ✅ | ➖ |
 | 102 | 平成31年4月30日 | 2019-04-30 | ➖ | ✅ | ➖ | ➖ | ➖ | ✅ | ➖ | ✅ | ❌~26-04-30 | ✅ | ➖ |
@@ -112,9 +112,9 @@
 | 112 | 来月 | AMBIGUOUS | 🔀 | ➖ | ❌27-01-17 | ❌27-01-17 | ➖ | ➖ | ➖ | ❌27-01-17 | ➖ | ➖ | ❌27-01-17 |
 
 ## extra counts
-| ライブラリ | 正しい | 黙った読み違え | 読まない | 候補として複数 | (うち罠11件で黙った読み違え) |
+| ライブラリ | 正しい | 黙った読み違え | 読まない | 候補として複数 | 罠での黙った読み違え |
 |---|---|---|---|---|---|
-| 自作 | 4 | 0 | 7 | 1 | 0/4 |
+| hizuke | 4 | 0 | 7 | 1 | 0/4 |
 | chrono-node ja | 6 | 0 | 6 | 0 | 0/4 |
 | chrono-node ja (forwardDate) | 6 | 0 | 6 | 0 | 0/4 |
 | Sugar ja | 4 | 2 | 6 | 0 | 2/4 |

@@ -2,6 +2,8 @@
 """bench/corpus/*.tsv と bench/results/*.tsv から draft で出す数値を数える。
 
 定義は bench/metrics.md（D-123）。stdlib だけで動く。
+コンソールにはサマリだけを出し、全量は artifacts/bench/metrics.md と
+bench/results/metrics.md に書く。
 """
 import csv
 import math
@@ -10,13 +12,17 @@ import sys
 from collections import OrderedDict
 
 B = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+ROOT = os.path.abspath(os.path.join(B, '..'))
+ARTIFACTS = os.path.abspath(
+    os.environ.get('BENCH_ARTIFACTS') or os.path.join(ROOT, 'artifacts', 'bench')
+)
 TRAPS = {'AMBIGUOUS', 'REJECT', 'NO_PARSE_OR_SUGGEST'}
 # packages/hizuke/README.md の「読まない入力（今）」に入っている一意の日付:
 # 元号4件（main 31, extra 101-103）と時刻2件（main 33, extra 104）。
 UNSUPPORTED_IDS = {31, 33, 101, 102, 103, 104}
 
 DISPLAY = {
-    'ours': 'hizuke',
+    'hizuke': 'hizuke',
     'chrono': 'chrono-node ja',
     'chrono_fwd': 'chrono-node ja (forwardDate)',
     'sugar': 'Sugar ja',
@@ -53,6 +59,7 @@ def load_results():
         with open(path, encoding='utf-8') as f:
             for r in csv.DictReader(f, delimiter='\t'):
                 r['id'] = int(r['id'])
+                r['set'] = name
                 libs.setdefault(r['lib'], {})[r['id']] = r
     return libs
 
@@ -166,8 +173,72 @@ def summarize(corpus, results):
     return out
 
 
+def category_counts(corpus, results):
+    """正しい / 黙った読み違え / 読まない / 候補として複数 / 罠での読み違えを数える。"""
+    out = OrderedDict()
+    for lib, rows in results.items():
+        lib_out = OrderedDict()
+        for set_name in ('main', 'extra', 'all'):
+            ids = [
+                i for i in corpus
+                if set_name == 'all' or corpus[i]['set'] == set_name
+            ]
+            traps = [i for i in ids if corpus[i]['expected'] in TRAPS]
+            d = OrderedDict(
+                n=len(ids),
+                traps=len(traps),
+                correct=0,
+                silent_wrong=0,
+                no_read=0,
+                multiple=0,
+                trap_misread=0,
+            )
+            for i in ids:
+                cls = rows[i]['class']
+                if cls == 'OK':
+                    d['correct'] += 1
+                if cls == 'MIS':
+                    d['silent_wrong'] += 1
+                    if corpus[i]['expected'] in TRAPS:
+                        d['trap_misread'] += 1
+                if cls == 'NULL':
+                    d['no_read'] += 1
+                if cls.startswith('MULTI'):
+                    d['multiple'] += 1
+            lib_out[set_name] = d
+        out[lib] = lib_out
+    return out
+
+
+def category_table(corpus, results, keys=None):
+    cats = category_counts(corpus, results)
+    selected = list(cats) if keys is None else list(keys)
+    lines = [
+        '| ライブラリ | セット | 件数 | 正しい | 黙った読み違え | 読まない | 候補として複数 | 罠での黙った読み違え |',
+        '|---|---|---|---|---|---|---|---|',
+    ]
+    for lib in selected:
+        for set_name in ('main', 'extra', 'all'):
+            d = cats[lib][set_name]
+            lines.append(
+                '| %s | %s | %d | %d | %d | %d | %d | %d/%d |'
+                % (
+                    DISPLAY.get(lib, lib),
+                    set_name,
+                    d['n'],
+                    d['correct'],
+                    d['silent_wrong'],
+                    d['no_read'],
+                    d['multiple'],
+                    d['trap_misread'],
+                    d['traps'],
+                )
+            )
+    return '\n'.join(lines)
+
+
 def compare(a_flags, b_flags):
-    """a=ours, b=比較対象。黙った読み違えの有無で対応を取る。"""
+    """a=hizuke, b=比較対象。黙った読み違えの有無で対応を取る。"""
     ids = list(a_flags)
     b = sum(1 for i in ids if not a_flags[i] and b_flags[i])
     c = sum(1 for i in ids if a_flags[i] and not b_flags[i])
@@ -180,7 +251,7 @@ def pct(k, n):
     return '%d/%d (%.1f%%)' % (k, n, 100.0 * k / n)
 
 
-def report(corpus, results):
+def headline(corpus, results):
     s = summarize(corpus, results)
     lines = []
     lines.append('# corpus: %d 件 (main %d, extra %d)' % (
@@ -195,33 +266,41 @@ def report(corpus, results):
         sample['trap_kinds']['NO_PARSE_OR_SUGGEST']))
     lines.append('# unique dates: %d 件 (仕様の読める入力 %d, 読まない入力 %d)' % (
         sample['n_unique'], sample['n_supported'], sample['n_unsupported']))
-    ours = s.get('ours')
-    if ours:
+    hizuke = s.get('hizuke')
+    if hizuke:
         lines.append('')
         lines.append('## hizuke (D-123 で draft に出す値)')
         lines.append('silent wrong: %s / 罠 %s' % (
-            pct(ours['silent_wrong'], ours['n']),
-            pct(ours['trap_silent_wrong'], ours['n_traps'])))
+            pct(hizuke['silent_wrong'], hizuke['n']),
+            pct(hizuke['trap_silent_wrong'], hizuke['n_traps'])))
         lines.append('0 件の片側 95%% 上限: n=%d で %.1f%%、罠 n=%d で %.1f%%' % (
-            ours['n'],
-            100.0 * upper_zero_one_sided(ours['n']),
-            ours['n_traps'],
-            100.0 * upper_zero_one_sided(ours['n_traps'])))
+            hizuke['n'],
+            100.0 * upper_zero_one_sided(hizuke['n']),
+            hizuke['n_traps'],
+            100.0 * upper_zero_one_sided(hizuke['n_traps'])))
         lines.append('false rejection (読める一意入力): %s / 全一意入力 %s' % (
-            pct(ours['false_rejection_supported'], ours['n_supported']),
-            pct(ours['false_rejection_all'], ours['n_unique'])))
+            pct(hizuke['false_rejection_supported'], hizuke['n_supported']),
+            pct(hizuke['false_rejection_all'], hizuke['n_unique'])))
         lines.append('候補網羅 k=1 (読める一意入力): %s / k=3: %s' % (
-            pct(ours['coverage_k1_supported'], ours['n_supported']),
-            pct(ours['coverage_k3_supported'], ours['n_supported'])))
+            pct(hizuke['coverage_k1_supported'], hizuke['n_supported']),
+            pct(hizuke['coverage_k3_supported'], hizuke['n_supported'])))
         lines.append('曖昧で確定 (silent): %s / 候補を返した曖昧: %s' % (
-            pct(ours['ambiguous_silent_wrong'], sample['trap_kinds']['AMBIGUOUS']),
-            pct(ours['ambiguous_candidates_returned'], sample['trap_kinds']['AMBIGUOUS'])))
+            pct(hizuke['ambiguous_silent_wrong'], sample['trap_kinds']['AMBIGUOUS']),
+            pct(hizuke['ambiguous_candidates_returned'], sample['trap_kinds']['AMBIGUOUS'])))
         lines.append('確定遅延 (d* は候補にあるが選択中でない): %s' % (
-            pct(ours['deferred_selection_supported'], ours['n_supported'])))
+            pct(hizuke['deferred_selection_supported'], hizuke['n_supported'])))
         comp = s.get('chrono')
         if comp:
-            b, c, p = compare(ours['silent_wrong_flags'], comp['silent_wrong_flags'])
+            b, c, p = compare(hizuke['silent_wrong_flags'], comp['silent_wrong_flags'])
             lines.append('chrono-node ja との McNemar (silent wrong): b=%d c=%d p=%.2f' % (b, c, p))
+    return lines, s
+
+
+def report(corpus, results):
+    lines, s = headline(corpus, results)
+    lines.append('')
+    lines.append('## 件数（正しい / 黙った読み違え / 読まない / 候補として複数 / 罠での黙った読み違え）')
+    lines.append(category_table(corpus, results))
     lines.append('')
     lines.append('## 全ライブラリ')
     lines.append('| ライブラリ | silent wrong | 罠 silent | false rejection (読める一意) | false rejection (全一意) | 候補網羅 k=1 (読める一意) |')
@@ -237,10 +316,30 @@ def report(corpus, results):
     return '\n'.join(lines)
 
 
+def brief(corpus, results):
+    lines, s = headline(corpus, results)
+    lines.append('')
+    lines.append('## hizuke の件数')
+    lines.append(category_table(corpus, results, ['hizuke']))
+    return '\n'.join(lines)
+
+
 def main():
     corpus = load_corpus()
     results = load_results()
-    print(report(corpus, results))
+    text = report(corpus, results)
+    os.makedirs(os.path.join(B, 'results'), exist_ok=True)
+    os.makedirs(ARTIFACTS, exist_ok=True)
+    for path in (
+        os.path.join(B, 'results', 'metrics.md'),
+        os.path.join(ARTIFACTS, 'metrics.md'),
+    ):
+        with open(path, 'w', encoding='utf-8') as fh:
+            fh.write(text + '\n')
+    print(brief(corpus, results))
+    print()
+    print('[bench] 確定結果: bench/results/metrics.md')
+    print('[bench] 全量: artifacts/bench/metrics.md')
     return 0
 
 
