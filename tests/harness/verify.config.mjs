@@ -39,7 +39,7 @@ export const stages = {
   },
   ui: {
     command: 'pnpm',
-    args: ['exec', 'playwright', 'test'],
+    args: ['run', 'test:ui'],
     fix: 'Playwright の失敗とレポートを確認する',
   },
 }

@@ -281,6 +281,24 @@ describe('verify-runner', () => {
       }
     }
     expect(stages['ui']?.command).toBe('pnpm')
-    expect(stages['ui']?.args).toEqual(['exec', 'playwright', 'test'])
+    expect(stages['ui']?.args).toEqual(['run', 'test:ui'])
+  })
+
+  it('stage 名に : が含まれてもログファイル名は安全な文字にする', () => {
+    const root = makeWorkspace()
+    writeScript(root, 'ok.mjs', "console.log('ok')\n")
+    writeConfig(
+      root,
+      { 'check:context': { command: process.execPath, args: ['ok.mjs'] } },
+      { quick: ['check:context'] },
+    )
+
+    const result = runRunner(root, 'quick')
+
+    expect(result.status).toBe(0)
+    const latest = readLatest(root)
+    expect(latest.stages[0]!.name).toBe('check:context')
+    expect(latest.stages[0]!.logPath).toBe(`artifacts/verify/${latest.runId}/check-context.log`)
+    expect(existsSync(join(root, latest.stages[0]!.logPath))).toBe(true)
   })
 })

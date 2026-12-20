@@ -33,6 +33,11 @@ function formatCommand(def) {
   return [def?.command, ...args].map(String).join(' ')
 }
 
+function logFileName(name) {
+  const safe = String(name).replace(/[<>:"/\\|?*\u0000-\u001f]/g, '-')
+  return `${safe}.log`
+}
+
 function createRunId(startedAt) {
   const compact = startedAt.replace(/[-:.]/g, '')
   return `${compact}-${process.pid}-${randomBytes(3).toString('hex')}`
@@ -64,7 +69,7 @@ function writeLatest(evidence) {
 }
 
 function writeLog(runDir, name, text) {
-  const logPath = join(runDir, `${name}.log`)
+  const logPath = join(runDir, logFileName(name))
   writeFileSync(logPath, text)
   return logPath
 }
@@ -78,7 +83,7 @@ function writeFd(fd, text) {
 }
 
 function runStage(name, def, runDir) {
-  const logPath = join(runDir, `${name}.log`)
+  const logPath = join(runDir, logFileName(name))
   const started = performance.now()
   const fd = openSync(logPath, 'w')
   const command = def.command
