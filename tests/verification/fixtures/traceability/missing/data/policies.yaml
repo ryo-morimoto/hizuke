@@ -1,0 +1,9 @@
+schema: 1
+invariants:
+  - id: I-1
+    rule: fixture の不変条件 1
+  - id: I-2
+    rule: fixture の不変条件 2
+policies:
+  - id: month-overflow
+    question: fixture の policy

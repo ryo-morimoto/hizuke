@@ -16,16 +16,23 @@ export type Weekday = "sun" | "mon" | "tue" | "wed" | "thu" | "fri" | "sat";
  * 項目は `data/policies.yaml` の policies と 1 対 1 に対応させる。
  * invariant（`data/policies.yaml` の invariants）は型に出さない。設定で外せると
  * 製品の主張を保証できないため。
+ * ui の policy は部品を出さないので含めない（D-120）。
  */
 export type Policy = {
   /** 表示の週の始まり。解決順は option → locale → cldr。 */
   weekStart?: "locale" | "iso" | Weekday;
+  /** 読みの週の始まり。解決順は option → pack → week-start。 */
+  weekReckoning?: "pack" | "iso" | Weekday;
   /** 週末の曜日。解決順は option → cldr。 */
   weekend?: "locale" | Weekday[];
   /** 読み・表示に使う暦。 */
   calendar?: "gregory" | "locale";
   /** 「今日」の取り方。 */
   today?: "device" | { timeZone: string } | { date: string };
+  /** 読んでよい年の範囲。 */
+  yearWindow?:
+    | "fixed:1900..2100"
+    | { relative: { from: number; to: number } };
   /** 月をまたぐ計算で存在しない日を拒否するか月末に寄せるか。 */
   monthOverflow?: "clamp" | "reject";
   /** 年を省いた月日の並び順と、先頭を選択中にするか。 */
@@ -35,7 +42,29 @@ export type Policy = {
   };
   /** 数字だけの入力の読みの並び。 */
   bareNumber?: ("day-of-month" | "day-offset")[];
+  /** 「来週」の読みの並び。 */
+  nextWeek?: ("start-of-next-week" | "plus-7-days")[];
+  /** 「次の金曜」の読みの並び。 */
+  nextWeekday?: ("weekday-of-next-week" | "coming-weekday")[];
+  /** 入れ直すとき、差分の言い方を何から数えるか。 */
+  offsetAnchor?: "base" | "today" | "shift:base,relative:both";
+  /** 何も打っていないときに出す決まった候補。 */
+  defaults?: (
+    | "today"
+    | "offset:+1d"
+    | "offset:+2d"
+    | "start-of-next-week"
+    | "offset:+7d"
+    | "end-of-month"
+  )[];
+  /** 読めない入力に近い候補を出すか。 */
+  fuzzy?: "on" | "off";
+  /** どの入力を decision モデルへ送るか。 */
+  resolverReasons?: ("unreadable" | "ambiguous")[];
 };
+
+/** 解決して実効値になった policy。`data/policies.yaml` の全項目が埋まる。 */
+export type ResolvedPolicy = Required<Policy>;
 
 /** ロケールの束が返す中間表現（読み）。日付への解決は層 1 が行う。 */
 export type Reading =

@@ -1,0 +1,9 @@
+schema: 1
+criteria:
+  - id: soundness
+    rating: fair
+    evidence: []
+    gaps:
+      - id: G-14
+        status: open
+        text: fixture の不足
