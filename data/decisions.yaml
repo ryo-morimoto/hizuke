@@ -871,3 +871,15 @@ decisions:
     revisit_when: ["CP-locale2: 2 つ目のロケールを足すとき", "CP-report: 5 つの他のロケールを求められたとき"]
     note: 中国は簡体字（zh-CN）。台湾・香港（zh-TW・zh-HK）は範囲の外
 
+  - id: D-123
+    scope: project
+    area: evaluation
+    status: decided
+    date: 2026-12-20
+    decision: draft の影響の説明は、システム単体の数字（黙った読み違えと 95% の上限・比べる相手との McNemar・false rejection・読みの網羅・候補の網羅）を主にし、時間は KLM の見積もりとして添える。corpus は 300 件以上に広げ、外から集めた言い方 10〜20 件を held-out にする。2 人目のラベル・利用者の実験・LLM との比較は draft ではしない
+    rationale: 今の 47 件では 0 件の上限が 6.2% で、chrono-node（3/47）との差は有意でない（McNemar p = 0.25）。0 件で上限を 1% 未満にするには n ≥ 299 が要る。draft の完了条件は「見込み」なので、人を使う測定は alpha に回す（bench/metrics.md）
+    assumes:
+      - {"kind": "事実", "text": "今の corpus は参照実装のテスト由来で、11 件は他の失敗を見せる罠（G-01）"}
+      - {"kind": "価値", "text": "draft の影響の説明は、見込みと限界を書けば足りる（data/revisit.yaml の M-draft）"}
+    revisit_when: ["CP-measure: B5 の結果で、300 件でも上限が 1% を切らないか、chrono-node との差が有意でないとき（主張を「この corpus で」に弱める）", "CP-alpha: 2 人目のラベルと利用者の実験（n = 5）を足すとき"]
+    note: 指標の定義・説明の型・推計式・corpus の列は bench/metrics.md。数字は bench/runners/metrics.py で出し直せる

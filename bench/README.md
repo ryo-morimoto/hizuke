@@ -9,7 +9,8 @@
 | `results/main.tsv` `results/extra.tsv` | 判定（`OK` / `MIS` / `NULL` / `MULTI`）・返した日付・マッチした文字列 |
 | `results/matrix.md` | 判定表と件数表 |
 | `results/raw/<main\|extra>/*.json` | 各ライブラリの生出力 |
-| `runners/` | ライブラリごとの実行スクリプトと判定（`judge.py`） |
+| `runners/` | ライブラリごとの実行スクリプトと判定（`judge.py`）・指標（`metrics.py`） |
+| `metrics.md` | draft で出す指標の定義・今の 47 件で言えること・影響の説明の型・実測の計画（D-123） |
 
 ## `expected` の値
 
@@ -28,6 +29,7 @@ npm install
 python3.14 -m venv .venv && .venv/bin/pip install dateparser recognizers-text-suite 'emoji<2'
 python3.12 -m venv .venv312 && .venv312/bin/pip install ja-timex   # 3.14 では依存が入らない
 cd .. && ./run_all.sh
+python3 runners/metrics.py   # 黙った読み違えの上限・McNemar・false rejection（metrics.md）
 ```
 
 | 条件 | 値 |
