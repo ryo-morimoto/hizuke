@@ -11,7 +11,7 @@ from collections import OrderedDict
 
 B = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 TRAPS = {'AMBIGUOUS', 'REJECT', 'NO_PARSE_OR_SUGGEST'}
-# docs/spec/behavior.md の「読まない入力（今）」に入っている一意の日付:
+# packages/hizuke/README.md の「読まない入力（今）」に入っている一意の日付:
 # 元号4件（main 31, extra 101-103）と時刻2件（main 33, extra 104）。
 UNSUPPORTED_IDS = {31, 33, 101, 102, 103, 104}
 
