@@ -45,6 +45,21 @@
 配布は ESM だけ（D-114）、ビルドは tsdown（D-116）、公開は npm だけ（D-117）、
 core は依存を持たず Temporal を使わない（D-118）。公開する日付の値は `YYYY-MM-DD` の文字列（D-115）。
 
+### 層0の暦
+
+層0の純関数は [`packages/hizuke/src/calendar.ts`](src/calendar.ts) にある。入力は `YYYY-MM-DD` の文字列、
+出力は同じ形の文字列で、存在しない日付・形の違う値・受け付けない年は補正しない（I-1）。
+
+| 項目 | 契約 | 正本 |
+| -- | -- | -- |
+| 日付の値 | グレゴリオ暦の実在する日だけを受け付ける。存在しない日・月・年は拒否する | I-1・D-115・policy `year-window` |
+| 年の範囲 | 層0が受け付ける年は policy `year-window` の既定の範囲。外の年は拒否する。基準日や計算結果が外に出るときは層1が拒否する | policy `year-window` |
+| 加減算 | 日・週・月・年を足し引きする。月・年の加算で元の日が対象の月に無いときは、`clamp` で月末に寄せて `clamped` を立て、`reject` で拒否する | I-4・policy `month-overflow` |
+| 月の日数・曜日 | うるう年を含む月の日数と、ISO 8601 の曜日（月曜=1〜日曜=7）を返す | — |
+| 週の始まり | 曜日と週の初日から、その週の初日を返す | policy `week-start`・`week-reckoning` |
+| 今日 | `device` は端末の地方時、時差の指定はその時差の今日、日付の指定はその日を返す。暦はグレゴリオ暦 | policy `today`・D-118 |
+| 週情報 | `Intl.Locale.getWeekInfo()` のメソッド形から週の初日と週末を取る。対応環境は Baseline 2026（2026-07-21 に newly available）。メソッドが無い環境では `undefined` を返し、黙って別の曜日・週末に倒さない。組み込む人が `weekStart` と `weekend` を明示すれば週情報無しで解決できる | D-133・policy `week-start`・`weekend` |
+
 ## 用語
 
 | 言葉 | 意味 |

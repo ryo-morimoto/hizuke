@@ -2,6 +2,7 @@
  * 層 1 の policy の解決（option → locale → cldr → pack/default）。
  * 解決した実効値を新しい値として返し、入力の policy を変えない。
  */
+import { getWeekInfo } from './calendar.js'
 import type {
   DateSuggestContext,
   LocalePack,
@@ -42,45 +43,31 @@ export function weekdayToNumber(value: Weekday): number {
   return NUMBER_BY_WEEKDAY[value]
 }
 
-interface LocaleWeekInfo {
-  firstDay: number
-  weekend: number[]
-}
-
-interface LocaleWithWeekInfo extends Intl.Locale {
-  getWeekInfo?: () => LocaleWeekInfo
+interface LocaleWithCalendar extends Intl.Locale {
   calendar?: string
 }
 
-function localeWeekInfo(locale: string): LocaleWeekInfo {
-  try {
-    const resolved = new Intl.Locale(locale) as LocaleWithWeekInfo
-    const info = resolved.getWeekInfo?.()
-    if (
-      info !== undefined &&
-      Number.isInteger(info.firstDay) &&
-      Array.isArray(info.weekend)
-    ) {
-      return { firstDay: info.firstDay, weekend: [...info.weekend] }
-    }
-  } catch {
-    // 不正なタグは ja-JP の既定に落とす
+function localeWeekInfo(locale: string): {
+  firstDay: number
+  weekend: number[]
+} {
+  const info = getWeekInfo(locale)
+  if (info === undefined) {
+    throw new Error(
+      `Intl.Locale.getWeekInfo() is not available; pass weekStart and weekend explicitly (locale: ${locale})`,
+    )
   }
-  return { firstDay: 7, weekend: [6, 7] }
+  return { firstDay: info.firstDay, weekend: [...info.weekend] }
 }
 
 function resolveCalendar(value: Policy['calendar'], locale: string): 'gregory' | 'locale' {
   if (value === undefined || value === 'gregory') return 'gregory'
-  try {
-    const resolved = new Intl.Locale(locale) as LocaleWithWeekInfo
-    const calendar = resolved.calendar
-    if (calendar === undefined || calendar === 'gregory' || calendar === 'iso8601') {
-      return 'gregory'
-    }
-    return 'locale'
-  } catch {
+  const resolved = new Intl.Locale(locale) as LocaleWithCalendar
+  const calendar = resolved.calendar
+  if (calendar === undefined || calendar === 'gregory' || calendar === 'iso8601') {
     return 'gregory'
   }
+  return 'locale'
 }
 
 function cloneYearWindow(
@@ -103,11 +90,16 @@ export function resolvePolicy(
 ): ResolvedPolicy {
   const policy = context.policy ?? {}
   const locale = context.locale ?? pack?.locale ?? 'ja-JP'
-  const info = localeWeekInfo(locale)
+  const needsWeekInfo =
+    policy.weekStart === undefined ||
+    policy.weekStart === 'locale' ||
+    policy.weekend === undefined ||
+    policy.weekend === 'locale'
+  const info = needsWeekInfo ? localeWeekInfo(locale) : undefined
 
   const weekStart: Weekday =
     policy.weekStart === undefined || policy.weekStart === 'locale'
-      ? weekdayFromNumber(info.firstDay)
+      ? weekdayFromNumber(info!.firstDay)
       : policy.weekStart === 'iso'
         ? 'mon'
         : policy.weekStart
@@ -121,7 +113,7 @@ export function resolvePolicy(
 
   const weekend: Weekday[] =
     policy.weekend === undefined || policy.weekend === 'locale'
-      ? info.weekend.map((day) => weekdayFromNumber(day))
+      ? info!.weekend.map((day) => weekdayFromNumber(day))
       : [...policy.weekend]
 
   return {

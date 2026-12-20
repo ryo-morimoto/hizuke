@@ -1,12 +1,46 @@
 /**
  * 層 0 の暦の計算（グレゴリオ暦・ISO 8601）。
  * 依存を持たず、Temporal も使わない（D-118）。
+ *
+ * 日付の値は `YYYY-MM-DD` の文字列（D-115）。存在しない日付・形の違う値・
+ * `data/policies.yaml` の `year-window` の既定の範囲外の年は受け付けない（I-1）。
+ * 週情報は `Intl.Locale.prototype.getWeekInfo()` のメソッド形を使い、
+ * 無い環境では黙って別の値に倒さない（D-133）。
  */
+
+/** 受け付ける日の最小の年。正本は `data/policies.yaml` の `year-window`。 */
+export const MIN_YEAR = 1900
+
+/** 受け付ける日の最大の年。正本は `data/policies.yaml` の `year-window`。 */
+export const MAX_YEAR = 2100
+
+/** ISO 8601 の曜日。月曜=1、火曜=2、…、日曜=7。 */
+export type WeekdayNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7
+
+/** 月をまたいだときに、存在しない日をどう扱うか。policy `month-overflow` に対応する。 */
+export type MonthOverflow = 'clamp' | 'reject'
 
 export interface CalendarParts {
   year: number
   month: number
   day: number
+}
+
+export interface MonthAddResult {
+  date: string
+  clamped: boolean
+}
+
+export interface WeekInfo {
+  readonly firstDay: WeekdayNumber
+  readonly weekend: readonly WeekdayNumber[]
+}
+
+export interface TodayOptions {
+  /** IANA の時差。省略すると端末の地方時（policy `today` の `device`）。 */
+  readonly timeZone?: string
+  /** 時計を差し替える。省略すると現在時刻。 */
+  readonly now?: Date
 }
 
 const MONTH_DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31] as const
@@ -16,8 +50,29 @@ function isLeapYear(year: number): boolean {
   return year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0)
 }
 
+function isSupportedYear(year: number): boolean {
+  return Number.isInteger(year) && year >= MIN_YEAR && year <= MAX_YEAR
+}
+
+function isWeekdayNumber(value: unknown): value is WeekdayNumber {
+  return (
+    typeof value === 'number' &&
+    Number.isInteger(value) &&
+    value >= 1 &&
+    value <= 7
+  )
+}
+
+function assertSupportedYear(year: number): void {
+  if (!isSupportedYear(year)) {
+    throw new RangeError(
+      `year is outside ${MIN_YEAR}..${MAX_YEAR}: ${String(year)}`,
+    )
+  }
+}
+
 export function daysInMonth(year: number, month: number): number {
-  if (!Number.isInteger(year)) throw new RangeError(`invalid year: ${year}`)
+  assertSupportedYear(year)
   if (!Number.isInteger(month) || month < 1 || month > 12) {
     throw new RangeError(`invalid month: ${month}`)
   }
@@ -26,7 +81,7 @@ export function daysInMonth(year: number, month: number): number {
 }
 
 export function isValidDate(year: number, month: number, day: number): boolean {
-  if (!Number.isInteger(year) || year < 0 || year > 9999) return false
+  if (!isSupportedYear(year)) return false
   if (!Number.isInteger(month) || month < 1 || month > 12) return false
   if (!Number.isInteger(day) || day < 1) return false
   return day <= daysInMonth(year, month)
@@ -78,48 +133,96 @@ function civilFromDays(daysSinceEpoch: number): CalendarParts {
 }
 
 /** ISO 8601 の曜日。月曜=1、火曜=2、…、日曜=7。 */
-export function weekdayNumber(iso: string): number {
+export function weekdayNumber(iso: string): WeekdayNumber {
   const parsed = parseIso(iso)
   if (parsed === null) throw new RangeError(`invalid date: ${iso}`)
   const days = daysFromCivil(parsed.year, parsed.month, parsed.day)
-  return ((((days + 3) % 7) + 7) % 7) + 1
+  return ((((days + 3) % 7) + 7) % 7 + 1) as WeekdayNumber
 }
 
 export function addDays(iso: string, delta: number): string {
   const parsed = parseIso(iso)
   if (parsed === null) throw new RangeError(`invalid date: ${iso}`)
-  if (!Number.isInteger(delta)) throw new RangeError(`invalid day delta: ${delta}`)
-  const result = civilFromDays(daysFromCivil(parsed.year, parsed.month, parsed.day) + delta)
+  if (!Number.isSafeInteger(delta)) {
+    throw new RangeError(`invalid day delta: ${delta}`)
+  }
+  const result = civilFromDays(
+    daysFromCivil(parsed.year, parsed.month, parsed.day) + delta,
+  )
   return formatDate(result.year, result.month, result.day)
 }
 
-export interface MonthAddResult {
-  date: string
-  clamped: boolean
-}
-
-export function addMonthsClamped(iso: string, deltaMonths: number): MonthAddResult {
+export function addWeeks(iso: string, deltaWeeks: number): string {
   const parsed = parseIso(iso)
   if (parsed === null) throw new RangeError(`invalid date: ${iso}`)
-  if (!Number.isInteger(deltaMonths)) {
+  if (
+    !Number.isSafeInteger(deltaWeeks) ||
+    !Number.isSafeInteger(deltaWeeks * 7)
+  ) {
+    throw new RangeError(`invalid week delta: ${deltaWeeks}`)
+  }
+  return addDays(iso, deltaWeeks * 7)
+}
+
+export function addMonths(
+  iso: string,
+  deltaMonths: number,
+  overflow: MonthOverflow = 'clamp',
+): MonthAddResult {
+  const parsed = parseIso(iso)
+  if (parsed === null) throw new RangeError(`invalid date: ${iso}`)
+  if (!Number.isSafeInteger(deltaMonths)) {
     throw new RangeError(`invalid month delta: ${deltaMonths}`)
   }
+  if (overflow !== 'clamp' && overflow !== 'reject') {
+    throw new RangeError(`invalid month overflow: ${String(overflow)}`)
+  }
   const totalMonths = parsed.year * 12 + (parsed.month - 1) + deltaMonths
+  if (!Number.isSafeInteger(totalMonths)) {
+    throw new RangeError(`month addition is out of range: ${iso} + ${deltaMonths}`)
+  }
   const targetYear = Math.floor(totalMonths / 12)
   const targetMonth = ((totalMonths % 12) + 12) % 12 + 1
-  if (targetYear < 0 || targetYear > 9999) {
-    throw new RangeError(`month addition is outside 0000..9999: ${iso} + ${deltaMonths}`)
-  }
+  assertSupportedYear(targetYear)
   const lastDay = daysInMonth(targetYear, targetMonth)
-  const targetDay = Math.min(parsed.day, lastDay)
-  return {
-    date: formatDate(targetYear, targetMonth, targetDay),
-    clamped: targetDay !== parsed.day,
+  if (parsed.day > lastDay) {
+    if (overflow === 'reject') {
+      throw new RangeError(
+        `nonexistent date after adding months: ${iso} + ${deltaMonths}`,
+      )
+    }
+    return {
+      date: formatDate(targetYear, targetMonth, lastDay),
+      clamped: true,
+    }
   }
+  return {
+    date: formatDate(targetYear, targetMonth, parsed.day),
+    clamped: false,
+  }
+}
+
+/** 月を足し、元の日が対象の月に無ければ月末へ寄せる（`month-overflow: clamp`）。 */
+export function addMonthsClamped(iso: string, deltaMonths: number): MonthAddResult {
+  return addMonths(iso, deltaMonths, 'clamp')
+}
+
+export function addYears(
+  iso: string,
+  deltaYears: number,
+  overflow: MonthOverflow = 'clamp',
+): MonthAddResult {
+  if (
+    !Number.isSafeInteger(deltaYears) ||
+    !Number.isSafeInteger(deltaYears * 12)
+  ) {
+    throw new RangeError(`invalid year delta: ${deltaYears}`)
+  }
+  return addMonths(iso, deltaYears * 12, overflow)
 }
 
 export function startOfWeek(iso: string, firstDay: number): string {
-  if (!Number.isInteger(firstDay) || firstDay < 1 || firstDay > 7) {
+  if (!isWeekdayNumber(firstDay)) {
     throw new RangeError(`invalid firstDay: ${firstDay}`)
   }
   const current = weekdayNumber(iso)
@@ -130,8 +233,71 @@ export function startOfWeek(iso: string, firstDay: number): string {
 export function endOfMonth(iso: string, deltaMonths = 0): string {
   const parsed = parseIso(iso)
   if (parsed === null) throw new RangeError(`invalid date: ${iso}`)
+  if (!Number.isSafeInteger(deltaMonths)) {
+    throw new RangeError(`invalid month delta: ${deltaMonths}`)
+  }
   const totalMonths = parsed.year * 12 + (parsed.month - 1) + deltaMonths
+  if (!Number.isSafeInteger(totalMonths)) {
+    throw new RangeError(`month addition is out of range: ${iso} + ${deltaMonths}`)
+  }
   const targetYear = Math.floor(totalMonths / 12)
   const targetMonth = ((totalMonths % 12) + 12) % 12 + 1
+  assertSupportedYear(targetYear)
   return formatDate(targetYear, targetMonth, daysInMonth(targetYear, targetMonth))
+}
+
+/**
+ * 今日の日付を `YYYY-MM-DD` で返す。
+ * 時差を省略すると端末の地方時（policy `today` の `device`）。暦はグレゴリオ暦。
+ */
+export function todayIsoDate(options: TodayOptions = {}): string {
+  const now = options.now ?? new Date()
+  const time = now.getTime()
+  if (!Number.isFinite(time)) throw new RangeError('invalid Date')
+
+  const formatter = new Intl.DateTimeFormat('en-US', {
+    calendar: 'gregory',
+    numberingSystem: 'latn',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    ...(options.timeZone === undefined ? {} : { timeZone: options.timeZone }),
+  })
+  const parts = formatter.formatToParts(time)
+  const get = (type: Intl.DateTimeFormatPartTypes): number =>
+    Number(parts.find((part) => part.type === type)?.value)
+  return formatDate(get('year'), get('month'), get('day'))
+}
+
+interface LocaleWeekInfo {
+  firstDay: number
+  weekend: number[]
+}
+
+interface LocaleWithWeekInfo extends Intl.Locale {
+  getWeekInfo?: () => LocaleWeekInfo | undefined
+}
+
+/**
+ * ロケールの週情報を返す。曜日は ISO 8601（月曜=1〜日曜=7）。
+ *
+ * `Intl.Locale.prototype.getWeekInfo()` のメソッド形が無い環境では
+ * `undefined` を返し、黙って既定の曜日・週末に倒さない（D-133）。
+ * 不正な BCP 47 タグは `RangeError` を投げる。
+ */
+export function getWeekInfo(locale: string): WeekInfo | undefined {
+  const prototype = Intl.Locale.prototype as LocaleWithWeekInfo
+  if (typeof prototype.getWeekInfo !== 'function') return undefined
+  const resolved = new Intl.Locale(locale) as LocaleWithWeekInfo
+  const info = resolved.getWeekInfo?.()
+  if (
+    info === undefined ||
+    info === null ||
+    !isWeekdayNumber(info.firstDay) ||
+    !Array.isArray(info.weekend) ||
+    !info.weekend.every(isWeekdayNumber)
+  ) {
+    return undefined
+  }
+  return { firstDay: info.firstDay, weekend: [...info.weekend] }
 }
