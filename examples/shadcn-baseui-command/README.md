@@ -20,10 +20,12 @@ pnpm --filter @hizuke/example-shadcn-baseui-command dev
 
 ## 読み取りのつなぎ（`src/suggest.js`）
 
-`createDateReader(jaLocalePack)` の `suggest` を呼び、`data/policies.yaml` の
+`createDateReader` の `suggest` を呼び、`data/policies.yaml` の
 「ja・業務の表」の選択（差分は基準日、既定候補は 6 つ、年省略は先頭を選ぶなど）を
 policy として渡す。候補は `label` に読んだ言い方・日付・曜日を出し、`date` に ISO の
 日付を持つ。読めない・存在しないときもカレンダーの行を残す（D-005・D-080）。
+共有の `jaLocalePack` は変えず、例側の薄い包みで `weekReckoning === 'mon'` のときだけ
+既定候補 `start-of-next-week` の表示を D-071 の「来週の月曜」に合わせる。
 
 ## 包み方（`src/DateInput.jsx`）
 

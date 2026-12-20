@@ -1,7 +1,20 @@
 import { createDateReader } from 'hizuke'
 import { jaLocalePack } from '@hizuke/locale-ja'
 
-const reader = createDateReader(jaLocalePack)
+/**
+ * ja の束の既定ラベルを、この例の読みの週（月曜始まり）に合わせて補う。
+ * 共有パッケージのラベルは変えず、例の policy で weekReckoning が mon のときだけ
+ * 「来週の初日」を D-071 の言い方「来週の月曜」にする。
+ */
+const exampleLocalePack = {
+  ...jaLocalePack,
+  defaultLabel(token, resolved) {
+    if (token === 'start-of-next-week' && resolved.weekReckoning === 'mon') return '来週の月曜'
+    return jaLocalePack.defaultLabel?.(token, resolved) ?? token
+  },
+}
+
+const reader = createDateReader(exampleLocalePack)
 
 /**
  * data/policies.yaml の「ja・業務の表」（と ja）が選んだ値。
