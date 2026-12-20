@@ -20,7 +20,7 @@
 | -- | -- |
 | `data/` | 構造化データ（YAML）。下の表 |
 | `docs/spec/` | 振る舞いの仕様（用語・読める入力・キー・シナリオ） |
-| `docs/design/` | API の設計案（読み方・headless の入力欄・decision モデルの差し込み口） |
+| `docs/design/` | API の設計案（読み方・既存の combobox とのつなぎ・decision モデルの差し込み口） |
 | `docs/research/` | 調査（先行実装・decision モデル・headless UI・評価の方法）と、論文査読の基準での評価 |
 | `bench/` | 先行実装との比較の台（入力・判定・生出力・走らせるスクリプト） |
 

@@ -73,7 +73,7 @@ criteria:
       - { id: G-73, status: open, text: "bench の入力に locale の列を足し、2 つ目の束（en など）で invariant が保てるかを測る" }
       - { id: G-74, status: open, text: "ラベル・候補の右の日付の書式を Intl.DateTimeFormat・Intl.RelativeTimeFormat から作る（参照実装は日本語の直書き）" }
 packaging:
-  - { id: P-01, status: open, text: "@hizuke/react を headless で作るか決める（reducer ＋ prop getters の案）" }
+  - { id: P-01, status: closed, text: "@hizuke/react を headless で作るか決める（reducer ＋ prop getters の案）", resolution: "作らない。既存の combobox につなぐ examples にする（D-120）" }
   - { id: P-02, status: open, text: "@hizuke/resolver-systemone を作るか決める（fetch だけの案）" }
   - { id: P-03, status: open, text: "ビルドの道具を決める（tsdown は 0.x、tsup は保守停止）。ESM only か dual か" }
   - { id: P-04, status: open, text: "npm の trusted publishing と provenance を GitHub Actions で設定する" }

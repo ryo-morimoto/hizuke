@@ -1,6 +1,6 @@
 # API の設計（案）
 
-**結論:** 世界共通の層（暦・中間表現・方針）の上に、ロケールの束（語・正規化）を差し込む。地域・業務で答えが変わる点は policy として人が決め、製品の主張は invariant として設定にしない。decision モデルは候補を 1 行足すだけで、選択中にはしない。
+**結論:** 世界共通の層（暦・中間表現・方針）の上に、ロケールの束（語・正規化）を差し込む。地域・業務で答えが変わる点は policy として人が決め、製品の主張は invariant として設定にしない。decision モデルは候補を 1 行足すだけで、選択中にはしない。出すのは読み取りのロジックだけで、入力欄の部品は作らず、既存の combobox につなぐ例を `examples/` に置く（D-120）。
 
 | 状態 | 案（pre-alpha）。実装は無い。「参照実装の関数」は参照実装（非公開）の API |
 | -- | -- |
@@ -14,7 +14,7 @@
 | 0. 値と暦 | 日付の値、暦の計算、週・週末、暦の体系、今日 | 共通 | ISO 8601・RFC 9557、Temporal、CLDR（`Intl.Locale`）、BCP 47 の `-u-fw-` `-u-ca-` `-u-tz-` |
 | 1. 中間表現と方針 | 相対表現の意味（下）。読みの数と順、選ぶか、寄せるか | 共通。invariant はここで守る | TIMEX3 の正規化の考え方 |
 | 2. ロケールの束 | 語から中間表現への写し、正規化、近い候補の比べ方、ラベルの文言 | ロケールごと | CLDR の相対表現（`Intl.RelativeTimeFormat`）を土台に足りない語を足す |
-| 3. 入力欄 | 開く契機、IME、ホストへのキー、ARIA | 共通 | WAI-ARIA APG |
+| 3. 入力欄とのつなぎ | 既存の combobox の設定の指針（開く契機、IME、ホストへのキー）。部品は出さない（D-120） | 共通 | WAI-ARIA APG（既存の部品が持つ） |
 | 4. decision モデル | 中間表現の読みのうちどれか、を答えさせる | 共通 | — |
 
 ### 中間表現
@@ -68,7 +68,8 @@ createReader({ locale: "ja-JP-u-fw-mon", pack: ja, policy: { yearOmitted: { orde
 | -- | -- | -- | -- |
 | `hizuke` | 層 0〜1。中間表現・解決・検証・policy | なし（ISO の暦の計算は自前、今日と暦の表示は Intl。Temporal は使わない。D-118） | 案 |
 | `@hizuke/locale-ja` | 層 2。日本語の語・正規化（全角・漢数字・助詞）・ひらがなの読みでの比べ方 | `hizuke` | 案 |
-| `@hizuke/react` | 層 3。headless の hook（純粋な reducer ＋ prop getters） | React | 案 |
+| `examples/react-aria-combobox` | 層 3。React Aria の ComboBox につなぐ例（npm には出さない） | `hizuke`・react-aria-components | 案 |
+| `examples/shadcn-baseui-command` | 層 3。shadcn（Base UI）の Command・Combobox につなぐ例（npm には出さない） | `hizuke`・@base-ui/react | 案 |
 | `@hizuke/resolver-*` | 層 4。decision モデルのアダプター（任意） | `fetch` | 案 |
 
 ## core
@@ -112,20 +113,24 @@ interface DateSuggestion {
 
 理由: `selected: -1` 1 つでは、decision モデルへ回すか、どのエラー文を出すかを決められない（`data/review.yaml` の `G-14`）。
 
-## @hizuke/react（headless）
+## 入力欄とのつなぎ（examples と指針）
 
-| 決めること | 案 | 根拠 |
+部品は作らない（D-120）。core の結果を既存の combobox に渡し、入力欄の振る舞いの決定（`scope: ui`）は、その設定の指針として examples と文書で示す。
+
+| core が渡すもの | combobox の側でどう使うか |
+| -- | -- |
+| `candidates` | 候補のリスト。各候補の `label` に、読んだ日付を曜日つきで出す |
+| `selected`（決まらないときは -1） | -1 なら、どの候補も選択中にしない（I-2）。既存の部品の「最初の候補を自動で選ぶ」設定は切る |
+| `status` | `nonexistent`・`unreadable` のときの文を出し分ける |
+
+| 指針 | 中身 | 決定 |
 | -- | -- | -- |
-| 形 | 純粋な reducer `(state, event) → { state, effects }` の上に `useDateSuggest()` が prop getters を返す | Zag（machine ＋ connect）・React Aria（stately ＋ aria）の二層。今の部品の 4 つの ref の二重管理を reducer に畳める |
-| prop getters | `getInputProps` `getListboxProps` `getOptionProps(row)` `getCalendarTriggerProps` | Downshift の語彙 |
-| 振る舞いの軸 | 4 つ。開く契機（`focus` / `input` / `manual`）・確定した Enter を外へ渡すか・選択中なしの Enter（外へ渡す / 留まる）・1 打で選ぶキー。キーの集合と離脱は軸にしない（D-096〜D-098） | ファクトベースモデリングで、表のセルとフォームの欄を含む 6 つの場面から出した |
-| 場面の違い | 場面の組み合わせの関数は出さない。場面で値が変わる 3 つの軸は既定を持たず必須にする: `useDateInput({ menuTrigger: "input", passEnterAfterCommit: true, unresolvedEnter: "pass", onCommit })`（名前は未決）。場面から値を選ぶ表を文書と skill に置く（D-103） | UI SDK は preset を部品を作る層にだけ置く。必須なら書き漏らしを型が捕まえ、API は場面で増えない |
-| ホストへキーを渡す | `effects` に `{ type: "propagate" }` を返す。adapter は `stopPropagation` しない | どのライブラリにも無い。表の高速入力を守る契約を型にする |
-| 状態の差し替え | 公開 API には出さない。出来事を外の関数に決めさせる形は、プラグインの拡張点としてだけ扱う（D-094） | 出来事の数だけ公開の契約が変わる |
-| カレンダー | 描かない。`view: "calendar"` を状態に持ち、描くのは利用者 | react-day-picker 以外も使えるように |
-| IME | `isComposing \|\| keyCode === 229` を Enter のゲートの下に置く。変換中は Enter・Tab・Esc・↑↓ のどれもホストへ渡さない | WebKit bug 311717、Chrome の IME ガイド |
-| ARIA | `role=combobox` `aria-autocomplete=list` `aria-activedescendant`。カレンダー表示中は `aria-haspopup=dialog` にし `aria-controls` を外す。名前・形式のヒント・エラー文の id を受ける | APG |
-| 値の型 | `YYYY-MM-DD` の文字列。Temporal のオブジェクトは出さない（D-115） | Temporal は Baseline 2026（newly available）で、Node 24 LTS には無い |
+| 開く・閉じるキー | Alt+↓ で開き、Esc・Alt+↑ で閉じる。表のセルは打ち始め・space でも開く | D-108 |
+| 場面で変わる設定 | 開く契機・確定した Enter を外へ渡すか・選択中なしの Enter。場面から値を選ぶ表を文書に置く（`data/policies.yaml` の choices） | D-096・D-120 |
+| IME | 変換中（`isComposing` か `keyCode === 229`）の Enter・Tab・Esc・↑↓ は、確定にもホストにも使わない。既存の部品が守るかを examples で確かめる | — |
+| 離脱 | 一意に読めるときだけ入れる | D-098・D-053 |
+| エージェント | role と名前は既存の部品が持つ。候補には日付を文字で出す | D-112 |
+| 値の型 | `YYYY-MM-DD` の文字列。Temporal のオブジェクトは出さない | D-115 |
 
 ## decision モデルの差し込み口
 
@@ -204,5 +209,5 @@ function refineSuggestion(
 
 | 項目 | いつ・どう決めるか |
 | -- | -- |
-| 軸と API の名前 | 実装するときに決める（D-109）。候補は `menuTrigger`（React Aria の語彙）など。長くても明示的な名前にする |
+| API の名前 | 実装するときに決める（D-109）。長くても明示的な名前にし、隣の標準・ライブラリと同じ語彙を使う |
 | AI 向けの同梱 | 同梱する。最初の版ではせず、alpha の後に入れる（D-110） |

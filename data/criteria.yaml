@@ -83,6 +83,16 @@ criteria:
     from: [D-090, docs/research/headless-ui.md, docs/research/standards.md]
     tension: "C-10（外の事実を部品に持ち込まない）。標準のキーが外（ホスト）のキーとぶつかるときは、標準を優先し、ぶつかることを文書に書く"
 
+  - id: C-27
+    group: abstraction
+    status: stated
+    date: 2026-12-20
+    rule: 作るものの厚さ（層・軸・拡張点）は、扱う具体の広さに見合わせる。具体が 1 つの領域なら、既存の部品が持つものは作らず、自分にしか無いロジックに寄せる
+    check: この層や部品は、既存のもので代わりが利くか。代わりが利かないのは、どの部分か
+    because: 1 つの領域のために汎用の層を全部保守すると、厚さに見合う使い道が無い
+    from: [D-120, D-121, docs/research/competitors.md]
+    tension: "C-15（一般化は具体が 3 つそろうまで約束しない）とは同じ向き。広げるのは CP-domain3 のとき"
+
   # ── どの層・どの拡張点に置くか ──
   - id: C-07
     group: layering

@@ -9,6 +9,9 @@
 #   owner: integrator = 組み込む人（製品のチーム）/ end-user = 使う人（ロケールの設定などで）
 #   choices: 実際の現場で選んだ値。根拠と日付つき。選んでいなければ status: undecided
 #
+# ui の policy（open-trigger・pick-shortcut・host-keys・pass-enter-after-commit・unresolved-enter）:
+#   部品を出さないので、hizuke の設定にはならない。examples と文書で、既存の combobox の設定の指針として示す（D-120）
+#
 # invariant: 製品の主張そのもの。設定にしない（設定で外せると「黙って読み違えない」を保証できない）。
 #
 # 確かめた環境: Node v26.15.0（Intl.Locale.getWeekInfo・Temporal あり）、2026-12-20
@@ -228,7 +231,7 @@ policies:
       - { value: focus, meaning: 即時モード }
       - { value: input, meaning: "起動モード（打ち始め。space は manual で開く）" }
       - { value: manual, meaning: 呼び出し側が開く }
-    required: true   # 既定を持たない。書かないと型エラー（D-103）。choices が場面から値を選ぶ表
+    # 場面で値が変わる。choices が場面から値を選ぶ表（D-120。examples と文書で示す）
     owner: integrator
     choices:
       - { context: 表のセル, value: input, status: decided, date: 2026-12-18, decisions: [D-012] }
@@ -255,7 +258,7 @@ policies:
     options:
       - { value: true, meaning: 渡す（表のセルなら下の行へ移る） }
       - { value: false, meaning: 渡さない（フォームの欄に留まる） }
-    required: true   # 既定を持たない。書かないと型エラー（D-103）。choices が場面から値を選ぶ表
+    # 場面で値が変わる。choices が場面から値を選ぶ表（D-120。examples と文書で示す）
     owner: integrator
     choices:
       - { context: 表のセル, value: true, status: decided, date: 2026-12-20, decisions: [D-096, D-101] }
@@ -266,7 +269,7 @@ policies:
     options:
       - { value: pass, meaning: 外へ渡し、読めなかった値を赤字で残す }
       - { value: stay, meaning: 欄に留まって案内する }
-    required: true   # 既定を持たない。書かないと型エラー（D-103）。choices が場面から値を選ぶ表
+    # 場面で値が変わる。choices が場面から値を選ぶ表（D-120。examples と文書で示す）
     owner: integrator
     facts:
       - 表のセルでは外の Enter は下の行への移動で、留めると続けて打つ流れが止まる

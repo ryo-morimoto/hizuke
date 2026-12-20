@@ -14,6 +14,7 @@ checkpoints:
   - { id: CP-measure, when: "bench・使い勝手の測定・エージェントの実験の結果が出たとき", check: "前提の kind: 使い方 が測った値と合うか" }
   - { id: CP-sr,      when: "スクリーンリーダー（NVDA・JAWS・VoiceOver・TalkBack）で確かめたとき", check: "ARIA と読み上げの決定が、実際の読み上げで伝わるか" }
   - { id: CP-users,   when: "利用者の数が一定を超えたとき（目安は人が決める）", check: "破壊的変更の重さが変わったので、まだ変えられる決定を変えるなら今か" }
+  - { id: CP-domain3, when: "日付の他に、同じ読み違えの問題を持つ型（金額・割合・期間など）が 3 つそろったとき", check: "読み取りの仕組みを日付から切り離して汎用にするか（D-121）" }
   - { id: CP-report,  when: "利用者やエージェントの報告で、前提と違う使われ方が分かったとき", check: "その使われ方が一部か、主か" }
 
 milestones:
@@ -21,7 +22,7 @@ milestones:
     name: draft release
     goal: 範囲を絞って、動くものを作る。数値にどんな影響を出せるのかを、解像度を上げて説明する
     done_when:
-      - 絞った範囲が動く
+      - 絞った範囲が動く（core と、examples/react-aria-combobox・examples/shadcn-baseui-command）
       - 影響の説明が、数値の見込みつきで書けている
     note: npm には出さない（D-119）。動くものは、リポジトリの中か試しのページで見せる
     checkpoints: [CP-impl, CP-measure]

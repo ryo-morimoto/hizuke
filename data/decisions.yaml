@@ -5,7 +5,7 @@
 # scope: invariant = 設定にしない性質（data/policies.yaml の invariants）
 #        policy    = 人が決める点で、この現場（ja・業務の表）が選んだ値（data/policies.yaml の policies の choices）
 #        locale:ja = 日本語の束だけの決定（語・正規化・読みの比べ方）
-#        ui        = 入力欄の振る舞い
+#        ui        = 入力欄の振る舞いの指針。部品は出さず、examples と文書で既存の combobox の設定として示す（D-120）
 #        project   = このプロジェクトの進め方
 # ref: invariant の id か policy の id
 # layer: core = 読み方、ui = 入力欄の振る舞い（どちらも実装はこのリポジトリに無い）
@@ -647,7 +647,8 @@ decisions:
   - id: D-103
     scope: ui
     area: keys
-    status: decided
+    status: superseded
+    superseded_by: D-120
     date: 2026-12-20
     decision: 場面の組み合わせの関数は出さない。場面で値が変わる 3 つの軸（開く契機・確定した Enter を外へ渡すか・選択中なしの Enter）は既定を持たず、書かないと型エラーにする。場面から値を選ぶ表を、文書と skill に置く（data/policies.yaml の choices が表の正本）
     rationale: "UI SDK は場面の組み合わせ（preset）を部品を作る層にだけ置き、@experimental にしている。hizuke の場面の違いは外（ホスト）の事実で、場面ごとに関数を足すと、エージェントが知る API が増え、選び違いと、関数を使わずに軸を並べる作り直しが起きうる。必須の軸なら API は増えず、書き漏らしは型が捕まえる（docs/research/agent-friendly-api.md）"
@@ -835,4 +836,27 @@ decisions:
       - {"kind": "価値", "text": "固まっていない API を npm の利用者に渡さない"}
     revisit_when: ["CP-impl: 実装を始めたとき（draft を見せる場所を決める）"]
     note: 今はリポジトリに実装を置かない。draft の実装をリポジトリに置くのは、持ち主が許してから
+  - id: D-120
+    scope: project
+    area: api-shape
+    status: decided
+    date: 2026-12-20
+    decision: 出すのは読み取りのロジックだけにする（候補・曖昧さの状態・存在しない日を断る・policy・暦のプラグイン・decision モデルの差し込み口・WebMCP の tool の定義）。入力欄の部品（headless の hook）は作らない。既存の combobox につなぐ例を examples/react-aria-combobox と examples/shadcn-baseui-command に置き、入力欄の振る舞いの決定（scope ui）は、その設定の指針として文書に書く
+    rationale: 扱うのは日付の 1 つだけで、層と軸を全部自分で保守すると厚すぎる。競合で空いていたのはロジックの側で、ARIA の combobox・キー・フォーカスは既存の部品が持っている（docs/research/competitors.md）。出来合いを作り直さない
+    replaces: [D-103]
+    assumes:
+      - {"kind": "事実", "text": "React Aria の ComboBox と Base UI の Combobox（shadcn）が、APG に沿った combobox を持つ"}
+      - {"kind": "価値", "text": "作るものの厚さは、扱う具体の広さに見合わせる（C-27）"}
+    revisit_when: ["CP-impl: examples で、既存の部品だけでは指針（Enter を外へ渡す・IME で変換中の Enter を通さない など）を満たせないと分かったとき", "CP-domain3: 日付の他に、同じ問題を持つ型が 3 つそろったとき"]
+    note: 公開 API に場面ごとの必須の軸は無くなる（D-103 を置き換えた）。場面から設定を選ぶ表は、examples と文書に置く
+  - id: D-121
+    scope: project
+    area: api-shape
+    status: decided
+    date: 2026-12-20
+    decision: 日付の他の型（金額・割合・期間など）へは、今は広げない。「打った文字 → 読みの候補 → 黙って選ばない」を汎用の仕組みにするのは、同じ問題を持つ型が 3 つそろってから
+    rationale: 具体が日付の 1 つだけで一般化すると、3 つ目で崩れやすい（C-15）
+    assumes:
+      - {"kind": "事実", "text": "今の具体は日付の 1 つだけ"}
+    revisit_when: ["CP-domain3: 日付の他に、同じ問題を持つ型が 3 つそろったとき"]
 
