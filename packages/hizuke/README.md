@@ -1,6 +1,6 @@
 # hizuke
 
-> **pre-alpha.** 設計と調査の段階で、実装はまだ無い。
+> **pre-alpha.** 設計と調査の段階。層 0〜1 の読み取りと、層 2 の日本語の束を実装している。
 
 日本語などの相対日付を、**読み違えを黙って通さない**候補として扱う読み取りのロジック。
 世界共通の層（暦・中間表現・方針）の上に、ロケールの束（語・正規化）を差し込む。
@@ -37,8 +37,8 @@
 
 | パッケージ | 中身 | 依存 | 状態 |
 | -- | -- | -- | -- |
-| `hizuke` | 層 0〜1。中間表現・解決・検証・policy | なし（ISO の暦の計算は自前、今日と暦の表示は Intl。Temporal は使わない。D-118） | スパイク実装（層 1 の縦切り） |
-| `@hizuke/locale-ja` | 層 2。日本語の語・正規化（全角・漢数字・助詞）・ひらがなの読みでの比べ方 | `hizuke` | スパイク実装（層 2 の日本語の束） |
+| `hizuke` | 層 0〜1。中間表現・解決・検証・policy | なし（ISO の暦の計算は自前、今日と暦の表示は Intl。Temporal は使わない。D-118） | 実装（層 0〜1） |
+| `@hizuke/locale-ja` | 層 2。日本語の語・正規化（全角・漢数字・助詞）・ひらがなの読みでの比べ方 | `hizuke` | 実装（層 2 の日本語） |
 | `examples/` | 層 3。既存の combobox につなぐ例（npm には出さない） | `hizuke` ほか | 設計 |
 | `@hizuke/resolver-*` | 層 4。decision モデルのアダプター（任意） | `fetch` | 設計 |
 
@@ -150,7 +150,7 @@ const resolved = reader.resolvePolicy({ locale: 'ja-JP', policy: {} })
 
 参照実装（非公開）の関数には、`suggestDates(input, { base?, today? })`・`defaultDates({ today? })`・
 `normalizeDateText(input)`・`describeDate(iso, today?)`・`describeDistance(iso, today?)` がある。
-公開 API の名前は実装時に決める（D-109）。
+公開 API の名前は D-132 で決めた。
 
 ### policy の解決順
 
@@ -210,11 +210,12 @@ policy を足すときは `data/policies.yaml` から足す。
 出典は [`data/references.yaml`](../../data/references.yaml) の `typesafe-jaggedness`・`typesafe-date-cookbook`・
 `decision-model-apis`・`decision-calibration-2026`・`jev-refusal-2026`。
 
-## S1 スパイクで分かったこと
+## 実装で分かったこと・未決の解釈
 
-層 1 の縦切り（`packages/hizuke/src`）と日本語の束（`packages/locale-ja/src`）を置き、
-契約スイート（`tests/spike/core-contract.test.ts`）・受け入れ例（`tests/spike/acceptance.test.ts`）・
-bench 47 件（`pnpm bench`）を通した。仕様と実装の食い違い・未決の解釈・追加が必要な決定とテストは次のとおり。
+層 1 の読み取り（`packages/hizuke/src`）と日本語の束（`packages/locale-ja/src`）を置き、
+契約スイート（`tests/core/contract.test.ts`）・受け入れ例（`tests/core/reading.test.ts`）・
+P4 の受け入れテスト（`tests/acceptance/`）・bench 47 件（`pnpm bench`）を通した。
+仕様と実装の食い違い・未決の解釈・追加が必要な決定とテストは次のとおり。
 
 | 種類 | 内容 |
 | -- | -- |
@@ -224,7 +225,7 @@ bench 47 件（`pnpm bench`）を通した。仕様と実装の食い違い・�
 | 未決の解釈 | fuzzy の近い候補は `あすた→明日`・`Nにちご→N日後`・`来月→来月月末` の最小限。規則と語彙は未決（G-60 と関連） |
 | 未決の解釈 | ラベルの文言は正規化した入力や読みの数字をそのまま使う。読みごとの説明的なラベル（「翌週の金曜日」「7日後」など）は層 2 の未決 |
 | 未決の解釈 | `calendar: "locale"` の非グレゴリオ暦は暦プラグイン（D-092）が未実装のため `locale` のまま返す |
-| 未決の解釈 | D-119 の note は「今はリポジトリに実装を置かない」。このスパイクは使い捨ての縦切りとして置いた。残すかは持ち主が決める |
+| 決めたこと | D-119 に従い、実装は draft では npm に出さずリポジトリに置く。層 1 の読み取りを B1 の実装として残す |
 | 追加が必要なテスト | 月の日の存在しない日（`来月31日`）の扱い、fuzzy の規則と語彙、ラベル文言、暦プラグインの解決 |
 
 ## 後で決めること

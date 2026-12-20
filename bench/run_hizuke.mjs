@@ -73,7 +73,7 @@ function loadCorpus(name) {
 }
 
 // data/policies.yaml の「ja・業務の表」が選んだ値で読む。
-// 動作確認は tests/spike/acceptance.test.ts と同じ文脈。
+// 動作確認は tests/core/reading.test.ts と同じ文脈。
 const BUSINESS_POLICY = {
   weekStart: 'locale',
   weekReckoning: 'mon',

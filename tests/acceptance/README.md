@@ -18,9 +18,9 @@
 ## 実装の差し込み
 
 `plug.ts` の `createAcceptanceTarget()` が唯一の差し込み口。
-B1/B2 が `hizuke` と `@hizuke/locale-ja` を `target.ts` の `AcceptanceTarget` に
-合わせて `plug.ts` から返すと、Gherkin と bench のテストがその実装に対して走る。
-未接続の間は `fixtures/fixture-target.ts` の参照 fixture で台を自己テストする。
+Gherkin と bench の読み取りは `hizuke` と `@hizuke/locale-ja` に接続してある。
+入力欄の開き方（`openField`）は層 3 の実装（B3）が入るまで、`fixtures/fixture-target.ts` の
+参照 fixture を使う。fixture は台の自己テストにも使う。
 
 失敗は `受け入れシナリオが落ちた` か `bench 期待値が落ちた` で始まり、
 正本のファイルと行、入力、期待、実際の結果を含む。
