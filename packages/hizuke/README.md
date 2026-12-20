@@ -154,13 +154,23 @@ const resolved = reader.resolvePolicy({ locale: 'ja-JP', policy: {} })
 
 ### policy の解決順
 
-人が決める点は `data/policies.yaml` の `policies` と 1 対 1 に対応させる。
-解決は上から順に、先に決まったものが勝つ。
+人が決める点は `data/policies.yaml` の `policies` と 1 対 1 に対応させる
+（対応の検査は [`tests/policy/policy-type.test.ts`](../../tests/policy/policy-type.test.ts)）。
+解決は上から順に、先に決まったものが勝つ。各項目がどの層を使うかは
+`data/policies.yaml` の `policies[].resolution`、既定は `policies[].default` が正本。
 
-1. `option` — 組み込む人が明示した設定
-2. `locale` — BCP 47 のタグの拡張（`-u-fw-`・`-u-ca-`・`-u-tz-`）
-3. `cldr` — タグの言語・地域の既定（`Intl.Locale.getWeekInfo()` など）
-4. `pack` / `default` — ロケールの束、または hizuke の既定
+| 層 | 出どころ | 実装で見るもの |
+| -- | -- | -- |
+| 1. `option` | 組み込む人が明示した設定 | `context.policy` の明示値 |
+| 2. `locale` | BCP 47 のタグの拡張 | `-u-fw-`（週の始まり）・`-u-ca-`（暦） |
+| 3. `cldr` | タグの言語・地域の既定 | `Intl.Locale.getWeekInfo()` の週の始まり・週末 |
+| 4. `pack` | ロケールの束 | `LocalePack.weekReckoning` |
+| 5. `default` | hizuke の既定 | `data/policies.yaml` の `policies[].default` |
+
+`today` の `-u-tz-` は、Node 26.15.1 の `Intl.Locale` が短いタイムゾーン ID から IANA 名への
+対応を公開していないため、値を照合できない。CLDR の表を写さず（C-07）、
+未決として既定に落とす（別の地域の値に倒さない）。
+解決と不変性のテストは [`tests/policy/policy-resolution.test.ts`](../../tests/policy/policy-resolution.test.ts)。
 
 `invariant` は `Policy` の型に出さない。解決した policy の値を結果に添える（`resolvedPolicy`）。
 policy を足すときは `data/policies.yaml` から足す。
