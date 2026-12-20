@@ -124,4 +124,5 @@ ui_components:
   - { name: "@gabrielgustavoandrade/smart-date-input", version: 1.1.7, released: 2026-10-12, headless: false, ja: false }
   - { name: "@octax-app/hot-date-react", version: 0.1.4, released: 2026-05-17, headless: false, ja: false }
   - { name: "@dannysmith/datepicker", version: 0.1.6, released: 2026-01-27, headless: false, ja: false }
+  - { name: "@ui-sdk/react DatePicker", version: 0.1.0-beta.26, released: 2026-12-18, headless: true, ja: false, note: "Vercel Labs。Enter か離脱で絶対日付だけを読む（ロケールの並び・ISO・月の名前）。相対の日付はアプリが計算する。候補リストなし" }
   - { name: Dub smart datetime picker, note: "repo 内の部品。blur 時に chrono.parseDate。候補リストなし", url: https://dub.co/blog/smart-datetime-picker }
