@@ -128,6 +128,8 @@ const resolved = reader.resolvePolicy({ locale: 'ja-JP', policy: {} })
 | `near(input)` | 読めない入力に近い読みを返す（近い候補は数字を直さない。I-3） |
 | `weekReckoning` | policy `week-reckoning` の `pack` が使う既定 |
 | `defaultLabel(token, resolved)` | 決まった候補のラベル |
+| `bareNumberLabel(reading, option, resolved)` | 数字だけの入力の、読みごとのラベル（任意。無いときは `parse` の label） |
+| `monthClampedNote(resolved)` | 月末に寄せたときの note（任意。無いときは `clamped`） |
 
 中間表現 `Reading` は `date`・`monthDay`・`dayOfMonth`・`monthDayOffset`・`day`・`offset`・
 `week`・`weekday`・`nextWeekday`・`bareNumber`・`endOfMonth`・`weekend` のタグ付き union。
@@ -214,7 +216,9 @@ policy を足すときは `data/policies.yaml` から足す。
 
 層 1 の読み取り（`packages/hizuke/src`）と日本語の束（`packages/locale-ja/src`）を置き、
 契約スイート（`tests/core/contract.test.ts`）・受け入れ例（`tests/core/reading.test.ts`）・
-P4 の受け入れテスト（`tests/acceptance/`）・bench 47 件（`pnpm bench`）を通した。
+日本語の性質テスト（`tests/locale-ja/properties.test.ts`）・ロケール非依存のテスト
+（`tests/core/independence.test.ts`）・P4 の受け入れテスト（`tests/acceptance/`）・
+bench 47 件（`pnpm bench`）を通した。
 仕様と実装の食い違い・未決の解釈・追加が必要な決定とテストは次のとおり。
 
 | 種類 | 内容 |
@@ -222,11 +226,11 @@ P4 の受け入れテスト（`tests/acceptance/`）・bench 47 件（`pnpm benc
 | 意図した差 | bench の期待列の `今週中`・`来年1月`・`3営業日後` は目標値（AMBIGUOUS）。D-128 が open なので実装は読まない（候補なし） |
 | 解釈を決めた | `再来週` は D-127 の「読みの順は next-week に従う」に従い、来週と同じ 2 読み（翌週の初日 +14 日、今日 +14 日）を並べる。bench 21 と一致 |
 | 解釈を決めた | `来月31日` のように明示した月の日が存在しないときは `month-overflow` を適用せず `nonexistent` にする。`month-overflow` は差分の月計算だけに使う |
-| 未決の解釈 | fuzzy の近い候補は `あすた→明日`・`Nにちご→N日後`・`来月→来月月末` の最小限。規則と語彙は未決（G-60 と関連） |
-| 未決の解釈 | ラベルの文言は正規化した入力や読みの数字をそのまま使う。読みごとの説明的なラベル（「翌週の金曜日」「7日後」など）は層 2 の未決 |
+| 解釈を決めた | fuzzy の近い候補は、ひらがな読みの編集距離で最も近い語だけを返し、数字を含む差分は数字を変えずに単位・向きを写す（`あすた→明日`・`Nにちご→N日後`・`来月→来月末`）。規則は `packages/locale-ja/src/fuzzy.ts`、検証は `tests/locale-ja/fuzzy.test.ts` と `properties.test.ts`（D-031・D-032） |
+| 解釈を決めた | ラベルは、固定語と近い候補では語彙表の代表形（`あした→明日`・`金曜→金曜日`）、規則で読む形では正規化した入力と読みの数字を使う。数字だけの候補・決まった候補・寄せた印の文言はロケールの束が返し、core に日本語の文言を置かない |
 | 未決の解釈 | `calendar: "locale"` の非グレゴリオ暦は暦プラグイン（D-092）が未実装のため `locale` のまま返す |
 | 決めたこと | D-119 に従い、実装は draft では npm に出さずリポジトリに置く。層 1 の読み取りを B1 の実装として残す |
-| 追加が必要なテスト | 月の日の存在しない日（`来月31日`）の扱い、fuzzy の規則と語彙、ラベル文言、暦プラグインの解決 |
+| 追加が必要なテスト | 月の日の存在しない日（`来月31日`）の扱い、暦プラグインの解決 |
 
 ## 後で決めること
 

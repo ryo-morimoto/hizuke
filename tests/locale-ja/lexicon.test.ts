@@ -133,6 +133,11 @@ describe('[D-124]〜[D-127] 仕様の読める入力を中間表現へ写す', (
       weekday: 'fri',
       which: 'next-week',
     })
+    expect(firstReading('来週金曜')).toEqual({
+      op: 'weekday',
+      weekday: 'fri',
+      which: 'next-week',
+    })
     expect(firstReading('今週金曜')).toEqual({
       op: 'weekday',
       weekday: 'fri',
@@ -185,7 +190,7 @@ describe('語彙の表から中間表現を引く', () => {
     for (const entry of jaReadingLexicon) {
       for (const word of entry.words) {
         expect(parseJapaneseDateText(word), word).toEqual([
-          { reading: entry.reading, label: word },
+          { reading: entry.reading, label: entry.label },
         ])
       }
     }

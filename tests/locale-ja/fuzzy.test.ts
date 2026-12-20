@@ -124,9 +124,9 @@ describe('[D-032] 近い候補は数字を直さない', () => {
     }
   })
 
-  it('来月 は 来月月末 の近い候補にする', () => {
+  it('来月 は 来月末 の近い候補にする', () => {
     expect(nearJapaneseDateText('来月')).toEqual([
-      { reading: { op: 'endOfMonth', months: 1 }, label: '来月月末' },
+      { reading: { op: 'endOfMonth', months: 1 }, label: '来月末' },
     ])
   })
 })

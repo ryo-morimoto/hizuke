@@ -95,7 +95,7 @@ function nearOffset(value: string): NearCandidate[] {
         direction: template.direction,
         anchor: 'today',
       },
-      label: `${amountText}${template.labelUnit}${template.labelDirection}`,
+      label: `${amount}${template.labelUnit}${template.labelDirection}`,
     })
   }
   return candidates
@@ -139,7 +139,7 @@ export function nearJapaneseDateText(input: string): ParsedReading[] {
   if (value === '') return []
 
   if (value === '来月') {
-    return [{ reading: { op: 'endOfMonth', months: 1 }, label: '来月月末' }]
+    return [{ reading: { op: 'endOfMonth', months: 1 }, label: '来月末' }]
   }
 
   return pickClosest([...nearFixed(value), ...nearOffset(value)])

@@ -24,7 +24,6 @@ import type {
   DateReader,
   DateSuggestContext,
   DateSuggestion,
-  DefaultToken,
   LocalePack,
   ParsedReading,
   Reading,
@@ -308,7 +307,7 @@ function resolveOffset(
             rejected = true
             continue
           }
-          note = '月末に寄せた'
+          note = context.pack.monthClampedNote?.(context.resolved) ?? 'clamped'
         }
         iso = added.date
       }
@@ -454,6 +453,7 @@ function resolveNextWeekday(
 
 function resolveBareNumber(
   reading: Extract<Reading, { op: 'bareNumber' }>,
+  label: string,
   kind: DateCandidateKind,
   context: ResolveContext,
 ): ReadingResult {
@@ -464,10 +464,12 @@ function resolveBareNumber(
   if (!Number.isInteger(n) || n < 0) return emptyResult({ unreadable: true })
   const candidates: DateCandidate[] = []
   for (const option of context.resolved.bareNumber) {
+    const optionLabel =
+      context.pack.bareNumberLabel?.(reading, option, context.resolved) ?? label
     if (option === 'day-of-month') {
       const iso = nextDayOfMonth(n, context.today, context.resolved)
       if (iso !== null) {
-        candidates.push(makeCandidate(iso, kind, `${n}日`))
+        candidates.push(makeCandidate(iso, kind, optionLabel))
       }
     } else {
       let iso: string
@@ -477,7 +479,7 @@ function resolveBareNumber(
         continue
       }
       if (inYearWindow(iso, context.resolved, context.today)) {
-        candidates.push(makeCandidate(iso, kind, `${n}日後`))
+        candidates.push(makeCandidate(iso, kind, optionLabel))
       }
     }
   }
@@ -562,7 +564,7 @@ function resolveReading(
     case 'nextWeekday':
       return resolveNextWeekday(reading, label, kind, context)
     case 'bareNumber':
-      return resolveBareNumber(reading, kind, context)
+      return resolveBareNumber(reading, label, kind, context)
     case 'endOfMonth':
       return resolveEndOfMonth(reading, label, kind, context)
     case 'weekend':
@@ -579,23 +581,6 @@ function resolveToday(
   if (today === 'device') return todayIsoDate()
   if ('date' in today) return today.date
   return todayIsoDate({ timeZone: today.timeZone })
-}
-
-function defaultLabel(token: DefaultToken): string {
-  switch (token) {
-    case 'today':
-      return '今日'
-    case 'offset:+1d':
-      return '明日'
-    case 'offset:+2d':
-      return '明後日'
-    case 'start-of-next-week':
-      return '来週の初日'
-    case 'offset:+7d':
-      return '1週間後'
-    case 'end-of-month':
-      return '今月末'
-  }
 }
 
 function suggestDefaults(context: ResolveContext): DateSuggestion {
@@ -630,8 +615,7 @@ function suggestDefaults(context: ResolveContext): DateSuggestion {
         }
         if (!inYearWindow(iso, context.resolved, context.today)) return null
         const label =
-          context.pack.defaultLabel?.(token, context.resolved) ??
-          defaultLabel(token)
+          context.pack.defaultLabel?.(token, context.resolved) ?? token
         return makeCandidate(iso, 'exact', label)
       })
       .filter((item): item is DateCandidate => item !== null),

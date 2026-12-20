@@ -15,11 +15,10 @@ export function normalizeJapaneseDateText(input: string): string {
   text = text.replace(/(?<=[^\x00-\x7F])\s+(?=[0-9A-Za-z])/gu, '')
   text = text.replace(/(?<=[0-9A-Za-z])\s+(?=[^\x00-\x7F])/gu, '')
   text = text.replace(/\s*([/-])\s*/gu, '$1')
-  text = normalizeKanjiNumerals(text)
   while (/(?:まで|に|は)$/u.test(text)) {
     text = text.replace(/(?:まで|に|は)$/u, '').trim()
   }
-  return text
+  return normalizeKanjiNumerals(text)
 }
 
 /** ひらがなに揃えた読み。カタカナ（半角を含む）をひらがなにする。 */

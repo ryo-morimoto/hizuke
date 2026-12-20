@@ -362,14 +362,14 @@ type NumberStyle = 'arabic' | 'fullwidth' | 'kanji'
 
 const KANJI_DIGITS = ['〇', '一', '二', '三', '四', '五', '六', '七', '八', '九'] as const
 
-function toFullWidth(value: string | number): string {
+export function toFullWidth(value: string | number): string {
   return String(value)
     .replace(/[0-9]/g, (digit) => String.fromCharCode(digit.charCodeAt(0) + 0xfee0))
     .replace(/-/g, '－')
     .replace(/\//g, '／')
 }
 
-function toKanjiNumber(value: number): string {
+export function toKanjiNumber(value: number): string {
   if (!Number.isInteger(value) || value < 0 || value > 9999) return String(value)
   if (value === 0) return '〇'
   const units = [1000, 100, 10] as const

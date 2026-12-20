@@ -26,4 +26,12 @@ export const jaLocalePack: LocalePack = {
   defaultLabel(token) {
     return DEFAULT_LABELS[token]
   },
+  bareNumberLabel(reading, option) {
+    return option === 'day-of-month'
+      ? `${reading.n}日`
+      : `${reading.n}日後`
+  },
+  monthClampedNote() {
+    return '月末に寄せた'
+  },
 }

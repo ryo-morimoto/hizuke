@@ -117,12 +117,20 @@ function cloneToday(value: Policy['today']): ResolvedPolicy['today'] {
   return resolved
 }
 
+function defaultLocale(): string {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().locale || 'en-US'
+  } catch {
+    return 'en-US'
+  }
+}
+
 export function resolvePolicy(
   context: DateSuggestContext = {},
   pack?: LocalePack,
 ): ResolvedPolicy {
   const policy = context.policy ?? {}
-  const locale = context.locale ?? pack?.locale ?? 'ja-JP'
+  const locale = context.locale ?? pack?.locale ?? defaultLocale()
   const needsWeekInfo =
     policy.weekStart === undefined ||
     policy.weekStart === 'locale' ||
