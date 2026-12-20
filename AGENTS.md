@@ -17,14 +17,14 @@ hizuke は、日本語などの相対日付を「読み違えを黙って通さ�
 | 比べたライブラリ | `data/libraries.yaml` |
 | 公開 API の型と契約 | `packages/hizuke/src`・`packages/locale-ja/src`（型と JSDoc）、`packages/hizuke/README.md` |
 | 実行可能な仕様と検証 | `tests/`（受け入れシナリオは `tests/acceptance/features/`） |
-| 入力欄のつなぎ | `examples/README.md` と `examples/` |
+| 入力欄のつなぎ | [`examples/README.md`](examples/README.md) と `examples/` |
 | 比較の台 | `bench/README.md`・`bench/corpus/main.tsv`・`bench/results/matrix.md` |
 
 ## タスク種別ごとの読む順
 
 - 振る舞い: `data/decisions.yaml`（area/scope）→ `data/policies.yaml` → `data/revisit.yaml` → `tests/acceptance/features/`
 - API: `data/decisions.yaml` → `data/policies.yaml` → `packages/hizuke/src` → `packages/hizuke/README.md`
-- UI つなぎ: `data/decisions.yaml`（scope: ui）→ `data/policies.yaml`（ui の policy）→ `examples/README.md` → `examples/`
+- UI つなぎ: `data/decisions.yaml`（scope: ui）→ `data/policies.yaml`（ui の policy）→ [`examples/README.md`](examples/README.md) → `examples/`
 - bench・評価: `bench/README.md` → `bench/corpus/main.tsv` → `bench/results/matrix.md` → `bench/run_all.sh` → `data/review.yaml`
 - 決定の追加・変更: `data/decisions.yaml` → `data/criteria.yaml` → `data/revisit.yaml` → `data/policies.yaml`
 

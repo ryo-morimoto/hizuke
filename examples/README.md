@@ -31,18 +31,26 @@
 | 絞り込みのバー | 絞り込みを適用する | 使う | してよい | 少ない |
 | 指で操作する端末 | （キーが無い） | — | — | — |
 
-### 手順 2: 事実の型
+### 手順 2: 事実の型と 4 軸の設定表
 
 | # | 事実の型（ホストの事実） | 決まる軸 |
 | -- | -- | -- |
-| H1 | 〈ホスト〉の Enter は、欄の値を使う | 選択中なしの Enter（A4） |
-| H2 | 〈ホスト〉では、欄の確定のあと続けて外の Enter をしてよい | 確定した Enter を外へ渡すか（A3） |
-| H3 | 〈ホスト〉では、キーで移動して欄を通り過ぎることが多い | 開く契機（A1） |
-| — | 1 打で選ぶキー（A8） | どの場面でも同じ。ホストの事実に依らない |
+| H1 | 〈ホスト〉の Enter は、欄の値を使う | 選択中なしの Enter |
+| H2 | 〈ホスト〉では、欄の確定のあと続けて外の Enter をしてよい | 確定した Enter を外へ渡すか |
+| H3 | 〈ホスト〉では、キーで移動して欄を通り過ぎることが多い | 開く契機 |
+| — | 1 打で選ぶキー | どの場面でも同じ。ホストの事実に依らない |
 
-4 つの軸の名前と決定は D-096、場面ごとに選んだ値の正本は
-[`data/policies.yaml`](../data/policies.yaml) の `open-trigger`・`pass-enter-after-commit`・
-`unresolved-enter`・`pick-shortcut` の `choices`。この文書では値を写さない。
+4 軸の名前と決定は D-096。値の正本は [`data/policies.yaml`](../data/policies.yaml) の `choices` で、
+この文書では値を写さない。組み込む人は H1〜H3 に答え、対応する軸の policy から正本の値を引く。
+
+| 軸 | 決めるホストの事実 | 正本（policy） | 関連する決定 |
+| -- | -- | -- | -- |
+| 開く契機 | H3 | `open-trigger` | D-012・D-096・D-108 |
+| 確定した Enter を外へ渡すか | H2 | `pass-enter-after-commit` | D-096 |
+| 選択中なしの Enter | H1 | `unresolved-enter` | D-051・D-052・D-096 |
+| 1 打で選ぶキー | ホストの事実に依らない | `pick-shortcut` | D-063〜D-065・D-096 |
+
+表のセルとフォームの欄の答えは、`data/policies.yaml` の各 policy の `choices` にある。
 
 ### 手順 3: 制約
 
@@ -81,43 +89,76 @@
 | 操作 | 決定 |
 | -- | -- |
 | 候補リストを開く・閉じる | D-108（表のセルは D-012 も） |
-| 閉じている間のキーをホストへ渡す | D-097 |
+| 開いている間の Esc（打つ前に戻して閉じる） | D-129 |
+| 欄が使わないキーをホストへ渡す（閉じている間・開いている間） | D-097、policy `host-keys` |
 | 候補リストの ↑↓ | D-061 |
 | 1 打で候補を選ぶ | D-063〜D-065 |
+| 候補を確定したときのフォーカス（表のセルは下の行） | D-050・D-054 |
 | 選択中の候補が無いときの Enter | D-051・D-052、policy `unresolved-enter` |
 | 候補を確定した Enter を外へ渡すか | policy `pass-enter-after-commit`・D-096 |
-| 変換中（IME）のキー | D-060 |
+| 変換中（IME）のキー | D-060（下の「IME」） |
 | 離脱（フォーカスが外れたとき） | D-053・D-098 |
-| カレンダーのキー・フォーカス | D-081・D-082・D-083 |
+| カレンダーのキー・フォーカス | D-081〜D-083（下の「カレンダー」） |
 | 候補の開閉キーの慣習を調べた根拠 | `data/references.yaml` の `apg-combobox`・`apg-datepicker-dialog`・`excel-keyboard-shortcuts` ほか |
 
 候補を開く・閉じるキーの慣習（Excel・Google スプレッドシート・APG combobox/grid・ネイティブ select・
 AG Grid・MUI X・Handsontable・Airtable）の比較は、決定の根拠として D-108 の `rationale` に残している。
 Alt+↑↓ を行の移動に使う Airtable 型の表では、日付の欄にフォーカスがある間は行を動かせない（D-108 の `note`）。
+Alt+↑↓ を候補の開閉に使うのは、APG の任意キーからの意図した逸脱として文書に書く（D-108・`apg-combobox`）。
 
 ### IME
 
-変換中（`isComposing` か `keyCode === 229`）の Enter・Tab・Esc・↑↓ は、確定にもホストにも使わない。
-既存の部品が守るかを examples で確かめる。`keyCode === 229` の判定は Enter のゲートの下に置く
-（Android の仮想キーボードを巻き込まない。`data/review.yaml` の G-13）。
+変換中（`isComposing` か `keyCode === 229`）の Enter・Tab・Esc・↑↓ は、確定にもホストにも使わない（D-060）。
+既存の部品が守るかを examples で確かめる（`data/review.yaml` の G-10）。
+`keyCode === 229` の判定は Enter のゲートの下に置き、Enter・Tab・Esc・↑↓ に限る。
+space など文字・空白の入力に付く 229 を巻き込まない（G-13・`chrome-ime-guide`）。
 Safari の確定 Enter の順序の修正は差し戻されたため、`isComposing || keyCode === 229` の併用を保つ（G-15）。
 根拠は `data/references.yaml` の `chrome-ime-guide`・`webkit-311717`。
 
-### 既存の部品が満たしていない要件
+### ARIA
 
-| 要件 | 内容 | 出典 |
+欄と候補の role と名前は既存の部品に任せ、足りないものを次で補う（D-112・D-134・D-135、
+`data/review.yaml` の G-11・G-12）。参照は `data/references.yaml` の `apg-combobox`・
+`apg-datepicker-dialog`。
+
+| 要件 | 指針 | 根拠 |
 | -- | -- | -- |
-| IME の変換中のキー | Enter と Tab しか止めず、Esc と ↑↓ がホストへ漏れる | `data/review.yaml` の G-10 |
-| `keyCode === 229` | 全キーに効く。Enter のゲートの下に置く | G-13・`chrome-ime-guide` |
-| `aria-controls` | カレンダー表示中も、描かれていない listbox を指す | G-11・`apg-combobox` |
-| `aria-haspopup` | popup が dialog（カレンダー）になるのに宣言していない | G-11・`apg-combobox` |
-| 名前 | `aria-label` / `aria-labelledby` を受ける口が無い | G-12・`apg-combobox` |
-| 形式のヒント | `aria-describedby` で結んでいない | G-12・`apg-datepicker-dialog` |
-| エラー文 | live region が無い | G-12 |
-| Alt+↑↓ | APG の任意キーを行の入れ替えに使う。意図した逸脱として文書に書く | D-108・`apg-combobox` |
+| 名前 | ホストが `aria-label` か `aria-labelledby` で欄に名前を付ける | G-12・D-112・`apg-combobox` |
+| 形式のヒント | 形式の案内を `aria-describedby` で結ぶ | G-12・`apg-datepicker-dialog` |
+| エラー通知 | エラー文と案内を live region で通知する | G-12 |
+| 候補リストの開閉 | 部品が持つ `aria-expanded`・`aria-controls` を使う | `apg-combobox` |
+| カレンダー表示中 | popup が dialog になる間だけ `aria-haspopup="dialog"` と dialog の id の `aria-controls` に差し替え、閉じたら戻す。描かれていない listbox を指さない | G-11・D-134・D-135 |
+| 選択中の候補 | 開いている間は active descendant で選択中の候補を指し、選択中なしでは指さない（I-2） | D-134・D-135 |
+| 外側のエラー・案内 | Popover やダイアログが外側を `aria-hidden` にする部品では、live region を残す印を付ける | D-134・D-135・各 example の README |
+
+具体的な属性の当て方と部品ごとの差分は、[react-aria-combobox](react-aria-combobox/README.md) と
+[shadcn-baseui-command](shadcn-baseui-command/README.md) の README に置く。
+
+### カレンダー
+
+カレンダーは候補リストの中の 1 行に置き、読めないときも残す（D-005・D-080）。
+キーは APG の Date Picker Dialog と同じにし（D-081）、開いたらカレンダーの中（欄の日。無ければ今日）へ、
+閉じたら欄へフォーカスを戻す。候補リストの間はフォーカスを文字欄に残す（D-082）。
+キーの説明（ヒント）は出さない（D-083）。
+
+カレンダーの列の並びは表示の週（`week-start`）、言葉が指す週は読みの週（`week-reckoning`）で決める（D-091・D-099）。
+どちらも [`data/policies.yaml`](../data/policies.yaml) の `choices` が正本。
+部品ごとの差分（Home/End の補正、dialog を閉じた後のフォーカス、Base UI の `modal=false` など）は
+各 example の README に置く。
 
 参照実装は、元のアプリの `DateSuggestInput.tsx`（shadcn の Popover・Calendar に依存）。
 このリポジトリには入れていない。
+
+## 部品を配らない境界
+
+hizuke が配るのは読み取りのロジックだけ（D-120）。上の「core が渡すもの」と policy・暦のプラグイン・
+decision モデルの差し込み口・WebMCP の tool 定義までを持ち、入力欄の部品（headless の hook や
+combobox そのもの）は作らない。日付以外の型へは広げない（D-121）。
+
+入力欄の role・フォーカス・キー・ARIA の土台は既存の combobox が持つ（D-120）。
+部品だけでは足りない開閉の契機・キーの透過・IME・外側の ARIA・カレンダーのフォーカスは、
+各 example の薄いラッパーが補う（D-134・D-135）。指針の値はこの文書の 4 軸の設定表と正本から引き、
+example ごとの実装メモはそれぞれの README に置く。
 
 ### エージェント
 

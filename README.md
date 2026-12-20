@@ -21,7 +21,7 @@
 | [`AGENTS.md`](AGENTS.md) | エージェント向けの入口（正本の場所・読む順・コマンド・context pack の型） |
 | [`data/`](data/) | 構造化データ（YAML）。下の表 |
 | [`packages/hizuke/README.md`](packages/hizuke/README.md) | 読み取りの層・用語・公開 API の契約・decision モデルの差し込み口 |
-| [`examples/README.md`](examples/README.md) | 既存の combobox につなぐ指針（ホストの事実 H1〜H3・4 軸・キー） |
+| [`examples/README.md`](examples/README.md) | 既存の combobox につなぐ指針（ホストの事実 H1〜H3・4 軸の設定表・キー・IME・ARIA・カレンダー・配らない境界） |
 | [`tests/acceptance/features/`](tests/acceptance/features/) | 実行可能な仕様（Gherkin シナリオ） |
 | [`bench/`](bench/) | 先行実装との比較の台（入力・判定・生出力・走らせるスクリプト） |
 
