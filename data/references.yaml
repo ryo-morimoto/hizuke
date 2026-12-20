@@ -414,11 +414,17 @@ references:
     use: [design]
     findings: ["prop getters。stateReducer(state, {type, changes}) で差し替える。制御 inputValue で日本語 IME が壊れる Issue #1452 が open"]
   - id: react-aria
-    title: React Aria useComboBox 3.54.0
+    title: React Aria useComboBox 3.54.0 / react-aria-components 1.23.0
     url: https://react-spectrum.adobe.com/react-aria/useComboBox.html
     confidence: full
     use: [design]
-    findings: ["hooks（aria と stately を分ける）。open/commit/revert。menuTrigger: focus | input | manual。IME は isComposing だけを見る"]
+    findings:
+      - "hooks（aria と stately を分ける）。open/commit/revert。menuTrigger: focus | input | manual。IME は isComposing だけを見る"
+      - "S2 (2026-12-20, Chromium 159): ComboBox の input は role=combobox と aria-controls（listbox）を持つが aria-haspopup を持たない。menuTrigger=manual で state.setOpen と selectionManager.setFocusedKey を外から操作できる"
+      - "S2: Safari の変換確定は isComposing:false・keyCode:229 で届くが、useKeyboard は isComposing だけを判定するためキーが通る（upstream issue #11025）。capture で Enter/Tab/Esc/↑↓ の keyCode:229 を止める必要がある"
+      - "S2: Calendar は autoFocus で選択日へフォーカスするが、Home/End は月の端へ動き D-081 の週の端ではない。DialogTrigger+Popover は閉じるとトリガーへフォーカスを戻す"
+      - "S2: Popover は開いている間、外側の要素を aria-hidden にする。data-live-announcer を付けた要素だけは残すので、自前のエラー・案内の live region にはこの印が要る"
+      - "S2: ListBoxItem の onAction は Enter/Tab の既定処理から呼ばれる。ComboBox は input の変更で active descendant を先頭へ置くため、選択なし（selected=-1）では focusedKey を消すラッパーが要る"
   - id: ariakit
     title: Ariakit 0.4.44
     url: https://ariakit.org/
@@ -430,7 +436,37 @@ references:
     url: https://base-ui.com/
     confidence: full
     use: [design]
-    findings: ["components + render。eventDetails.cancel()。openOnInputClick。自由入力は Autocomplete"]
+    findings:
+      - "components + render。eventDetails.cancel()。openOnInputClick。自由入力は Autocomplete"
+      - "S2 (2026-12-20, Chromium 159): Combobox は公式文書でも自由入力を受け付けない（search widget には Autocomplete を使うと書く）。打った「あああ」の後に Enter を押すと選択肢の文字（カレンダー）に input が書き換わり、読めない文字を残せない"
+      - "S2: Autocomplete は filter=null・mode=none・loopFocus=false で候補をそのまま出せ、open・value・autoHighlight・onItemHighlighted を制御できる。input は aria-haspopup=listbox を持ち、開くと aria-controls を listbox にし、候補は data-highlighted と input の aria-activedescendant で示す（option に aria-selected は付かない）"
+      - "S2: Input の keydown は event.which===229 で全キーを早期 return する。Android の文字・空白にも keyCode:229 が付くため、ラッパーは Enter/Tab/Esc/↑↓ だけを IME 中と見て止め、space は自前で扱う"
+      - "S2: Autocomplete が開いている間、markOthers が外側の要素に aria-hidden を付ける。aria-live 属性を持つ要素は除外されるが role=alert/status だけでは隠れる。Dialog は modal=true だと外側の入力欄も aria-hidden になるため modal=false にした"
+      - "S2: Autocomplete のポップアップ内外に role=button aria-label=Dismiss の目に見えない要素が置かれる（フォーカスガード）。アクセシビリティツリーのボタン一覧には増える"
+  - id: react-day-picker
+    title: react-day-picker 10.0.3
+    url: https://daypicker.dev/
+    confidence: full
+    use: [design]
+    findings:
+      - "S2 (2026-12-20, Chromium 159): DayPicker は mode=single で role=gridcell と button を出し、←→ 日・↑↓ 週・PageUp/Down 月・Shift+PageUp/Down 年・Home/End 週の端（weekStartsOn と locale）が D-081 と一致する。Enter/Space は button の既定で選ぶ"
+      - "S2: locale/ja を渡すと日付と aria-label が日本語になる。Esc・ダイアログ・フォーカスの移動は持たないため、Base UI Dialog（modal=false）と薄いラッパーで補う。選択日の data-day は DOM の td に付き、ボタンはその内側にある"
+  - id: ark-ui-date-picker
+    title: Ark UI DatePicker（@ark-ui/react 5.40.3 / @zag-js/date-picker 1.49.2）
+    url: https://ark-ui.com/docs/components/date-picker
+    confidence: full
+    use: [design]
+    findings:
+      - "S2 (2026-12-20, Chromium 159): locale=ja-JP で日付は日本語になるが、aria-label の translations は英語の既定のまま。role=application/grid、トリガーの aria-haspopup=grid を出す"
+      - "S2: Home/End は月の端へ動き D-081 の週の端ではない。独自の input とトリガーを持ち、候補リストの中のカレンダー行として使うには分離のラッパーが要る"
+  - id: cmdk
+    title: cmdk 1.1.1
+    url: https://cmdk.paco.me/
+    confidence: full
+    use: [design]
+    findings:
+      - "S2 (2026-12-20, Chromium 159): input は role=combobox だが最初から aria-expanded=true で、listbox は常に DOM にある。先頭の option が既定で aria-selected=true になる"
+      - "S2: Esc・Alt+↓・Alt+↑ で開閉せず、aria-haspopup も無い。Enter は選択中の項目を常に選ぶ"
   - id: headless-ui
     title: Headless UI 2.2.10
     url: https://headlessui.com/
