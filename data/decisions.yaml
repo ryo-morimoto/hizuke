@@ -725,7 +725,8 @@ decisions:
   - id: D-109
     scope: project
     area: api-shape
-    status: decided
+    status: superseded
+    superseded_by: D-132
     date: 2026-12-20
     decision: 軸と公開 API の名前は、実装するときに決める。それまでは敢えて決めない
     rationale: 名前は、実装と使い方の例と一緒に見て決めるほうが当たる。先に決めると、実装の都合で変えたくなったときに変えにくい
@@ -849,7 +850,7 @@ decisions:
       - {"kind": "事実", "text": "React Aria の ComboBox と Base UI の Autocomplete（shadcn の Command は使わない）が、APG に沿った自由入力の combobox を持つ"}
       - {"kind": "価値", "text": "作るものの厚さは、扱う具体の広さに見合わせる（C-27）"}
     revisit_when: ["CP-impl: examples で、既存の部品だけでは指針（Enter を外へ渡す・IME で変換中の Enter を通さない など）を満たせないと分かったとき", "CP-domain3: 日付の他に、同じ問題を持つ型が 3 つそろったとき"]
-    note: 公開 API に場面ごとの必須の軸は無くなる（D-103 を置き換えた）。場面から設定を選ぶ表は、examples と文書に置く。S2 の実測で Base UI の Combobox は自由入力を受け付けないため、examples/shadcn-baseui-command では Base UI の Autocomplete を使う（D-133）。React Aria は ComboBox と Calendar を使う（D-132）
+    note: 公開 API に場面ごとの必須の軸は無くなる（D-103 を置き換えた）。場面から設定を選ぶ表は、examples と文書に置く。S2 の実測で Base UI の Combobox は自由入力を受け付けないため、examples/shadcn-baseui-command では Base UI の Autocomplete を使う（D-135）。React Aria は ComboBox と Calendar を使う（D-134）
   - id: D-121
     scope: project
     area: api-shape
@@ -973,8 +974,34 @@ decisions:
     assumes:
       - {"kind": "使い方", "text": "期限切れの警告が要る場面と要らない場面がある"}
     revisit_when: ["CP-scene3"]
-  # ── S2 の入力欄の部品（examples） ──
   - id: D-132
+    scope: project
+    area: api-shape
+    status: decided
+    date: 2026-12-20
+    decision: 層 1 の公開 API は createDateReader(pack) が返す DateReader の suggest(input, context?) と resolvePolicy(context?) にし、層 2 の日本語の束は @hizuke/locale-ja の jaLocalePack にする。context は today・base・locale・policy を持ち、一般既定は resolvePolicy が補い、ja・業務の表の値は呼ぶ側が policy で渡す。中間表現 Reading と候補 DateCandidate・status は types.ts に置く
+    rationale: スパイクで層 2 の束を差し替えられる形と、一般既定と業務の表の policy を渡し分ける形が動いた。テストと bench から同じ口を呼べる
+    replaces: [D-109]
+    layer: core
+    assumes:
+      - {"kind": "事実", "text": "層 2 の日本語の束を hizuke に依存させ、hizuke は束を import しない形で縦切りが動いた"}
+    revisit_when: ["CP-1.0", "CP-locale2: 2 つ目のロケールの束を足すとき（LocalePack の口が足りるか）"]
+
+  # ── 層0の暦の計算（P2） ──
+  - id: D-133
+    scope: project
+    area: week
+    status: decided
+    date: 2026-12-20
+    decision: 層 0 の週情報は Intl.Locale.prototype.getWeekInfo() のメソッド形がある環境を前提にする。対応ブラウザは Baseline 2026（2026-07-21 に newly available）とし、メソッドが無い環境では黙って別の曜日・週末に倒さず、getWeekInfo は undefined を返す。組み込む人が weekStart と weekend を明示すれば getWeekInfo 無しでも解決でき、明示が無く週情報が要る解決はエラーにする
+    rationale: Baseline 2026 のブラウザはすべて getWeekInfo() のメソッド形を持つ（MDN の browser compatibility と web-features の intl-locale-info、2026-12-20 に確認）。黙って既定の曜日・週末に倒すと、ja-JP などで読みの週と言葉の読みが静かに食い違う。明示の値があれば機能が無い環境でも使える
+    layer: core
+    assumes:
+      - {"kind": "事実", "text": "Intl.Locale.prototype.getWeekInfo() は 2026-07-21 に Baseline Newly available（Chrome・Edge 130、Firefox 153、Safari 17、Node 24 以降）"}
+    revisit_when: ["CP-std: 対応ブラウザの前提か getWeekInfo() の形が変わったとき", "CP-alpha: 対応ブラウザを決めるとき"]
+
+  # ── S2 の入力欄の部品（examples） ──
+  - id: D-134
     scope: project
     area: dependency
     status: decided
@@ -987,7 +1014,7 @@ decisions:
       - {"kind": "事実", "text": "Safari の変換確定は isComposing:false・keyCode:229 で届くが、React Aria のキー処理は isComposing だけを見る（data/references.yaml の react-aria・issue #11025）"}
     revisit_when: ["CP-impl: B3a で hizuke の読み取り結果をつなぐとき", "CP-std: React Aria のメジャー更新・APG の変更", "CP-sr: 実機の Safari の IME とスクリーンリーダーで確かめるとき"]
     note: 実装の写しは examples/react-aria-combobox。S2 の確認は Chromium のみ（Safari の IME は合成イベント、実機の読み上げは未確認）
-  - id: D-133
+  - id: D-135
     scope: project
     area: dependency
     status: decided

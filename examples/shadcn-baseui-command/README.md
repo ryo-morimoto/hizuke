@@ -2,7 +2,7 @@
 
 shadcn/Base UI 側の例。表のセルとフォームの欄で、Base UI の Autocomplete に日付の候補と
 react-day-picker のカレンダーをつなぐ。ディレクトリ名は D-120 のまま。候補は `src/suggest.js` の
-ダミーで、B3b で hizuke の読み取り結果に置き換える。採用部品と包み方は D-133。
+ダミーで、B3b で hizuke の読み取り結果に置き換える。採用部品と包み方は D-135。
 
 ## 動かす
 
