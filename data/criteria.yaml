@@ -1,0 +1,198 @@
+# 判断基準（正本）。個々の決定（decisions.yaml）を具体として抽象化したもの。
+# 1 項目に 1 つの基準。追加・統合・変更がある前提で置く（status: draft = 書き出しただけで、人が確かめていない）。
+# rule:     基準そのもの
+# check:    当てはめるときに自分に問うこと
+# because:  なぜその基準か
+# from:     基準を引き出した具体（decisions の id・policies の id・調査の文書）
+# tension:  ぶつかる基準と、その解き方
+schema: 1
+groups:
+  - id: decidable
+    title: 何を人に決めさせ、何を決めさせないか
+  - id: layering
+    title: どの層・どの拡張点に置くか
+  - id: abstraction
+    title: どこまで抽象化するか
+  - id: public-api
+    title: 公開 API の形（人とエージェントが使う）
+  - id: process
+    title: 判断の進め方
+
+criteria:
+  # ── 何を人に決めさせ、何を決めさせないか ──
+  - id: C-01
+    group: decidable
+    status: draft
+    rule: 製品の主張にあたる性質は設定にしない。設定で外せる主張は主張ではない
+    check: これを外せる設定があったら、README の一行目は嘘になるか
+    because: 「読み違えを黙って通さない」は、どの利用者の環境でも成り立って初めて価値になる
+    from: [I-1, I-2, I-3, I-4, I-5, D-093]
+  - id: C-02
+    group: decidable
+    status: draft
+    rule: 世界の標準に決める口があるものは、その口で決めさせる。独自の設定を並べない
+    check: CLDR・BCP 47・Temporal・Intl に、同じことを決める値か拡張はあるか
+    because: 利用者の環境の設定がそのまま効き、世界に広げたときに外さなくて済む
+    from: [D-090, week-start, weekend, calendar, docs/research/standards.md]
+  - id: C-03
+    group: decidable
+    status: draft
+    rule: 決める点の解決は 1 つの順に揃える。明示の設定 > 言語タグの拡張 > CLDR > ロケールの束 > hizuke の既定
+    check: この点の値は、どの順で決まるかを 1 行で言えるか
+    because: 決め方が点ごとに違うと、組み込む人もエージェントも結果を予測できない
+    from: [policies.resolution, week-reckoning]
+  - id: C-04
+    group: decidable
+    status: draft
+    rule: 1 つの設定に 2 つの目的が乗っていたら分ける。出どころ（標準・言語の慣習・業務）が違う事実は別の点にする
+    check: この設定を変えたとき、変わってほしくないものまで変わらないか
+    because: 表示の週（CLDR）と言葉が指す週（日本語の慣習）は、日本では値が違う
+    from: [D-091, D-099]
+  - id: C-05
+    group: decidable
+    status: draft
+    rule: 標準に値が無い言語の慣習は、ロケールの束が持つ。core が国や言語で分岐しない
+    check: この値は「日本語では」と言わないと説明できないか
+    because: core に言語の分岐を入れると、言語を足すたびに core が変わる
+    from: [D-099, week-reckoning]
+  - id: C-06
+    group: decidable
+    status: draft
+    rule: 文脈で正解が変わり、hizuke が文脈を知りえないものには、既定を置かない
+    check: 既定のまま使われたとき、黙って間違った振る舞いになる場面はあるか
+    because: 読みが曖昧なら選ばない（I-2）と同じ理屈を、API の設定にも当てる。黙った既定は黙った読み違えと同じ
+    from: [I-2, D-103]
+
+  # ── どの層・どの拡張点に置くか ──
+  - id: C-07
+    group: layering
+    status: draft
+    rule: 言語・文化・制度ごとに保守が要るものは、プラグインに出す。core は持たない
+    check: これは世の中の出来事（改元・祝日・制度の変更）で直す必要が出るか
+    because: 保守の手間と判断を、それを一番よく知る側に置く
+    from: [D-092]
+  - id: C-08
+    group: layering
+    status: draft
+    rule: 拡張点は、不変条件を外せない形にする。プラグインは中間表現か値を返すだけで、検証と選ぶかどうかは core が決める
+    check: 悪いプラグインを入れたとき、C-01 の性質が崩れるか
+    because: 拡張できることと、主張が守られることを両立させる
+    from: [D-092, I-5, docs/design/api.md]
+  - id: C-09
+    group: layering
+    status: draft
+    rule: 外の仕組みが既に持つ一覧や表は、写して持たず、実行時に引く
+    check: この表は、ICU・CLDR・ブラウザの更新で勝手に新しくなるか
+    because: 写した表は古くなり、直すのが自分の仕事になる
+    from: [D-092, docs/research/standards.md]
+  - id: C-10
+    group: layering
+    status: draft
+    rule: 外（ホスト）の事実は、部品の API に持ち込まない。部品が持つのは「渡すか、渡さないか」までで、外が何をするかは外が決める
+    check: この値の名前に、行・セル・送信など外の言葉が出てくるか
+    because: 外の場面は無数にあり、部品が知ると場面ごとに部品が変わる
+    from: [D-096, D-097, D-103]
+
+  # ── どこまで抽象化するか ──
+  - id: C-11
+    group: abstraction
+    status: draft
+    rule: 抽象化の段は、具体の場面を複数集めて事実の型にしてから決める。場面ごとに値が違う事実だけを軸にする
+    check: 軸ごとに、値が違う場面を 2 つ以上言えるか
+    because: 頭で考えた軸は、使われない軸と足りない軸を同時に生む
+    from: [D-096, docs/design/api.md]
+  - id: C-12
+    group: abstraction
+    status: draft
+    rule: どの場面でも同じ振る舞いは、軸にしない。決まった振る舞いにする
+    check: この軸の値を変えたい場面を、1 つでも挙げられるか
+    because: 使われない軸は、検査の組み合わせと読む量だけを増やす
+    from: [D-098]
+  - id: C-13
+    group: abstraction
+    status: draft
+    rule: 設定の値は、小さな閉じた選択肢にする。集合・表・関数を受ける設定は、公開 API に出さない
+    check: この設定の値の組み合わせを、全部テストに書けるか
+    because: 集合や表を受けると、検査できない組み合わせが利用者の側に生まれる
+    from: [D-097, D-094]
+  - id: C-14
+    group: abstraction
+    status: draft
+    rule: 出来事を外の関数に決めさせる形（逃げ道）は、拡張点としてだけ扱い、公開 API に出さない
+    check: 出来事の種類が 1 つ増えたら、利用者のコードが壊れるか
+    because: 出来事の数だけ公開の契約が変わり、使いづらくなる
+    from: [D-094]
+  - id: C-15
+    group: abstraction
+    status: draft
+    rule: 一般化は、具体が 3 つ揃うまで約束しない。揃う前に出すなら、安定でないと識別子に印を付ける
+    check: この一般化を支える具体の場面・実装は、いくつあるか
+    because: 2 つの具体からの一般化は、3 つ目で崩れやすい（AI SDK の方針。3 つ目のコマンドパレットで「外の事実 1 つにまとめる」案が崩れた）
+    from: [D-102, D-103, docs/research/agent-friendly-api.md]
+
+  # ── 公開 API の形 ──
+  - id: C-16
+    group: public-api
+    status: draft
+    rule: API の形は、防ぎたいエージェントの間違い（E1〜E6）で選ぶ。型で捕まるのは存在しない名前（E1）だけだと心得る
+    check: この形は、E1〜E6 のどれを防ぎ、どれを防がないか
+    because: 「export したから間違えにくい」は E1 にしか効かない。意味の取り違え（E2）や作り直し（E6）は別の手当てが要る
+    from: [docs/research/agent-friendly-api.md]
+  - id: C-17
+    group: public-api
+    status: draft
+    rule: 場面の名前を付けた束（preset・場面ごとの関数）を、アプリを作る層に出さない。場面は、必須の軸と、場面から値を選ぶ表で表す
+    check: 場面を 1 つ足したとき、公開 API の名前が増えるか
+    because: 束は場面の数だけ増え、選び違いと、束を使わない作り直しを生む（UI SDK も preset は部品を作る層にだけ置く）
+    from: [D-103]
+  - id: C-18
+    group: public-api
+    status: draft
+    rule: 名前は長くても明示的にし、隣の標準・ライブラリと同じ語彙を使う
+    check: hizuke を知らないエージェントが推測で書いた名前は、当たるか
+    because: hizuke はモデルの記憶に無い。推測が当たる名前なら、推測が正解になる
+    from: [docs/research/agent-friendly-api.md]
+  - id: C-19
+    group: public-api
+    status: draft
+    rule: 振る舞いを差し込む口は、値を返す export 関数か、実装を渡すインターフェースにする。文字列の選択肢は 1 つの軸の小さな閉じた集合に限る
+    check: これを文字列で受けると、綴りの揺れや存在しない値を誰が捕まえるか
+    because: AI SDK（isStepCount・ChatTransport）と UI SDK（createPopup）が同じ形を取る
+    from: [D-096, docs/research/agent-friendly-api.md]
+  - id: C-20
+    group: public-api
+    status: draft
+    rule: 呼ぶ側の指定が、いつも既定に勝つ。上書きの規則は 1 つにする
+    check: 上書きの書き方を、JS のスプレッド以外で説明する必要があるか
+    because: 新しい概念を覚えさせない
+    from: [docs/research/agent-friendly-api.md]
+
+  # ── 判断の進め方 ──
+  - id: C-21
+    group: process
+    status: draft
+    rule: 決定は変えない前提で決める。仮（provisional）は、分からないが進める必要があるものだけに使う
+    check: 「あとで変えればいい」を理由に、今決めていないか
+    because: あとで変えられる前提の決定は、決定にならない
+    from: [D-100]
+  - id: C-22
+    group: process
+    status: draft
+    rule: 決定を変えるのは、新しい事実が出たときだけ。変えたら、置き換えた決定を消さずに残し、何で置き換えたかを書く
+    check: 変える理由は、前の決定のときに無かった事実か
+    because: 変えた理由が残らないと、同じ議論を繰り返す
+    from: [D-101, D-102, D-103]
+  - id: C-23
+    group: process
+    status: draft
+    rule: 判断を頼むときは、どの層の何が変わるか・問い・選択肢・具体のデータを 1 組で見せる。具体のデータは、判断が分かれる日・場面を必ず含める
+    check: 選択肢ごとの結果を、実際の日付や場面で並べたか
+    because: 抽象の問いだけでは、何を決めているのかが分からない（週の始まりの判断で実際に起きた）
+    from: [D-095, D-099]
+  - id: C-24
+    group: process
+    status: draft
+    rule: 調べたことは、一次の出典か実物で確かめ、確度（確認済み・要約のみ・推測）を付けて残す
+    check: この事実は、自分で読んだか、要約を読んだだけか
+    because: 要約と推測が事実の顔をして判断に入るのを防ぐ
+    from: [docs/research/agent-friendly-api.md, docs/research/standards.md]

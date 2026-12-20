@@ -223,6 +223,7 @@ policies:
       - { value: focus, meaning: 即時モード }
       - { value: input, meaning: "起動モード（打ち始め。space は manual で開く）" }
       - { value: manual, meaning: 呼び出し側が開く }
+    required: true   # 既定を持たない。書かないと型エラー（D-103）。choices が場面から値を選ぶ表
     owner: integrator
     choices:
       - { context: 表のセル, value: input, status: decided, date: 2026-12-18, decisions: [D-012] }
@@ -249,6 +250,7 @@ policies:
     options:
       - { value: true, meaning: 渡す（表のセルなら下の行へ移る） }
       - { value: false, meaning: 渡さない（フォームの欄に留まる） }
+    required: true   # 既定を持たない。書かないと型エラー（D-103）。choices が場面から値を選ぶ表
     owner: integrator
     choices:
       - { context: 表のセル, value: true, status: decided, date: 2026-12-20, decisions: [D-096, D-101] }
@@ -259,6 +261,7 @@ policies:
     options:
       - { value: pass, meaning: 外へ渡し、読めなかった値を赤字で残す }
       - { value: stay, meaning: 欄に留まって案内する }
+    required: true   # 既定を持たない。書かないと型エラー（D-103）。choices が場面から値を選ぶ表
     owner: integrator
     facts:
       - 表のセルでは外の Enter は下の行への移動で、留めると続けて打つ流れが止まる

@@ -1,5 +1,6 @@
 # 振る舞いで決まったこと（正本）。
-# 1 項目に 1 つの決定。area で引ける。status: decided | provisional | open
+# 1 項目に 1 つの決定。area で引ける。status: decided | provisional | open | superseded
+# superseded は新しい事実で置き換えた決定。消さずに残し、superseded_by に置き換えた決定を書く
 # decided は変えない前提で決めたもの。provisional は、分からないが進めるために仮に置いたものだけに使う（D-100）
 # scope: invariant = 設定にしない性質（data/policies.yaml の invariants）
 #        policy    = 人が決める点で、この現場（ja・仕入れ）が選んだ値（data/policies.yaml の policies の choices）
@@ -410,7 +411,7 @@ decisions:
     area: keys
     status: decided
     date: 2026-12-20
-    decision: キーとホストの抽象化は L2（振る舞いの軸）にする。軸は 4 つ（開く契機・確定した Enter を外へ渡すか・選択中なしの Enter・1 打で選ぶキー）。場面は軸の組み合わせとして出す（D-101）
+    decision: キーとホストの抽象化は L2（振る舞いの軸）にする。軸は 4 つ（開く契機・確定した Enter を外へ渡すか・選択中なしの Enter・1 打で選ぶキー）
     layer: ui
   - id: D-097
     scope: ui
@@ -446,7 +447,8 @@ decisions:
   - id: D-101
     scope: ui
     area: keys
-    status: decided
+    status: superseded
+    superseded_by: D-103
     date: 2026-12-20
     decision: '場面の組み合わせ（表のセル・フォームの欄）は、4 つの軸の値を全部明示して返す export 関数にする（例 grid()）。呼ぶ側の指定が勝つ（useDateInput({ ...grid(), openOn }) で上書きする）。文字列の選択肢（preset: "grid"）にも、文書のコピーにもしない'
     rationale: 'AI SDK の isStepCount()・defaultSettingsMiddleware() と同じ形。型と補完でコーディングエージェントが確かめられる。関数なら、あとで引数を足しても破壊的変更にならない（docs/research/agent-friendly-api.md）'
@@ -454,8 +456,18 @@ decisions:
   - id: D-102
     scope: ui
     area: keys
-    status: decided
+    status: superseded
+    superseded_by: D-103
     date: 2026-12-20
     decision: '場面の組み合わせは、3 つ目の場面が揃うまで experimental_ を付けて出す（experimental_grid()・experimental_form()）。experimental_ はどの版でも変わりうると文書に書く'
     rationale: 'AI SDK の「3 つの実装が揃うまで一般化しない」と、experimental_ の約束（どの版でも変わりうる）に従う'
+    layer: ui
+  - id: D-103
+    scope: ui
+    area: keys
+    status: decided
+    date: 2026-12-20
+    decision: 場面の組み合わせの関数は出さない。場面で値が変わる 3 つの軸（開く契機・確定した Enter を外へ渡すか・選択中なしの Enter）は既定を持たず、書かないと型エラーにする。場面から値を選ぶ表を、文書と skill に置く（data/policies.yaml の choices が表の正本）
+    rationale: "UI SDK は場面の組み合わせ（preset）を部品を作る層にだけ置き、@experimental にしている。hizuke の場面の違いは外（ホスト）の事実で、場面ごとに関数を足すと、エージェントが知る API が増え、選び違いと、関数を使わずに軸を並べる作り直しが起きうる。必須の軸なら API は増えず、書き漏らしは型が捕まえる（docs/research/agent-friendly-api.md）"
+    replaces: [D-101, D-102]
     layer: ui

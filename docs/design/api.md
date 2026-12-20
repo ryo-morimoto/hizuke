@@ -119,7 +119,7 @@ interface DateSuggestion {
 | 形 | 純粋な reducer `(state, event) → { state, effects }` の上に `useDateSuggest()` が prop getters を返す | Zag（machine ＋ connect）・React Aria（stately ＋ aria）の二層。今の部品の 4 つの ref の二重管理を reducer に畳める |
 | prop getters | `getInputProps` `getListboxProps` `getOptionProps(row)` `getCalendarTriggerProps` | Downshift の語彙 |
 | 振る舞いの軸 | 4 つ。開く契機（`focus` / `input` / `manual`）・確定した Enter を外へ渡すか・選択中なしの Enter（外へ渡す / 留まる）・1 打で選ぶキー。キーの集合と離脱は軸にしない（D-096〜D-098） | ファクトベースモデリングで、表のセルとフォームの欄を含む 6 つの場面から出した |
-| 場面の組み合わせ | 4 つの軸の値を全部明示して返す export 関数。呼ぶ側の指定が勝つ: `useDateInput({ ...experimental_grid(), onCommit })`。3 つ目の場面が揃うまで `experimental_` を付ける（D-101・D-102） | AI SDK の `isStepCount()`・`defaultSettingsMiddleware()`。3 つ揃うまで一般化しない |
+| 場面の違い | 場面の組み合わせの関数は出さない。場面で値が変わる 3 つの軸は既定を持たず必須にする: `useDateInput({ menuTrigger: "input", passEnterAfterCommit: true, unresolvedEnter: "pass", onCommit })`（名前は未決）。場面から値を選ぶ表を文書と skill に置く（D-103） | UI SDK は preset を部品を作る層にだけ置く。必須なら書き漏らしを型が捕まえ、API は場面で増えない |
 | ホストへキーを渡す | `effects` に `{ type: "propagate" }` を返す。adapter は `stopPropagation` しない | どのライブラリにも無い。表の高速入力を守る契約を型にする |
 | 状態の差し替え | 公開 API には出さない。出来事を外の関数に決めさせる形は、プラグインの拡張点としてだけ扱う（D-094） | 出来事の数だけ公開の契約が変わる |
 | カレンダー | 描かない。`view: "calendar"` を状態に持ち、描くのは利用者 | react-day-picker 以外も使えるように |
