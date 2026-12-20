@@ -4,7 +4,7 @@
 schema: 1
 checkpoints:
   - { id: CP-impl,    when: "実装を始めるとき（今はリポジトリに実装を置かない）", check: "仮の決定（provisional）を、動くもので確かめる" }
-  - { id: CP-alpha,   when: "最初に npm へ出す前", check: "公開 API に関わる決定と、まだ決めていないこと（open）を全部閉じる" }
+  - { id: CP-alpha,   when: "最初に npm へ出す前", check: "公開 API に関わる決定と、data/decisions.yaml で status: open の決定を全部閉じる。docs/design/api.md の「後で決めること」のうち、alpha が時機のもの（D-110 の同梱）に取りかかる" }
   - { id: CP-1.0,     when: "1.0 を出す前", check: "公開 API の安定を約束してよいか。experimental の印を外せるか" }
   - { id: CP-locale2, when: "2 つ目のロケールの束を足すとき", check: "日本語の束で決めたことが、core の決定に紛れていないか" }
   - { id: CP-scene3,  when: "表のセル・フォームの欄の他に、3 つ目の場面（ホスト）で使うとき", check: "軸が足りるか、全場面で同じと置いた振る舞いが崩れないか" }
