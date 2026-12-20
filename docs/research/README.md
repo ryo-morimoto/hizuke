@@ -12,6 +12,7 @@
 | [evaluation.md](evaluation.md) | 何をどう測れば、主張を支えられるか |
 | [standards.md](standards.md) | 世界の標準のどこに乗り、どこを人が決めるか |
 | [agent-friendly-api.md](agent-friendly-api.md) | AI が使って実装しやすい API（AI SDK の設計と先例） |
+| [competitors.md](competitors.md) | 日付の部品・自然な言い方を読む部品・製品のうち、何が同じ所にいて、どこが空いているか |
 
 ## 論文査読の基準で見た評価
 
