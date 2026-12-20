@@ -5,7 +5,7 @@
 | 項目 | 内容 |
 | -- | -- |
 | 決まったことの正本 | [`data/decisions.yaml`](../../data/decisions.yaml)（1 項目 1 決定・日付つき・scope つき） |
-| 人が決める点 | [`data/policies.yaml`](../../data/policies.yaml)。この仕様の読み方は、日本語の束と「ja・仕入れ」が選んだ policy の値で書いている |
+| 人が決める点 | [`data/policies.yaml`](../../data/policies.yaml)。この仕様の読み方は、日本語の束と「ja・業務の表」が選んだ policy の値で書いている |
 | 実装 | このリポジトリには無い（参照実装は元のアプリにあり非公開） |
 | API の案 | [`docs/design/api.md`](../design/api.md) |
 | 書き方 | 散文を書かない。文は見出し・列名・ラベルの下にだけ置く。1 セル 1 事実 |

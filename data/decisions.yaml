@@ -3,7 +3,7 @@
 # superseded は新しい事実で置き換えた決定。消さずに残し、superseded_by に置き換えた決定を書く
 # decided は変えない前提で決めたもの。provisional は、分からないが進めるために仮に置いたものだけに使う（D-100）
 # scope: invariant = 設定にしない性質（data/policies.yaml の invariants）
-#        policy    = 人が決める点で、この現場（ja・仕入れ）が選んだ値（data/policies.yaml の policies の choices）
+#        policy    = 人が決める点で、この現場（ja・業務の表）が選んだ値（data/policies.yaml の policies の choices）
 #        locale:ja = 日本語の束だけの決定（語・正規化・読みの比べ方）
 #        ui        = 入力欄の振る舞い
 #        project   = このプロジェクトの進め方
@@ -38,6 +38,7 @@ decisions:
       - {"kind": "使い方", "text": "最初の利用者は日本語で入れる"}
     revisit_when: ["CP-locale2"]
   - id: D-003
+    context: ja・業務の表
     scope: policy
     ref: offset-anchor
     area: base-date
@@ -46,10 +47,10 @@ decisions:
     decision: 相対の基準日は、初めて入れるとき今日
     layer: core
     assumes:
-      - {"kind": "使い方", "text": "主な利用の場は業務の表での日付の入力で、予定の変更（入れ直し）が多い", "q": "Q-01"}
+      - {"kind": "使い方", "text": "この値は ja・業務の表（予定の入れ直しが多い）の選んだ値。一般の既定は別に決める（Q-01 で決定）"}
     revisit_when: ["CP-report"]
-    questions: ["Q-01"]
   - id: D-004
+    context: ja・業務の表
     scope: policy
     ref: offset-anchor
     area: base-date
@@ -58,10 +59,9 @@ decisions:
     decision: 相対の基準日は、入れ直すとき設定してある日付（差分の言い方だけ。暦の言い方は今日から）
     layer: core
     assumes:
-      - {"kind": "使い方", "text": "主な利用の場は業務の表での日付の入力で、予定の変更（入れ直し）が多い", "q": "Q-01"}
+      - {"kind": "使い方", "text": "この値は ja・業務の表（予定の入れ直しが多い）の選んだ値。一般の既定は別に決める（Q-01 で決定）"}
       - {"kind": "使い方", "text": "入れ直すときの差分の言い方（3日遅れ）は、今の値から数えるのが期待"}
     revisit_when: ["CP-report"]
-    questions: ["Q-01"]
   - id: D-005
     scope: ui
     area: calendar
@@ -78,26 +78,26 @@ decisions:
     scope: ui
     ref: open-trigger
     area: mode
-    status: decided
+    status: superseded
+    superseded_by: D-096
     date: 2026-12-17
     decision: 候補リストの表示は 2 つのモードに分ける。即時モード（フォーカスですぐ出す）と起動モード（特定の操作で出す）
     rationale: 表のセルで日付を入れるとき、表の高速な入力（Tab・Enter で次々に移る）の邪魔をしない
     layer: ui
     assumes:
       - {"kind": "事実", "text": "場面の違いを 2 つのモードで表せる"}
-    revisit_when: ["D-096 で 4 つの軸に分けたので、置き換わった可能性がある"]
-    questions: ["Q-02"]
+    revisit_when: []
   - id: D-011
     scope: ui
     area: mode
-    status: decided
+    status: superseded
+    superseded_by: D-096
     date: 2026-12-17
     decision: モードの実現方法（部品を分けるか、設定で切り替えるか）は問わない
     layer: ui
     assumes:
       - {"kind": "事実", "text": "場面の違いを 2 つのモードで表せる"}
-    revisit_when: ["D-096 で 4 つの軸に分けたので、置き換わった可能性がある"]
-    questions: ["Q-02"]
+    revisit_when: []
   - id: D-012
     scope: policy
     ref: open-trigger
@@ -132,6 +132,7 @@ decisions:
 
   # ── 読み方 ──
   - id: D-020
+    context: ja・業務の表
     scope: policy
     ref: year-omitted
     area: reading
@@ -140,11 +141,11 @@ decisions:
     decision: 年を省いた入力（1/12）は、今年と次に来る日の両方を候補に出し、先頭は次に来る日
     layer: core
     assumes:
-      - {"kind": "使い方", "text": "主な利用の場は業務の表での日付の入力で、予定の変更（入れ直し）が多い", "q": "Q-01"}
+      - {"kind": "使い方", "text": "この値は ja・業務の表（予定の入れ直しが多い）の選んだ値。一般の既定は別に決める（Q-01 で決定）"}
       - {"kind": "使い方", "text": "年を省いた日付は、たいてい先の予定を指す"}
     revisit_when: ["CP-report"]
-    questions: ["Q-01"]
   - id: D-021
+    context: ja・業務の表
     scope: policy
     ref: bare-number
     area: reading
@@ -153,9 +154,8 @@ decisions:
     decision: 数字だけの入力（12）は、次に来るその日（月日）と N 日後の両方を候補に出す。先頭は月日
     layer: core
     assumes:
-      - {"kind": "使い方", "text": "主な利用の場は業務の表での日付の入力で、予定の変更（入れ直し）が多い", "q": "Q-01"}
+      - {"kind": "使い方", "text": "この値は ja・業務の表（予定の入れ直しが多い）の選んだ値。一般の既定は別に決める（Q-01 で決定）"}
     revisit_when: ["CP-report"]
-    questions: ["Q-01"]
   - id: D-022
     scope: invariant
     ref: I-2
@@ -289,6 +289,7 @@ decisions:
       - {"kind": "価値", "text": "読み違えを黙って通さない（製品の主張）"}
     revisit_when: ["製品の主張を変えるときだけ"]
   - id: D-042
+    context: ja・業務の表
     scope: policy
     ref: year-omitted
     area: selection
@@ -298,10 +299,9 @@ decisions:
     rationale: 予定変更で多い入力の手数を増やさない
     layer: core
     assumes:
-      - {"kind": "使い方", "text": "主な利用の場は業務の表での日付の入力で、予定の変更（入れ直し）が多い", "q": "Q-01"}
+      - {"kind": "使い方", "text": "この値は ja・業務の表（予定の入れ直しが多い）の選んだ値。一般の既定は別に決める（Q-01 で決定）"}
       - {"kind": "使い方", "text": "年を省いた日付は、たいてい先の予定を指す"}
     revisit_when: ["CP-report"]
-    questions: ["Q-01"]
 
   # ── 確定・離脱 ──
   - id: D-050
@@ -315,6 +315,7 @@ decisions:
       - {"kind": "使い方", "text": "表の Enter は下の行へ移る（今の表の振る舞い）"}
     revisit_when: ["CP-scene3"]
   - id: D-051
+    context: ja・業務の表
     scope: ui
     area: commit
     status: decided
@@ -322,10 +323,9 @@ decisions:
     decision: 選択中の候補が無いときの表の Enter は、下の行へ移り、打った文字を赤字で残す
     layer: ui
     assumes:
-      - {"kind": "使い方", "text": "主な利用の場は業務の表での日付の入力で、予定の変更（入れ直し）が多い", "q": "Q-01"}
+      - {"kind": "使い方", "text": "この値は ja・業務の表（予定の入れ直しが多い）の選んだ値。一般の既定は別に決める（Q-01 で決定）"}
       - {"kind": "使い方", "text": "表では、読めない 1 行で入力の流れを止めない方が大事"}
     revisit_when: ["CP-scene3", "CP-report"]
-    questions: ["Q-01"]
   - id: D-052
     scope: ui
     area: commit
@@ -437,6 +437,7 @@ decisions:
 
   # ── 決まった候補（何も打っていないとき） ──
   - id: D-070
+    context: ja・業務の表
     scope: policy
     ref: defaults
     area: defaults
@@ -445,10 +446,10 @@ decisions:
     decision: 何も打っていない・値をまだ直していないときに開くと、決まった候補を出す
     layer: core
     assumes:
-      - {"kind": "使い方", "text": "主な利用の場は業務の表での日付の入力で、予定の変更（入れ直し）が多い", "q": "Q-01"}
+      - {"kind": "使い方", "text": "この値は ja・業務の表（予定の入れ直しが多い）の選んだ値。一般の既定は別に決める（Q-01 で決定）"}
     revisit_when: ["CP-report"]
-    questions: ["Q-01"]
   - id: D-071
+    context: ja・業務の表
     scope: policy
     ref: defaults
     area: defaults
@@ -457,10 +458,9 @@ decisions:
     decision: 決まった候補は、今日から数えた 今日・明日・明後日・来週の月曜・1週間後・今月末。同じ日は 1 行にまとめ、選択中にしない
     layer: core
     assumes:
-      - {"kind": "使い方", "text": "主な利用の場は業務の表での日付の入力で、予定の変更（入れ直し）が多い", "q": "Q-01"}
+      - {"kind": "使い方", "text": "この値は ja・業務の表（予定の入れ直しが多い）の選んだ値。一般の既定は別に決める（Q-01 で決定）"}
       - {"kind": "使い方", "text": "よく入れる日は 今日・明日・明後日・来週の月曜・1週間後・今月末"}
     revisit_when: ["CP-report", "CP-measure"]
-    questions: ["Q-01"]
 
   # ── カレンダー ──
   - id: D-080

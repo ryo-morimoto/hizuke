@@ -84,7 +84,7 @@ policies:
     standard: { intl: "Intl.Locale.prototype.getWeekInfo().weekend" }
     facts: ["ja-JP・en-US は土日、ar-EG は金土、fa-IR は金だけ"]
     choices:
-      - { context: ja・仕入れ, value: locale, status: decided, note: 土日（CLDR の ja-JP と同じ） }
+      - { context: ja・業務の表, value: locale, status: decided, note: 土日（CLDR の ja-JP と同じ） }
 
   - id: calendar
     question: どの暦で読み、どの暦で見せるか
@@ -112,7 +112,7 @@ policies:
     owner: integrator
     standard: { bcp47: "-u-tz-", temporal: "Temporal.Now.plainDateISO" }
     choices:
-      - { context: ja・仕入れ, value: device, status: decided, note: 参照実装の今の動き（G-16） }
+      - { context: ja・業務の表, value: device, status: decided, note: 参照実装の今の動き（G-16） }
 
   - id: year-window
     question: 読んでよい年の範囲
@@ -132,7 +132,7 @@ policies:
     owner: integrator
     standard: { temporal: "add() の overflow: constrain | reject" }
     choices:
-      - { context: ja・仕入れ, value: clamp, status: decided, date: 2026-12-19, decisions: [D-025] }
+      - { context: ja・業務の表, value: clamp, status: decided, date: 2026-12-19, decisions: [D-025] }
 
   - id: year-omitted
     question: 年を省いた月日（1/12）の読みの順と、選ぶか
@@ -142,9 +142,10 @@ policies:
       - { value: "select:first", meaning: 先頭を選択中にする（曖昧と宣言しない） }
       - { value: "select:none", meaning: 曖昧と宣言し、選ばない（I-2） }
     default: ["order:next-first", "select:none"]
+    default_status: open   # 業務の表の値を写しただけ。一般の既定は data/revisit.yaml の質問で決める（Q-01）
     owner: integrator
     choices:
-      - { context: ja・仕入れ, value: ["order:next-first", "select:first"], status: decided, date: 2026-12-19, note: 予定変更で多い入力の手数を増やさない, decisions: [D-020, D-042] }
+      - { context: ja・業務の表, value: ["order:next-first", "select:first"], status: decided, date: 2026-12-19, note: 予定変更で多い入力の手数を増やさない, decisions: [D-020, D-042] }
 
   - id: bare-number
     question: 数字だけ（12）をどう読むか
@@ -153,9 +154,10 @@ policies:
       - { value: "readings:[day-offset, day-of-month]", meaning: 逆の順 }
       - { value: "readings:[]", meaning: 読まない }
     default: "readings:[day-of-month, day-offset]"
+    default_status: open   # 業務の表の値を写しただけ。一般の既定は data/revisit.yaml の質問で決める（Q-01）
     owner: integrator
     choices:
-      - { context: ja・仕入れ, value: "readings:[day-of-month, day-offset]", status: decided, date: 2026-12-19, decisions: [D-021] }
+      - { context: ja・業務の表, value: "readings:[day-of-month, day-offset]", status: decided, date: 2026-12-19, decisions: [D-021] }
 
   - id: next-week
     question: 「来週」（next week）の読みの順
@@ -166,7 +168,7 @@ policies:
     depends_on: [week-reckoning]
     owner: integrator
     choices:
-      - { context: ja・仕入れ, value: "readings:[start-of-next-week, plus-7-days]", status: decided, date: 2026-12-19, decisions: [D-023] }
+      - { context: ja・業務の表, value: "readings:[start-of-next-week, plus-7-days]", status: decided, date: 2026-12-19, decisions: [D-023] }
 
   - id: next-weekday
     question: 「次の金曜」（next Friday）の読みの順
@@ -178,7 +180,7 @@ policies:
     owner: integrator
     facts: ["英語の next Friday も this か next かで割れる。日本語に固有の曖昧さではない"]
     choices:
-      - { context: ja・仕入れ, value: "readings:[weekday-of-next-week, coming-weekday]", status: decided, date: 2026-12-19, decisions: [D-024] }
+      - { context: ja・業務の表, value: "readings:[weekday-of-next-week, coming-weekday]", status: decided, date: 2026-12-19, decisions: [D-024] }
 
   - id: offset-anchor
     question: 入れ直すとき、差分の言い方（4日遅れ）を何から数えるか
@@ -186,16 +188,18 @@ policies:
       - { value: base, meaning: 設定してある日付 }
       - { value: today, meaning: 今日 }
     default: base
+    default_status: open   # 業務の表の値を写しただけ。一般の既定は data/revisit.yaml の質問で決める（Q-01）
     owner: integrator
     choices:
-      - { context: ja・仕入れ, value: base, status: decided, date: 2026-12-17, decisions: [D-004] }
+      - { context: ja・業務の表, value: base, status: decided, date: 2026-12-17, decisions: [D-004] }
 
   - id: defaults
     question: 何も打っていないときに出す決まった候補（中間表現の並び）
     default: [today, "offset:+1d", "offset:+2d", start-of-next-week, "offset:+7d", end-of-month]
+    default_status: open   # 業務の表の値を写しただけ。一般の既定は data/revisit.yaml の質問で決める（Q-01）
     owner: integrator
     choices:
-      - { context: ja・仕入れ, value: [today, "offset:+1d", "offset:+2d", start-of-next-week, "offset:+7d", end-of-month], status: decided, date: 2026-12-20, decisions: [D-070, D-071] }
+      - { context: ja・業務の表, value: [today, "offset:+1d", "offset:+2d", start-of-next-week, "offset:+7d", end-of-month], status: decided, date: 2026-12-20, decisions: [D-070, D-071] }
 
   - id: fuzzy
     question: 読めない入力に近い候補を出すか
@@ -205,7 +209,7 @@ policies:
     default: "on"
     owner: integrator
     choices:
-      - { context: ja・仕入れ, value: "on", status: decided, date: 2026-12-19, decisions: [D-030, D-031] }
+      - { context: ja・業務の表, value: "on", status: decided, date: 2026-12-19, decisions: [D-030, D-031] }
 
   - id: resolver-reasons
     question: どの入力を decision モデルへ送るか
@@ -238,7 +242,7 @@ policies:
     owner: integrator
     facts: ["Linux の Firefox の Alt＋数字（タブの切り替え）と重なる"]
     choices:
-      - { context: ja・仕入れ, value: "alt+digit", status: decided, date: 2026-12-20, decisions: [D-063, D-065] }
+      - { context: ja・業務の表, value: "alt+digit", status: decided, date: 2026-12-20, decisions: [D-063, D-065] }
   - id: host-keys
     question: 欄が使わないキーをどうするか
     fixed: 欄は自分が使うキーだけを処理し、それ以外はいつも外へ渡す。渡すキーの集合は設定にしない（D-097）

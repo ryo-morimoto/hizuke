@@ -15,11 +15,15 @@ checkpoints:
 
 questions:
   - id: Q-01
-    status: open
+    status: answered
+    date: 2026-12-20
+    answer: "b。一般のフォームも同じ重みで扱う。業務の表の値は「ja・業務の表」の選んだ値として残し、一般の既定は別に決め直す（Q-07〜Q-09）"
     question: "OSS としての主な利用の場は、今の決定の元にした「業務の表で予定を入れ直す」のままか。一般のフォームも同じ重みで扱うか"
     affects: [D-003, D-004, D-020, D-021, D-042, D-051, D-070, D-071]
   - id: Q-02
-    status: open
+    status: answered
+    date: 2026-12-20
+    answer: "a。D-096 で置き換わった。D-010・D-011 を superseded にした"
     question: "D-010・D-011（2 つのモード）は、D-096（4 つの軸）で置き換わったか。置き換わったなら superseded にする"
     affects: [D-010, D-011]
   - id: Q-03
@@ -38,3 +42,24 @@ questions:
     status: open
     question: "見直しの時機（checkpoints）の一覧は、これで足りるか"
     affects: []
+  - id: Q-07
+    status: open
+    question: "一般の既定: 年を省いた月日（1/12）。今の既定は「次に来る日を先頭に並べ、選ばない」。誕生日のように過去を指す場面もある"
+    affects: []
+    policy: year-omitted
+  - id: Q-08
+    status: open
+    question: "一般の既定: 数字だけ（12）。今の既定は業務の表と同じ「次に来る 12 日、12 日後の順」"
+    affects: []
+    policy: bare-number
+  - id: Q-09
+    status: open
+    question: "一般の既定: 何も打っていないときの決まった候補。今の既定は業務の表と同じ（今日・明日・明後日・来週の月曜・1週間後・今月末）"
+    affects: []
+    policy: defaults
+  - id: Q-10
+    status: open
+    question: "一般の既定: 入れ直すときの差分の言い方（4日遅れ）を何から数えるか。今の既定は業務の表と同じ「設定してある日付」"
+    affects: []
+    policy: offset-anchor
+
