@@ -987,3 +987,16 @@ decisions:
     assumes:
       - {"kind": "事実", "text": "層 2 の日本語の束を hizuke に依存させ、hizuke は束を import しない形で縦切りが動いた"}
     revisit_when: ["CP-1.0", "CP-locale2: 2 つ目のロケールの束を足すとき（LocalePack の口が足りるか）"]
+
+  # ── 層0の暦の計算（P2） ──
+  - id: D-133
+    scope: project
+    area: week
+    status: decided
+    date: 2026-12-20
+    decision: 層 0 の週情報は Intl.Locale.prototype.getWeekInfo() のメソッド形がある環境を前提にする。対応ブラウザは Baseline 2026（2026-07-21 に newly available）とし、メソッドが無い環境では黙って別の曜日・週末に倒さず、getWeekInfo は undefined を返す。組み込む人が weekStart と weekend を明示すれば getWeekInfo 無しでも解決でき、明示が無く週情報が要る解決はエラーにする
+    rationale: Baseline 2026 のブラウザはすべて getWeekInfo() のメソッド形を持つ（MDN の browser compatibility と web-features の intl-locale-info、2026-12-20 に確認）。黙って既定の曜日・週末に倒すと、ja-JP などで読みの週と言葉の読みが静かに食い違う。明示の値があれば機能が無い環境でも使える
+    layer: core
+    assumes:
+      - {"kind": "事実", "text": "Intl.Locale.prototype.getWeekInfo() は 2026-07-21 に Baseline Newly available（Chrome・Edge 130、Firefox 153、Safari 17、Node 24 以降）"}
+    revisit_when: ["CP-std: 対応ブラウザの前提か getWeekInfo() の形が変わったとき", "CP-alpha: 対応ブラウザを決めるとき"]

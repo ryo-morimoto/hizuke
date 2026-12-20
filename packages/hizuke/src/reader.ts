@@ -11,8 +11,10 @@ import {
   endOfMonth,
   formatDate,
   isValidDate,
+  MAX_YEAR,
   parseIso,
   startOfWeek,
+  todayIsoDate,
   weekdayNumber,
 } from './calendar.js'
 import { resolvePolicy, weekdayToNumber } from './policy.js'
@@ -122,6 +124,7 @@ function nextDayOfMonth(
   let year = parts.year
   let month = parts.month
   for (let step = 0; step < 60; step += 1) {
+    if (year > MAX_YEAR) break
     if (amount <= daysInMonth(year, month)) {
       const iso = formatDate(year, month, amount)
       if (iso >= today && inYearWindow(iso, resolved, today)) return iso
@@ -334,9 +337,19 @@ function resolveWeek(
   context: ResolveContext,
 ): ReadingResult {
   const firstDay = weekdayToNumber(resolvedWeekReckoning(context.resolved))
-  const currentWeekStart = startOfWeek(context.today, firstDay)
+  let currentWeekStart: string
+  try {
+    currentWeekStart = startOfWeek(context.today, firstDay)
+  } catch {
+    return emptyResult({ invalidDate: true })
+  }
   if (reading.which === 'last' || reading.which === 'this') {
-    const iso = addDays(currentWeekStart, reading.which === 'last' ? -7 : 0)
+    let iso: string
+    try {
+      iso = addDays(currentWeekStart, reading.which === 'last' ? -7 : 0)
+    } catch {
+      return emptyResult({ invalidDate: true })
+    }
     if (!inYearWindow(iso, context.resolved, context.today)) {
       return emptyResult({ invalidDate: true })
     }
@@ -348,10 +361,15 @@ function resolveWeek(
   const shift = reading.which === 'next' ? 7 : 14
   const candidates: DateCandidate[] = []
   for (const option of context.resolved.nextWeek) {
-    const iso =
-      option === 'start-of-next-week'
-        ? addDays(currentWeekStart, shift)
-        : addDays(context.today, shift)
+    let iso: string
+    try {
+      iso =
+        option === 'start-of-next-week'
+          ? addDays(currentWeekStart, shift)
+          : addDays(context.today, shift)
+    } catch {
+      continue
+    }
     if (inYearWindow(iso, context.resolved, context.today)) {
       candidates.push(makeCandidate(iso, kind, label))
     }
@@ -368,19 +386,25 @@ function resolveWeekday(
   context: ResolveContext,
 ): ReadingResult {
   const firstDay = weekdayToNumber(resolvedWeekReckoning(context.resolved))
-  const currentWeekStart = startOfWeek(context.today, firstDay)
   const dayNumber = weekdayToNumber(reading.weekday)
   let iso: string
-  if (reading.which === 'coming') {
-    const todayWeekday = weekdayNumber(context.today)
-    iso = addDays(context.today, (dayNumber - todayWeekday + 7) % 7)
-  } else if (reading.which === 'this-week') {
-    iso = addDays(currentWeekStart, (dayNumber - firstDay + 7) % 7)
-  } else {
-    iso = addDays(
-      currentWeekStart,
-      7 + ((dayNumber - firstDay + 7) % 7),
-    )
+  try {
+    if (reading.which === 'coming') {
+      const todayWeekday = weekdayNumber(context.today)
+      iso = addDays(context.today, (dayNumber - todayWeekday + 7) % 7)
+    } else {
+      const currentWeekStart = startOfWeek(context.today, firstDay)
+      if (reading.which === 'this-week') {
+        iso = addDays(currentWeekStart, (dayNumber - firstDay + 7) % 7)
+      } else {
+        iso = addDays(
+          currentWeekStart,
+          7 + ((dayNumber - firstDay + 7) % 7),
+        )
+      }
+    }
+  } catch {
+    return emptyResult({ invalidDate: true })
   }
   if (!inYearWindow(iso, context.resolved, context.today)) {
     return emptyResult({ invalidDate: true })
@@ -398,17 +422,23 @@ function resolveNextWeekday(
     return emptyResult({ unreadable: true })
   }
   const firstDay = weekdayToNumber(resolvedWeekReckoning(context.resolved))
-  const currentWeekStart = startOfWeek(context.today, firstDay)
   const dayNumber = weekdayToNumber(reading.weekday)
-  const nextWeekday = addDays(
-    currentWeekStart,
-    7 + ((dayNumber - firstDay + 7) % 7),
-  )
-  const todayWeekday = weekdayNumber(context.today)
-  const comingWeekday = addDays(
-    context.today,
-    (dayNumber - todayWeekday + 7) % 7,
-  )
+  let nextWeekday: string
+  let comingWeekday: string
+  try {
+    const currentWeekStart = startOfWeek(context.today, firstDay)
+    nextWeekday = addDays(
+      currentWeekStart,
+      7 + ((dayNumber - firstDay + 7) % 7),
+    )
+    const todayWeekday = weekdayNumber(context.today)
+    comingWeekday = addDays(
+      context.today,
+      (dayNumber - todayWeekday + 7) % 7,
+    )
+  } catch {
+    return emptyResult({ invalidDate: true })
+  }
   const candidates: DateCandidate[] = []
   for (const option of context.resolved.nextWeekday) {
     const iso =
@@ -481,12 +511,22 @@ function resolveWeekend(
   context: ResolveContext,
 ): ReadingResult {
   const firstDay = weekdayToNumber(resolvedWeekReckoning(context.resolved))
-  const currentWeekStart = startOfWeek(context.today, firstDay)
-  const weekStart = addDays(currentWeekStart, reading.which === 'next' ? 7 : 0)
+  let weekStart: string
+  try {
+    const currentWeekStart = startOfWeek(context.today, firstDay)
+    weekStart = addDays(currentWeekStart, reading.which === 'next' ? 7 : 0)
+  } catch {
+    return emptyResult({ invalidDate: true })
+  }
   const candidates: DateCandidate[] = []
   for (const weekday of resolvedWeekend(context.resolved)) {
     const dayNumber = weekdayToNumber(weekday)
-    const iso = addDays(weekStart, (dayNumber - firstDay + 7) % 7)
+    let iso: string
+    try {
+      iso = addDays(weekStart, (dayNumber - firstDay + 7) % 7)
+    } catch {
+      continue
+    }
     if (inYearWindow(iso, context.resolved, context.today)) {
       candidates.push(makeCandidate(iso, kind, label))
     }
@@ -536,20 +576,9 @@ function resolveToday(
 ): string {
   if (context.today !== undefined) return context.today
   const today = resolved.today
-  if (today === 'device') {
-    const now = new Date()
-    return formatDate(now.getFullYear(), now.getMonth() + 1, now.getDate())
-  }
+  if (today === 'device') return todayIsoDate()
   if ('date' in today) return today.date
-  const parts = new Intl.DateTimeFormat('en-US', {
-    timeZone: today.timeZone,
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).formatToParts(new Date())
-  const get = (type: string): number =>
-    Number(parts.find((part) => part.type === type)?.value)
-  return formatDate(get('year'), get('month'), get('day'))
+  return todayIsoDate({ timeZone: today.timeZone })
 }
 
 function defaultLabel(token: DefaultToken): string {
