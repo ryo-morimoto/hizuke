@@ -3,6 +3,7 @@ dist/
 coverage/
 test-results/
 playwright-report/
+/.stryker-tmp*/
 bench/runners/.venv*/
 bench/runners/rust-*/target/
 
