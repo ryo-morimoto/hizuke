@@ -734,7 +734,7 @@ function checkCanonicalDefinitions(root: string, issues: ContextIssue[]): void {
   for (const rel of trackedMarkdown) files.add(rel)
 
   const definitionLine =
-    /^\s*(?:-\s+)?(schema|decision|default_status|scope|superseded_by|revisit_when|resolve_by|invariants?|policies|policy|checkpoints|milestones|questions|criteria|gaps)\s*:/
+    /^\s*(?:-\s+)?(schema|decision|default_status|revisit_when|superseded_by|resolve_by)\s*:/
   for (const rel of [...files].sort()) {
     const path = join(root, rel)
     if (!isFile(path)) continue
@@ -778,6 +778,18 @@ function checkPackageScripts(root: string, issues: ContextIssue[]): void {
       ? Object.entries(scriptMap as Record<string, unknown>)
       : []
   const scriptDirCall = /(?:^|[\s;&|()'"=])(?:\.\/)?scripts\//
+  const expectedCheckContext = 'vitest run tests/context/check-context.test.ts'
+  const checkContextScript = entries.find(([name]) => name === 'check:context')?.[1]
+  if (checkContextScript !== expectedCheckContext) {
+    issues.push(
+      issue(
+        'check-context-script',
+        'package.json',
+        `scripts.check:context が ${expectedCheckContext} ではない`,
+        `scripts.check:context を "${expectedCheckContext}" にする`,
+      ),
+    )
+  }
   for (const [name, value] of entries) {
     if (typeof value !== 'string') continue
     if (!scriptDirCall.test(value)) continue

@@ -86,7 +86,8 @@ const baseFiles: Record<string, string> = {
     'invariants:',
     '  - id: I-1',
     '    rule: 読み違えを通さない',
-    '    decisions: [D-001]',
+    '    decisions:',
+    '      - D-001',
     'policies:',
     '  - id: week-start',
     '    question: 表示の週は何曜日に始まるか',
@@ -95,7 +96,8 @@ const baseFiles: Record<string, string> = {
     '        value: locale',
     '        status: decided',
     '        date: 2026-12-20',
-    '        decisions: [D-001]',
+    '        decisions:',
+    '          - D-001',
     '',
   ].join('\n'),
   'data/revisit.yaml': [
@@ -114,7 +116,8 @@ const baseFiles: Record<string, string> = {
     '    date: 2026-12-20',
     '    answer: a',
     '    question: この既定でよいか',
-    '    affects: [D-001]',
+    '    affects:',
+    '      - D-001',
     '    policy: week-start',
     '',
   ].join('\n'),
@@ -140,7 +143,10 @@ const baseFiles: Record<string, string> = {
     '    rule: 標準の口で決める',
     '    check: 標準に口があるか',
     '    because: 環境の設定がそのまま効く',
-    '    from: [D-001, I-1, week-start]',
+    '    from:',
+    '      - D-001',
+    '      - I-1',
+    '      - week-start',
     '',
   ].join('\n'),
 }
@@ -315,6 +321,19 @@ describe('context の整合（CE-2 check-context）', () => {
       ).length,
       formatIssues(issues),
     ).toBeGreaterThanOrEqual(2)
+  })
+
+  it('package.json に check:context の入口が無いのを検出する', () => {
+    const pkg = JSON.parse(
+      readFileSync(join(templateDir, 'package.json'), 'utf8'),
+    ) as { scripts: Record<string, string> }
+    delete pkg.scripts['check:context']
+    const dir = writeFixture({ 'package.json': `${JSON.stringify(pkg, null, 2)}\n` })
+    const issues = checkContext(dir)
+    expect(
+      issues.some((i) => i.rule === 'check-context-script' && i.file === 'package.json'),
+      formatIssues(issues),
+    ).toBe(true)
   })
 
   it('root package.json scripts が scripts/ を呼ぶのを検出する', () => {
