@@ -381,7 +381,8 @@ decisions:
     scope: policy
     ref: host-keys
     area: keys
-    status: decided
+    status: superseded
+    superseded_by: D-108
     date: 2026-12-19
     decision: 候補リストが開いている間の Alt+↑↓ は、候補リストを閉じてホスト（表）へ渡す
     rationale: 表の行の入れ替えを奪わない。APG の任意キー（Alt+↓ で開く）からの意図した逸脱
@@ -428,11 +429,10 @@ decisions:
     scope: policy
     ref: open-trigger
     area: keys
-    status: open
+    status: superseded
+    superseded_by: D-108
     decision: 表の日付の欄で、候補リストを開くキーと閉じるキーの組み合わせ
     layer: ui
-    unknown: "表で候補リストを開くキー・閉じるキーの組み合わせ"
-    resolve_by: ["Q-05"]
 
   # ── 決まった候補（何も打っていないとき） ──
   - id: D-070
@@ -706,4 +706,17 @@ decisions:
       - {"kind": "価値", "text": "読みが割れたら選ばない（I-2）"}
     revisit_when: ["CP-locale2: ずらす言い方と後・前の区別が無い言語を足すとき", "CP-report"]
     layer: core
+  - id: D-108
+    scope: ui
+    area: keys
+    status: decided
+    date: 2026-12-20
+    decision: 候補リストは、どの場面でも Alt+↓（Mac は Option+↓）で開き、Esc と Alt+↑ で閉じる。表のセルではこれに加えて、打ち始めと space で開く（D-012）。Alt+↑↓ は表へ渡さない
+    rationale: いちばんシェアが多く、メンタルモデルが共有されている標準に揃える（C-26）。Esc・Alt+↓ は Excel・APG・Windows の標準の select で共通。Alt+↑ で閉じるのは APG（任意）と Excel の Web 版。Alt+↑↓ で行を動かす表は Airtable・MUI X（並べ替えを有効にしたとき）で少数（docs/research/headless-ui.md）
+    replaces: [D-062, D-066]
+    assumes:
+      - {"kind": "事実", "text": "Excel と APG が Alt+↓ で開き、Esc で閉じる"}
+      - {"kind": "事実", "text": "Alt+↑↓ で行を動かす表は少数"}
+    revisit_when: ["CP-std: Excel・APG のキーが変わったとき", "CP-report: Alt+↑↓ で行を動かす表で使われ、ぶつかりが問題になったとき"]
+    note: Alt+↑↓ で行を動かす表（Airtable 型）では、日付の欄にフォーカスがある間は行を動かせない。文書に書く
 

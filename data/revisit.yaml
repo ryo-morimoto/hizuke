@@ -41,7 +41,9 @@ questions:
     question: "「来週は月曜から始まる」の根拠は持ち主の感覚。この前提のまま決定としてよいか、調べた根拠を前提にするか"
     affects: [D-095, D-099]
   - id: Q-05
-    status: open
+    status: answered
+    date: 2026-12-20
+    answer: "a。シェアの多い標準に揃え、Alt+↓ で開き Esc・Alt+↑ で閉じる。表のセルは打ち始め・space でも開く。D-062・D-066 を D-108 で置き換えた"
     question: "表のセルで、候補リストを開くキーと閉じるキーの組み合わせ"
     affects: [D-066]
   - id: Q-06

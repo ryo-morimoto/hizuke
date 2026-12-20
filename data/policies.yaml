@@ -233,7 +233,7 @@ policies:
     choices:
       - { context: 表のセル, value: input, status: decided, date: 2026-12-18, decisions: [D-012] }
       - { context: フォームの欄, value: focus, status: decided, date: 2026-12-18 }
-      - { context: 表のセル, value: 開く・閉じるキーの組み合わせ, status: undecided, decisions: [D-066] }
+      - { context: すべての場面, value: "開く Alt+↓、閉じる Esc・Alt+↑（表のセルは打ち始め・space でも開く）", status: decided, date: 2026-12-20, decisions: [D-108] }
   - id: pick-shortcut
     question: 候補を 1 打で選ぶキー
     options:
@@ -248,7 +248,7 @@ policies:
     question: 欄が使わないキーをどうするか
     fixed: 欄は自分が使うキーだけを処理し、それ以外はいつも外へ渡す。渡すキーの集合は設定にしない（D-097）
     owner: hizuke
-    decisions: [D-062, D-097]
+    decisions: [D-108, D-097]
 
   - id: pass-enter-after-commit
     question: 候補を Enter で確定したあと、その Enter を外へ渡すか
