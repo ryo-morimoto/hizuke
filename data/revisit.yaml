@@ -1,6 +1,7 @@
 # 見直しの時機と、前提を確かめるための質問（正本）。
 # checkpoints: 決定を見直す時機。decisions の revisit_when・resolve_by から id で引く
 # questions:   前提が人に確かめられていないもの。1〜2 件ずつ答えてもらい、answer と date を書く
+# milestones:  リリースの区切り（Linear の project hizuke の milestone と同じ）。checkpoints はその区切りで通る見直しの時機
 schema: 1
 checkpoints:
   - { id: CP-impl,    when: "実装を始めるとき（今はリポジトリに実装を置かない）", check: "仮の決定（provisional）を、動くもので確かめる" }
@@ -14,6 +15,31 @@ checkpoints:
   - { id: CP-sr,      when: "スクリーンリーダー（NVDA・JAWS・VoiceOver・TalkBack）で確かめたとき", check: "ARIA と読み上げの決定が、実際の読み上げで伝わるか" }
   - { id: CP-users,   when: "利用者の数が一定を超えたとき（目安は人が決める）", check: "破壊的変更の重さが変わったので、まだ変えられる決定を変えるなら今か" }
   - { id: CP-report,  when: "利用者やエージェントの報告で、前提と違う使われ方が分かったとき", check: "その使われ方が一部か、主か" }
+
+milestones:
+  - id: M-draft
+    name: draft release
+    goal: 範囲を絞って、動くものを作る。数値にどんな影響を出せるのかを、解像度を上げて説明する
+    done_when:
+      - 絞った範囲が動く
+      - 影響の説明が、数値の見込みつきで書けている
+    checkpoints: [CP-impl, CP-measure]
+  - id: M-alpha
+    name: alpha release
+    goal: 主要な API が固まっていて、外から貢献しやすい。完成が見えている状態で、その時点の解像度で、数値と技術の利点を絡めて説明する
+    done_when:
+      - 主要な API が固まっている（CP-alpha を通っている）
+      - 外から貢献する手順がそろっている
+      - 数値と技術の利点の説明が書けている
+    checkpoints: [CP-alpha]
+  - id: M-v1
+    name: v1 release
+    goal: 利用者が一定数つき、不具合の報告と主要なユースケースへの対応が終わり、plugin も安定している
+    done_when:
+      - 利用者の数が目安を超えた（CP-users。目安は人が決める）
+      - 報告された不具合と、主要なユースケースに対応した
+      - plugin が安定している
+    checkpoints: [CP-users, CP-report, CP-1.0]
 
 questions:
   - id: Q-01
