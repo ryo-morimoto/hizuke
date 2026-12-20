@@ -74,3 +74,16 @@
 
 分かったこと: 表示の週を日曜始まりにして変えられるようにする（D-090）のは、シェアの多いカレンダーと同じ形。言葉が指す日の決まりは、シェアの多いカレンダーには無いので、hizuke が定義して明示する。確かめるなら実機で試す。
 
+## Temporal が無い環境への備え（2026-12-20）
+
+| 事実 | 確度 | 出典 |
+| -- | -- | -- |
+| ネイティブの Temporal: Firefox 139（2025-05）、Chrome・Edge 144（2026-01）、Safari 27.3（2026-12-14）。Baseline は newly available。TC39 は Stage 4（2026-03） | 確認済み | MDN の browser-compat-data、Safari 27.3 のリリースノート、Igalia |
+| Node は 26 から既定で有効（26 は 2026-10 に LTS）。22・24 には無い | 確認済み（手元で実測） | nodejs.org の v26.0.0 |
+| temporal-polyfill 1.0.9 が事実上の標準。既定（ISO・グレゴリオ暦だけ）は min+gzip で約 19 kB、全部の暦は約 23 kB。和暦・仏暦には全部の暦の版が要る。本体の入口は、ネイティブがあればそれを返す | 確認済み | temporal-polyfill の README |
+| temporal-polyfill の関数版（`temporal-polyfill/fns`）は使った関数だけが入る。PlainDate の読み取り・日を足す・暦を変える・今日の 4 つで約 7.5 kB（手元で実測。関数版は自分の実装を使い、ネイティブを使わない） | 実測 | — |
+| クラス版で「ネイティブがあればそれ」を書くと約 19.4 kB。ネイティブがあっても polyfill のコードは入る | 実測 | — |
+| FullCalendar v7 は temporal-polyfill を必須の peer にし、中は関数版で書く。Schedule-X v3 は利用者に `temporal-polyfill/global` を入れさせる。react-aria・Zag・Ark UI は独自の日付の型を使う | 確認済み（FullCalendar・Schedule-X）・要約のみ（他） | fullcalendar.io/docs/temporal-polyfill、schedule-x.dev |
+| @js-temporal/polyfill は 0.5.1（2025-03）から更新が無く、約 52 kB | 確認済み | npm |
+| Temporal 無しで、Node 24 の Intl だけで、タイムゾーンを指定した今日（`2026-12-20`）と和暦の境（`平成31/4/30`・`令和1/5/1`）が取れる | 実測 | — |
+

@@ -125,7 +125,7 @@ interface DateSuggestion {
 | カレンダー | 描かない。`view: "calendar"` を状態に持ち、描くのは利用者 | react-day-picker 以外も使えるように |
 | IME | `isComposing \|\| keyCode === 229` を Enter のゲートの下に置く。変換中は Enter・Tab・Esc・↑↓ のどれもホストへ渡さない | WebKit bug 311717、Chrome の IME ガイド |
 | ARIA | `role=combobox` `aria-autocomplete=list` `aria-activedescendant`。カレンダー表示中は `aria-haspopup=dialog` にし `aria-controls` を外す。名前・形式のヒント・エラー文の id を受ける | APG |
-| 値の型 | `YYYY-MM-DD` の文字列 | Temporal は Baseline 2026（newly available）。古い環境で polyfill が要る |
+| 値の型 | `YYYY-MM-DD` の文字列。Temporal のオブジェクトは出さない（D-115） | Temporal は Baseline 2026（newly available）で、Node 24 LTS には無い |
 
 ## decision モデルの差し込み口
 
@@ -189,13 +189,18 @@ function refineSuggestion(
 | 同じ形の API | OpenAI Decisions API（predicate / choice / score）、Google Gemini Decisions API。アダプターを差し替えるだけ |
 | 既定のしきい値 | 保守的に置き、利用者が自分のデータで決める |
 
+## 決めた配布の形
+
+| 項目 | 決めたこと |
+| -- | -- |
+| 配布 | ESM だけ（D-114） |
+| ビルド | tsdown、版を固定（D-116） |
+| JSR | 出さない。npm だけ（D-117） |
+
 ## まだ決めていないこと
 
 | 項目 | 選択肢 |
 | -- | -- |
-| ビルド | tsdown（0.x）/ tsup（保守停止）/ tsc だけ |
-| 配布 | ESM only（Node 22.12 以降は `require(esm)` が使える）/ dual |
-| JSR | core だけ併用 / しない |
-| Temporal | 値の型に使う / 文字列のまま |
+| Temporal が無い環境 | core に持ち込まない（ISO の計算は自前・今日と暦の表示は Intl）/ temporal-polyfill を必須の peer にして関数版を使う（FullCalendar v7 の形）/ temporal-polyfill に依存する（ネイティブがあればそちら） |
 | 軸と API の名前 | 実装するときに決める（D-109）。候補は `menuTrigger`（React Aria の語彙）など。長くても明示的な名前にする |
 | AI 向けの同梱 | 同梱する。最初の版ではせず、alpha の後に入れる（D-110） |

@@ -771,4 +771,45 @@ decisions:
       - {"kind": "事実", "text": "WebMCP の登録はページ単位で、ライブラリ用の口は無い（2026-12-18 版の仕様）"}
       - {"kind": "事実", "text": "WebMCP は標準ではなく、API がまだ変わっている"}
     revisit_when: ["CP-std: WebMCP の API が変わったとき・標準化の道に乗ったとき", "CP-impl: 実装を始めたとき（そのときの API を読み直す）"]
+  - id: D-114
+    scope: project
+    area: distribution
+    status: decided
+    date: 2026-12-20
+    decision: 配布は ESM だけにする。CommonJS の版は作らない
+    rationale: 今の LTS の Node（22.24・24・26）はどれも既定で require(esm) が使え、CommonJS からも読める（手元で実測）。両方を出すと、同じ部品が 2 つ読み込まれる不具合（dual package hazard）が起きうる
+    assumes:
+      - {"kind": "事実", "text": "サポートする Node は、どれも既定で require(esm) が使える"}
+    revisit_when: ["CP-alpha: CommonJS の環境で読めないという報告があったとき"]
+  - id: D-115
+    scope: project
+    area: api-shape
+    status: decided
+    date: 2026-12-20
+    decision: 公開 API の日付の値は、`YYYY-MM-DD`（ISO 8601 の暦日）の文字列にする。Temporal のオブジェクトは公開 API に出さない
+    rationale: JSON・フォームの値・WebMCP の入力（D-113）とそのまま揃う。Temporal は 2026-12 に Baseline の newly available になったばかりで、Node 24 LTS には無い。文字列なら、中で何を使っても公開 API は変わらない
+    assumes:
+      - {"kind": "事実", "text": "Temporal が無い環境（Node 24 LTS・Safari 27.3 より前）がまだ残る"}
+    revisit_when: ["CP-1.0: 1.0 を出すとき（Temporal のオブジェクトも受けるかを見直す）"]
+  - id: D-116
+    scope: project
+    area: build
+    status: decided
+    date: 2026-12-20
+    decision: ビルドは tsdown にし、版を固定する
+    rationale: tsup は 9.0.0（2026-10）の README でも「積極的には保守しない。tsdown を使って」と書いている。tsdown は 0.x だが開発のときだけ使う道具で、使う人には影響しない
+    assumes:
+      - {"kind": "事実", "text": "tsdown は rolldown の上で動き、保守されている（0.23.11、2026-12-19）"}
+    revisit_when: ["CP-impl: 実装を始めたとき", "CP-std: tsdown の保守が止まったとき"]
+  - id: D-117
+    scope: project
+    area: distribution
+    status: decided
+    date: 2026-12-20
+    decision: JSR には出さない。公開は npm だけにする
+    rationale: Deno も Bun も npm のパッケージを読める。Deno は 2026-10 に Cloudflare に合流すると発表し、Deno 主導のランタイムの開発は 1 年後に終わる（JSR は続く）。公開の経路を 1 つに保つ
+    assumes:
+      - {"kind": "事実", "text": "Deno の開発は Cloudflare への合流で縮む（deno.com/blog/cloudflare、2026-10-09）"}
+      - {"kind": "事実", "text": "Deno と Bun は npm のパッケージを読める"}
+    revisit_when: ["CP-report: JSR で出してほしいという要望が来たとき"]
 
