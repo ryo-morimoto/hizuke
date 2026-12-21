@@ -7,16 +7,20 @@
 | -- | -- |
 | `corpus/main.tsv` | 35 件。列は `id input base expected note`。`base` が空なら今日（2026-12-17）が基準。任意で `locale` 列（既定 `ja-JP`）やほかの列を足せる |
 | `corpus/extra.tsv` | 後から独立に足した 12 件（元号・時刻・存在しない日など） |
-| `run_hizuke.mjs` | `hizuke` を全件に通し、生出力を `artifacts/bench/raw/<main\|extra>/hizuke.json` に書いて判定・集計・回帰テストを走らせる |
-| `results/main.tsv` `results/extra.tsv` | 判定（`OK` / `MIS` / `NULL` / `MULTI`）・返した日付・マッチした文字列。corpus の追加列も写す |
-| `results/matrix.md` | 判定表と件数表（確定結果） |
-| `results/metrics.md` | 指標の集計結果（確定結果） |
+| `corpus/draft.tsv` | D-123 で広げた 324 件。仕様の「読める入力」12 種類を各 20 件、罠 156 件、読まない入力 16 件。列に `today`・`category`・`supported` を足す。`build_draft_corpus.py` で作り直せる |
+| `run_hizuke.mjs` | `hizuke` を `main`・`extra`・`draft` の全件に通し、生出力を `artifacts/bench/raw/<set>/hizuke.json` に書いて判定・集計・回帰テストを走らせる |
+| `results/main.tsv` `results/extra.tsv` `results/draft.tsv` | 判定（`OK` / `MIS` / `NULL` / `MULTI`）・返した日付・マッチした文字列。corpus の追加列も写す |
+| `results/matrix.md` | 既存 47 件の判定表と件数表（確定結果） |
+| `results/metrics.md` | 指標の集計結果（確定結果）。47 件・拡張 corpus・セット別・カテゴリ別 |
+| `results/impact.md` | draft の影響の説明（数値・前提・限界・比較対象・推計式） |
 | `results/provenance.json` | 確定結果を出したときの commit・環境・入力と出力の sha256 |
-| `results/raw/<main\|extra>/*.json` | `hizuke` 以外の比較ライブラリの確定済み生出力（再計測は `artifacts/bench/raw/` に書く） |
+| `results/raw/<main\|extra\|draft>/*.json` | `hizuke` 以外の比較ライブラリの確定済み生出力（再計測は `artifacts/bench/raw/` に書く） |
 | `metrics.md` | draft で出す数値の定義と実測の範囲（D-123） |
-| `runners/` | ライブラリごとの実行スクリプトと判定（`judge.py`）・集計（`metrics.py`） |
-| `runners/test_metrics.py` | `metrics.py` と `judge.py` の回帰テスト |
+| `runners/` | ライブラリごとの実行スクリプトと判定（`judge.py`）・集計（`metrics.py`）。`build_draft_corpus.py` は拡張 corpus の生成器 |
+| `runners/test_metrics.py` | `metrics.py` と `judge.py` の回帰テスト（47 件と拡張 corpus） |
 | `artifacts/bench/` | 削除可能。`hizuke` の生出力と全量の matrix・metrics・summary を置く |
+
+draft の影響の説明は [`results/impact.md`](results/impact.md) にある。
 
 ## `expected` の値
 
@@ -29,7 +33,7 @@
 
 ## 走らせ方
 
-`hizuke` の列と集計を出し直す（生出力は `artifacts/bench/`、確定結果は `bench/results/`）。
+`hizuke` の列と集計を出し直す（生出力は `artifacts/bench/`、確定結果は `bench/results/`）。`main`・`extra`・`draft` を走らせ、既存 47 件と拡張 corpus の数値を出す。
 
 ```sh
 pnpm bench

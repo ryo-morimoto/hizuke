@@ -1,0 +1,649 @@
+lib	id	input	base	expected	class	flag	kind	dates	matched	note	today	category	supported
+hizuke	1001	2026-12-25	2026-12-17	2026-12-25	OK		single	2026-12-25	2026-12-25		2026-12-17	年月日	yes
+hizuke	1002	2027/1/12	2026-12-20	2027-01-12	OK		single	2027-01-12	2027/1/12		2026-12-20	年月日	yes
+hizuke	1003	2024年2月29日	2026-01-31	2024-02-29	OK		single	2024-02-29	2024年2月29日		2026-01-31	年月日	yes
+hizuke	1004	20260831	2026-12-31	2026-08-31	OK		single	2026-08-31	20260831		2026-12-31	年月日	yes
+hizuke	1005	２０２８／１２／３１	2027-02-28	2028-12-31	OK		single	2028-12-31	２０２８／１２／３１		2027-02-28	年月日	yes
+hizuke	1006	2025-04-01	2024-02-29	2025-04-01	OK		single	2025-04-01	2025-04-01		2024-02-29	年月日	yes
+hizuke	1007	2027/2/28	2028-02-29	2027-02-28	OK		single	2027-02-28	2027/2/28		2028-02-29	年月日	yes
+hizuke	1008	2029年3月15日	2026-06-30	2029-03-15	OK		single	2029-03-15	2029年3月15日		2026-06-30	年月日	yes
+hizuke	1009	20260101	2025-12-29	2026-01-01	OK		single	2026-01-01	20260101		2025-12-29	年月日	yes
+hizuke	1010	２０２８／０７／０４	2027-12-31	2028-07-04	OK		single	2028-07-04	２０２８／０７／０４		2027-12-31	年月日	yes
+hizuke	1011	2025-10-31	2028-01-01	2025-10-31	OK		single	2025-10-31	2025-10-31		2028-01-01	年月日	yes
+hizuke	1012	2027/6/30	2026-03-01	2027-06-30	OK		single	2027-06-30	2027/6/30		2026-03-01	年月日	yes
+hizuke	1013	2024年12月31日	2026-11-30	2024-12-31	OK		single	2024-12-31	2024年12月31日		2026-11-30	年月日	yes
+hizuke	1014	20260505	2027-03-31	2026-05-05	OK		single	2026-05-05	20260505		2027-03-31	年月日	yes
+hizuke	1015	２０２８／０２／２９	2024-03-01	2028-02-29	OK		single	2028-02-29	２０２８／０２／２９		2024-03-01	年月日	yes
+hizuke	1016	2027-11-01	2029-01-01	2027-11-01	OK		single	2027-11-01	2027-11-01		2029-01-01	年月日	yes
+hizuke	1017	2025/2/28	2026-12-17	2025-02-28	OK		single	2025-02-28	2025/2/28		2026-12-17	年月日	yes
+hizuke	1018	2026年9月23日	2026-12-20	2026-09-23	OK		single	2026-09-23	2026年9月23日		2026-12-20	年月日	yes
+hizuke	1019	20291231	2026-01-31	2029-12-31	OK		single	2029-12-31	20291231		2026-01-31	年月日	yes
+hizuke	1020	２０２７／０８／０８	2026-12-31	2027-08-08	OK		single	2027-08-08	２０２７／０８／０８		2026-12-31	年月日	yes
+hizuke	1021	1/12	2026-12-17	2027-01-12	OK		single	2027-01-12	1/12	+他1候補	2026-12-17	年を省いた月日	yes
+hizuke	1022	12月25日	2026-12-20	2026-12-25	OK		single	2026-12-25	12月25日		2026-12-20	年を省いた月日	yes
+hizuke	1023	3/3	2026-01-31	2026-03-03	OK		single	2026-03-03	3/3		2026-01-31	年を省いた月日	yes
+hizuke	1024	6月30日	2026-12-31	2027-06-30	OK		single	2027-06-30	6月30日	+他1候補	2026-12-31	年を省いた月日	yes
+hizuke	1025	12/31	2027-02-28	2027-12-31	OK		single	2027-12-31	12/31		2027-02-28	年を省いた月日	yes
+hizuke	1026	1月1日	2024-02-29	2025-01-01	OK		single	2025-01-01	1月1日	+他1候補	2024-02-29	年を省いた月日	yes
+hizuke	1027	4/1	2028-02-29	2028-04-01	OK		single	2028-04-01	4/1		2028-02-29	年を省いた月日	yes
+hizuke	1028	2月28日	2026-06-30	2027-02-28	OK		single	2027-02-28	2月28日	+他1候補	2026-06-30	年を省いた月日	yes
+hizuke	1029	5/5	2025-12-29	2026-05-05	OK		single	2026-05-05	5/5	+他1候補	2025-12-29	年を省いた月日	yes
+hizuke	1030	8月15日	2027-12-31	2028-08-15	OK		single	2028-08-15	8月15日	+他1候補	2027-12-31	年を省いた月日	yes
+hizuke	1031	9/23	2028-01-01	2028-09-23	OK		single	2028-09-23	9/23		2028-01-01	年を省いた月日	yes
+hizuke	1032	10月10日	2026-03-01	2026-10-10	OK		single	2026-10-10	10月10日		2026-03-01	年を省いた月日	yes
+hizuke	1033	11/3	2026-11-30	2027-11-03	OK		single	2027-11-03	11/3	+他1候補	2026-11-30	年を省いた月日	yes
+hizuke	1034	7月7日	2027-03-31	2027-07-07	OK		single	2027-07-07	7月7日		2027-03-31	年を省いた月日	yes
+hizuke	1035	1/15	2024-03-01	2025-01-15	OK		single	2025-01-15	1/15	+他1候補	2024-03-01	年を省いた月日	yes
+hizuke	1036	12月1日	2029-01-01	2029-12-01	OK		single	2029-12-01	12月1日		2029-01-01	年を省いた月日	yes
+hizuke	1037	2/14	2026-12-17	2027-02-14	OK		single	2027-02-14	2/14	+他1候補	2026-12-17	年を省いた月日	yes
+hizuke	1038	3月21日	2026-12-20	2027-03-21	OK		single	2027-03-21	3月21日	+他1候補	2026-12-20	年を省いた月日	yes
+hizuke	1039	6/1	2026-01-31	2026-06-01	OK		single	2026-06-01	6/1		2026-01-31	年を省いた月日	yes
+hizuke	1040	9月1日	2026-12-31	2027-09-01	OK		single	2027-09-01	9月1日	+他1候補	2026-12-31	年を省いた月日	yes
+hizuke	1041	1	2026-12-17	AMBIGUOUS	MULTI		multi	2027-01-01 | 2026-12-18		exact/exact	2026-12-17	数字だけ	yes
+hizuke	1042	2	2026-12-20	AMBIGUOUS	MULTI		multi	2027-01-02 | 2026-12-22		exact/exact	2026-12-20	数字だけ	yes
+hizuke	1043	3	2025-12-29	AMBIGUOUS	MULTI		multi	2026-01-03 | 2026-01-01		exact/exact	2025-12-29	数字だけ	yes
+hizuke	1044	4	2025-12-29	AMBIGUOUS	MULTI		multi	2026-01-04 | 2026-01-02		exact/exact	2025-12-29	数字だけ	yes
+hizuke	1045	5	2025-12-29	AMBIGUOUS	MULTI		multi	2026-01-05 | 2026-01-03		exact/exact	2025-12-29	数字だけ	yes
+hizuke	1046	6	2025-12-29	AMBIGUOUS	MULTI		multi	2026-01-06 | 2026-01-04		exact/exact	2025-12-29	数字だけ	yes
+hizuke	1047	7	2025-12-29	AMBIGUOUS	MULTI		multi	2026-01-07 | 2026-01-05		exact/exact	2025-12-29	数字だけ	yes
+hizuke	1048	8	2025-12-29	AMBIGUOUS	MULTI		multi	2026-01-08 | 2026-01-06		exact/exact	2025-12-29	数字だけ	yes
+hizuke	1049	9	2025-12-29	AMBIGUOUS	MULTI		multi	2026-01-09 | 2026-01-07		exact/exact	2025-12-29	数字だけ	yes
+hizuke	1050	10	2028-01-01	AMBIGUOUS	MULTI		multi	2028-01-10 | 2028-01-11		exact/exact	2028-01-01	数字だけ	yes
+hizuke	1051	11	2028-01-01	AMBIGUOUS	MULTI		multi	2028-01-11 | 2028-01-12		exact/exact	2028-01-01	数字だけ	yes
+hizuke	1052	12	2026-03-01	AMBIGUOUS	MULTI		multi	2026-03-12 | 2026-03-13		exact/exact	2026-03-01	数字だけ	yes
+hizuke	1053	13	2024-03-01	AMBIGUOUS	MULTI		multi	2024-03-13 | 2024-03-14		exact/exact	2024-03-01	数字だけ	yes
+hizuke	1054	14	2024-03-01	AMBIGUOUS	MULTI		multi	2024-03-14 | 2024-03-15		exact/exact	2024-03-01	数字だけ	yes
+hizuke	1055	15	2024-03-01	AMBIGUOUS	MULTI		multi	2024-03-15 | 2024-03-16		exact/exact	2024-03-01	数字だけ	yes
+hizuke	1056	16	2029-01-01	AMBIGUOUS	MULTI		multi	2029-01-16 | 2029-01-17		exact/exact	2029-01-01	数字だけ	yes
+hizuke	1057	17	2026-12-17	AMBIGUOUS	MULTI		multi	2026-12-17 | 2027-01-03		exact/exact	2026-12-17	数字だけ	yes
+hizuke	1058	18	2026-12-20	AMBIGUOUS	MULTI		multi	2027-01-18 | 2027-01-07		exact/exact	2026-12-20	数字だけ	yes
+hizuke	1059	19	2025-12-29	AMBIGUOUS	MULTI		multi	2026-01-19 | 2026-01-17		exact/exact	2025-12-29	数字だけ	yes
+hizuke	1060	20	2025-12-29	AMBIGUOUS	MULTI		multi	2026-01-20 | 2026-01-18		exact/exact	2025-12-29	数字だけ	yes
+hizuke	1061	1日	2026-12-17	2027-01-01	OK		single	2027-01-01	1日		2026-12-17	日だけ	yes
+hizuke	1062	2日に	2026-12-20	2027-01-02	OK		single	2027-01-02	2日に		2026-12-20	日だけ	yes
+hizuke	1063	3日	2026-01-31	2026-02-03	OK		single	2026-02-03	3日		2026-01-31	日だけ	yes
+hizuke	1064	4日に	2026-12-31	2027-01-04	OK		single	2027-01-04	4日に		2026-12-31	日だけ	yes
+hizuke	1065	5日	2027-02-28	2027-03-05	OK		single	2027-03-05	5日		2027-02-28	日だけ	yes
+hizuke	1066	6日に	2024-02-29	2024-03-06	OK		single	2024-03-06	6日に		2024-02-29	日だけ	yes
+hizuke	1067	7日	2028-02-29	2028-03-07	OK		single	2028-03-07	7日		2028-02-29	日だけ	yes
+hizuke	1068	8日に	2026-06-30	2026-07-08	OK		single	2026-07-08	8日に		2026-06-30	日だけ	yes
+hizuke	1069	9日	2025-12-29	2026-01-09	OK		single	2026-01-09	9日		2025-12-29	日だけ	yes
+hizuke	1070	10日に	2027-12-31	2028-01-10	OK		single	2028-01-10	10日に		2027-12-31	日だけ	yes
+hizuke	1071	12日	2028-01-01	2028-01-12	OK		single	2028-01-12	12日		2028-01-01	日だけ	yes
+hizuke	1072	13日に	2026-03-01	2026-03-13	OK		single	2026-03-13	13日に		2026-03-01	日だけ	yes
+hizuke	1073	14日	2026-11-30	2026-12-14	OK		single	2026-12-14	14日		2026-11-30	日だけ	yes
+hizuke	1074	15日に	2027-03-31	2027-04-15	OK		single	2027-04-15	15日に		2027-03-31	日だけ	yes
+hizuke	1075	16日	2024-03-01	2024-03-16	OK		single	2024-03-16	16日		2024-03-01	日だけ	yes
+hizuke	1076	18日に	2029-01-01	2029-01-18	OK		single	2029-01-18	18日に		2029-01-01	日だけ	yes
+hizuke	1077	20日	2026-12-17	2026-12-20	OK		single	2026-12-20	20日		2026-12-17	日だけ	yes
+hizuke	1078	22日に	2026-12-20	2026-12-22	OK		single	2026-12-22	22日に		2026-12-20	日だけ	yes
+hizuke	1079	25日	2026-01-31	2026-02-25	OK		single	2026-02-25	25日		2026-01-31	日だけ	yes
+hizuke	1080	28日に	2026-12-31	2027-01-28	OK		single	2027-01-28	28日に		2026-12-31	日だけ	yes
+hizuke	1081	今日	2026-12-17	2026-12-17	OK		single	2026-12-17	今日		2026-12-17	日の言い方	yes
+hizuke	1082	明日	2026-12-31	2027-01-01	OK		single	2027-01-01	明日		2026-12-31	日の言い方	yes
+hizuke	1083	あした	2028-02-29	2028-03-01	OK		single	2028-03-01	あした		2028-02-29	日の言い方	yes
+hizuke	1084	明後日	2027-12-31	2028-01-02	OK		single	2028-01-02	明後日		2027-12-31	日の言い方	yes
+hizuke	1085	昨日	2026-11-30	2026-11-29	OK		single	2026-11-29	昨日		2026-11-30	日の言い方	yes
+hizuke	1086	一昨日	2029-01-01	2028-12-30	OK		single	2028-12-30	一昨日		2029-01-01	日の言い方	yes
+hizuke	1087	今日	2026-01-31	2026-01-31	OK		single	2026-01-31	今日		2026-01-31	日の言い方	yes
+hizuke	1088	明日	2024-02-29	2024-03-01	OK		single	2024-03-01	明日		2024-02-29	日の言い方	yes
+hizuke	1089	あした	2025-12-29	2025-12-30	OK		single	2025-12-30	あした		2025-12-29	日の言い方	yes
+hizuke	1090	明後日	2026-03-01	2026-03-03	OK		single	2026-03-03	明後日		2026-03-01	日の言い方	yes
+hizuke	1091	昨日	2024-03-01	2024-02-29	OK		single	2024-02-29	昨日		2024-03-01	日の言い方	yes
+hizuke	1092	一昨日	2026-12-20	2026-12-18	OK		single	2026-12-18	一昨日		2026-12-20	日の言い方	yes
+hizuke	1093	今日	2027-02-28	2027-02-28	OK		single	2027-02-28	今日		2027-02-28	日の言い方	yes
+hizuke	1094	明日	2026-06-30	2026-07-01	OK		single	2026-07-01	明日		2026-06-30	日の言い方	yes
+hizuke	1095	あした	2028-01-01	2028-01-02	OK		single	2028-01-02	あした		2028-01-01	日の言い方	yes
+hizuke	1096	明後日	2027-03-31	2027-04-02	OK		single	2027-04-02	明後日		2027-03-31	日の言い方	yes
+hizuke	1097	昨日	2026-12-17	2026-12-16	OK		single	2026-12-16	昨日		2026-12-17	日の言い方	yes
+hizuke	1098	一昨日	2026-12-31	2026-12-29	OK		single	2026-12-29	一昨日		2026-12-31	日の言い方	yes
+hizuke	1099	今日	2028-02-29	2028-02-29	OK		single	2028-02-29	今日		2028-02-29	日の言い方	yes
+hizuke	1100	明日	2027-12-31	2028-01-01	OK		single	2028-01-01	明日		2027-12-31	日の言い方	yes
+hizuke	1101	3日後	2026-12-17	2026-12-20	OK		single	2026-12-20	3日後		2026-12-17	差分	yes
+hizuke	1102	三日後	2024-02-29	2024-03-03	OK		single	2024-03-03	三日後		2024-02-29	差分	yes
+hizuke	1103	4日遅れ	2028-01-01	2028-01-05	OK		single	2028-01-05	4日遅れ		2028-01-01	差分	yes
+hizuke	1104	5日早め	2029-01-01	2028-12-27	OK		single	2028-12-27	5日早め		2029-01-01	差分	yes
+hizuke	1105	2週間前	2027-02-28	2027-02-14	OK		single	2027-02-14	2週間前		2027-02-28	差分	yes
+hizuke	1106	2週間後	2027-12-31	2028-01-14	OK		single	2028-01-14	2週間後		2027-12-31	差分	yes
+hizuke	1107	1か月後	2024-03-01	2024-04-01	OK		single	2024-04-01	1か月後		2024-03-01	差分	yes
+hizuke	1108	2か月後	2026-12-31	2027-02-28	OK		single	2027-02-28	2か月後		2026-12-31	差分	yes
+hizuke	1109	1か月前	2025-12-29	2025-11-29	OK		single	2025-11-29	1か月前		2025-12-29	差分	yes
+hizuke	1110	1年後	2027-03-31	2028-03-31	OK		single	2028-03-31	1年後		2027-03-31	差分	yes
+hizuke	1111	一年後	2026-01-31	2027-01-31	OK		single	2027-01-31	一年後		2026-01-31	差分	yes
+hizuke	1112	2年前	2026-06-30	2024-06-30	OK		single	2024-06-30	2年前		2026-06-30	差分	yes
+hizuke	1113	3ヶ月後	2026-11-30	2027-02-28	OK		single	2027-02-28	3ヶ月後		2026-11-30	差分	yes
+hizuke	1114	1カ月後	2026-12-20	2027-01-20	OK		single	2027-01-20	1カ月後		2026-12-20	差分	yes
+hizuke	1115	10日後	2028-02-29	2028-03-10	OK		single	2028-03-10	10日後		2028-02-29	差分	yes
+hizuke	1116	十日前	2026-03-01	2026-02-19	OK		single	2026-02-19	十日前		2026-03-01	差分	yes
+hizuke	1117	3日後	2026-12-17	2026-12-20	OK		single	2026-12-20	3日後		2026-12-17	差分	yes
+hizuke	1118	三日後	2024-02-29	2024-03-03	OK		single	2024-03-03	三日後		2024-02-29	差分	yes
+hizuke	1119	4日遅れ	2028-01-01	2028-01-05	OK		single	2028-01-05	4日遅れ		2028-01-01	差分	yes
+hizuke	1120	5日早め	2029-01-01	2028-12-27	OK		single	2028-12-27	5日早め		2029-01-01	差分	yes
+hizuke	1121	来週	2026-12-17	AMBIGUOUS	MULTI		multi	2026-12-21 | 2026-12-24		exact/exact	2026-12-17	週	yes
+hizuke	1122	再来週	2026-12-20	AMBIGUOUS	MULTI		multi	2026-12-28 | 2027-01-03		exact/exact	2026-12-20	週	yes
+hizuke	1123	来週	2026-01-31	AMBIGUOUS	MULTI		multi	2026-02-02 | 2026-02-07		exact/exact	2026-01-31	週	yes
+hizuke	1124	再来週	2026-12-31	AMBIGUOUS	MULTI		multi	2027-01-11 | 2027-01-14		exact/exact	2026-12-31	週	yes
+hizuke	1125	来週	2027-02-28	AMBIGUOUS	MULTI		multi	2027-03-01 | 2027-03-07		exact/exact	2027-02-28	週	yes
+hizuke	1126	再来週	2024-02-29	AMBIGUOUS	MULTI		multi	2024-03-11 | 2024-03-14		exact/exact	2024-02-29	週	yes
+hizuke	1127	来週	2028-02-29	AMBIGUOUS	MULTI		multi	2028-03-06 | 2028-03-07		exact/exact	2028-02-29	週	yes
+hizuke	1128	再来週	2026-06-30	AMBIGUOUS	MULTI		multi	2026-07-13 | 2026-07-14		exact/exact	2026-06-30	週	yes
+hizuke	1129	来週	2027-12-31	AMBIGUOUS	MULTI		multi	2028-01-03 | 2028-01-07		exact/exact	2027-12-31	週	yes
+hizuke	1130	再来週	2028-01-01	AMBIGUOUS	MULTI		multi	2028-01-10 | 2028-01-15		exact/exact	2028-01-01	週	yes
+hizuke	1131	来週	2026-03-01	AMBIGUOUS	MULTI		multi	2026-03-02 | 2026-03-08		exact/exact	2026-03-01	週	yes
+hizuke	1132	再来週	2027-03-31	AMBIGUOUS	MULTI		multi	2027-04-12 | 2027-04-14		exact/exact	2027-03-31	週	yes
+hizuke	1133	来週	2024-03-01	AMBIGUOUS	MULTI		multi	2024-03-04 | 2024-03-08		exact/exact	2024-03-01	週	yes
+hizuke	1134	再来週	2026-12-17	AMBIGUOUS	MULTI		multi	2026-12-28 | 2026-12-31		exact/exact	2026-12-17	週	yes
+hizuke	1135	来週	2026-12-20	AMBIGUOUS	MULTI		multi	2026-12-21 | 2026-12-27		exact/exact	2026-12-20	週	yes
+hizuke	1136	再来週	2026-01-31	AMBIGUOUS	MULTI		multi	2026-02-09 | 2026-02-14		exact/exact	2026-01-31	週	yes
+hizuke	1137	来週	2026-12-31	AMBIGUOUS	MULTI		multi	2027-01-04 | 2027-01-07		exact/exact	2026-12-31	週	yes
+hizuke	1138	再来週	2027-02-28	AMBIGUOUS	MULTI		multi	2027-03-08 | 2027-03-14		exact/exact	2027-02-28	週	yes
+hizuke	1139	来週	2024-02-29	AMBIGUOUS	MULTI		multi	2024-03-04 | 2024-03-07		exact/exact	2024-02-29	週	yes
+hizuke	1140	再来週	2028-02-29	AMBIGUOUS	MULTI		multi	2028-03-13 | 2028-03-14		exact/exact	2028-02-29	週	yes
+hizuke	1141	金曜	2026-12-17	2026-12-18	OK		single	2026-12-18	金曜		2026-12-17	曜日	yes
+hizuke	1142	来週の水曜	2026-12-20	2026-12-23	OK		single	2026-12-23	来週の水曜		2026-12-20	曜日	yes
+hizuke	1143	今週日曜	2026-01-31	2026-02-01	OK		single	2026-02-01	今週日曜		2026-01-31	曜日	yes
+hizuke	1144	金曜	2026-12-31	2027-01-01	OK		single	2027-01-01	金曜		2026-12-31	曜日	yes
+hizuke	1145	来週の火曜	2027-02-28	2027-03-02	OK		single	2027-03-02	来週の火曜		2027-02-28	曜日	yes
+hizuke	1146	今週火曜	2024-02-29	2024-02-27	OK		single	2024-02-27	今週火曜		2024-02-29	曜日	yes
+hizuke	1147	水曜	2028-02-29	2028-03-01	OK		single	2028-03-01	水曜		2028-02-29	曜日	yes
+hizuke	1148	来週の月曜	2026-06-30	2026-07-06	OK		single	2026-07-06	来週の月曜		2026-06-30	曜日	yes
+hizuke	1149	今週木曜	2025-12-29	2026-01-01	OK		single	2026-01-01	今週木曜		2025-12-29	曜日	yes
+hizuke	1150	土曜	2027-12-31	2028-01-01	OK		single	2028-01-01	土曜		2027-12-31	曜日	yes
+hizuke	1151	来週の日曜	2028-01-01	2028-01-09	OK		single	2028-01-09	来週の日曜		2028-01-01	曜日	yes
+hizuke	1152	今週土曜	2026-03-01	2026-02-28	OK		single	2026-02-28	今週土曜		2026-03-01	曜日	yes
+hizuke	1153	火曜	2026-11-30	2026-12-01	OK		single	2026-12-01	火曜		2026-11-30	曜日	yes
+hizuke	1154	来週の土曜	2027-03-31	2027-04-10	OK		single	2027-04-10	来週の土曜		2027-03-31	曜日	yes
+hizuke	1155	今週月曜	2024-03-01	2024-02-26	OK		single	2024-02-26	今週月曜		2024-03-01	曜日	yes
+hizuke	1156	火曜	2029-01-01	2029-01-02	OK		single	2029-01-02	火曜		2029-01-01	曜日	yes
+hizuke	1157	来週の金曜	2026-12-17	2026-12-25	OK		single	2026-12-25	来週の金曜		2026-12-17	曜日	yes
+hizuke	1158	今週水曜	2026-12-20	2026-12-16	OK		single	2026-12-16	今週水曜		2026-12-20	曜日	yes
+hizuke	1159	日曜	2026-01-31	2026-02-01	OK		single	2026-02-01	日曜		2026-01-31	曜日	yes
+hizuke	1160	来週の木曜	2026-12-31	2027-01-07	OK		single	2027-01-07	来週の木曜		2026-12-31	曜日	yes
+hizuke	1161	次の木曜	2026-12-31	AMBIGUOUS	MULTI		multi	2027-01-07 | 2026-12-31		exact/exact	2026-12-31	次の曜日	yes
+hizuke	1162	次の土曜	2024-02-29	AMBIGUOUS	MULTI		multi	2024-03-09 | 2024-03-02		exact/exact	2024-02-29	次の曜日	yes
+hizuke	1163	次の日曜	2028-02-29	AMBIGUOUS	MULTI		multi	2028-03-12 | 2028-03-05		exact/exact	2028-02-29	次の曜日	yes
+hizuke	1164	次の火曜	2025-12-29	AMBIGUOUS	MULTI		multi	2026-01-06 | 2025-12-30		exact/exact	2025-12-29	次の曜日	yes
+hizuke	1165	次の土曜	2026-11-30	AMBIGUOUS	MULTI		multi	2026-12-12 | 2026-12-05		exact/exact	2026-11-30	次の曜日	yes
+hizuke	1166	次の日曜	2027-03-31	AMBIGUOUS	MULTI		multi	2027-04-11 | 2027-04-04		exact/exact	2027-03-31	次の曜日	yes
+hizuke	1167	次の火曜	2029-01-01	AMBIGUOUS	MULTI		multi	2029-01-09 | 2029-01-02		exact/exact	2029-01-01	次の曜日	yes
+hizuke	1168	次の木曜	2026-12-17	AMBIGUOUS	MULTI		multi	2026-12-24 | 2026-12-17		exact/exact	2026-12-17	次の曜日	yes
+hizuke	1169	次の土曜	2026-01-31	AMBIGUOUS	MULTI		multi	2026-02-07 | 2026-01-31		exact/exact	2026-01-31	次の曜日	yes
+hizuke	1170	次の日曜	2026-12-31	AMBIGUOUS	MULTI		multi	2027-01-10 | 2027-01-03		exact/exact	2026-12-31	次の曜日	yes
+hizuke	1171	次の水曜	2028-02-29	AMBIGUOUS	MULTI		multi	2028-03-08 | 2028-03-01		exact/exact	2028-02-29	次の曜日	yes
+hizuke	1172	次の木曜	2026-06-30	AMBIGUOUS	MULTI		multi	2026-07-09 | 2026-07-02		exact/exact	2026-06-30	次の曜日	yes
+hizuke	1173	次の金曜	2025-12-29	AMBIGUOUS	MULTI		multi	2026-01-09 | 2026-01-02		exact/exact	2025-12-29	次の曜日	yes
+hizuke	1174	次の土曜	2027-12-31	AMBIGUOUS	MULTI		multi	2028-01-08 | 2028-01-01		exact/exact	2027-12-31	次の曜日	yes
+hizuke	1175	次の日曜	2028-01-01	AMBIGUOUS	MULTI		multi	2028-01-09 | 2028-01-02		exact/exact	2028-01-01	次の曜日	yes
+hizuke	1176	次の火曜	2026-11-30	AMBIGUOUS	MULTI		multi	2026-12-08 | 2026-12-01		exact/exact	2026-11-30	次の曜日	yes
+hizuke	1177	次の水曜	2027-03-31	AMBIGUOUS	MULTI		multi	2027-04-07 | 2027-03-31		exact/exact	2027-03-31	次の曜日	yes
+hizuke	1178	次の金曜	2029-01-01	AMBIGUOUS	MULTI		multi	2029-01-12 | 2029-01-05		exact/exact	2029-01-01	次の曜日	yes
+hizuke	1179	次の日曜	2026-12-17	AMBIGUOUS	MULTI		multi	2026-12-27 | 2026-12-20		exact/exact	2026-12-17	次の曜日	yes
+hizuke	1180	次の金曜	2024-02-29	AMBIGUOUS	MULTI		multi	2024-03-08 | 2024-03-01		exact/exact	2024-02-29	次の曜日	yes
+hizuke	1181	週末	2026-12-17	AMBIGUOUS	MULTI		multi	2026-12-19 | 2026-12-20		exact/exact	2026-12-17	週末	yes
+hizuke	1182	今週末	2026-12-20	AMBIGUOUS	MULTI		multi	2026-12-19 | 2026-12-20		exact/exact	2026-12-20	週末	yes
+hizuke	1183	週末	2026-01-31	AMBIGUOUS	MULTI		multi	2026-01-31 | 2026-02-01		exact/exact	2026-01-31	週末	yes
+hizuke	1184	今週末	2026-12-31	AMBIGUOUS	MULTI		multi	2027-01-02 | 2027-01-03		exact/exact	2026-12-31	週末	yes
+hizuke	1185	週末	2027-02-28	AMBIGUOUS	MULTI		multi	2027-02-27 | 2027-02-28		exact/exact	2027-02-28	週末	yes
+hizuke	1186	今週末	2024-02-29	AMBIGUOUS	MULTI		multi	2024-03-02 | 2024-03-03		exact/exact	2024-02-29	週末	yes
+hizuke	1187	週末	2028-02-29	AMBIGUOUS	MULTI		multi	2028-03-04 | 2028-03-05		exact/exact	2028-02-29	週末	yes
+hizuke	1188	今週末	2026-06-30	AMBIGUOUS	MULTI		multi	2026-07-04 | 2026-07-05		exact/exact	2026-06-30	週末	yes
+hizuke	1189	週末	2025-12-29	AMBIGUOUS	MULTI		multi	2026-01-03 | 2026-01-04		exact/exact	2025-12-29	週末	yes
+hizuke	1190	今週末	2027-12-31	AMBIGUOUS	MULTI		multi	2028-01-01 | 2028-01-02		exact/exact	2027-12-31	週末	yes
+hizuke	1191	週末	2028-01-01	AMBIGUOUS	MULTI		multi	2028-01-01 | 2028-01-02		exact/exact	2028-01-01	週末	yes
+hizuke	1192	今週末	2026-03-01	AMBIGUOUS	MULTI		multi	2026-02-28 | 2026-03-01		exact/exact	2026-03-01	週末	yes
+hizuke	1193	週末	2026-11-30	AMBIGUOUS	MULTI		multi	2026-12-05 | 2026-12-06		exact/exact	2026-11-30	週末	yes
+hizuke	1194	今週末	2027-03-31	AMBIGUOUS	MULTI		multi	2027-04-03 | 2027-04-04		exact/exact	2027-03-31	週末	yes
+hizuke	1195	週末	2024-03-01	AMBIGUOUS	MULTI		multi	2024-03-02 | 2024-03-03		exact/exact	2024-03-01	週末	yes
+hizuke	1196	今週末	2029-01-01	AMBIGUOUS	MULTI		multi	2029-01-06 | 2029-01-07		exact/exact	2029-01-01	週末	yes
+hizuke	1197	週末	2026-12-17	AMBIGUOUS	MULTI		multi	2026-12-19 | 2026-12-20		exact/exact	2026-12-17	週末	yes
+hizuke	1198	今週末	2026-12-20	AMBIGUOUS	MULTI		multi	2026-12-19 | 2026-12-20		exact/exact	2026-12-20	週末	yes
+hizuke	1199	週末	2026-01-31	AMBIGUOUS	MULTI		multi	2026-01-31 | 2026-02-01		exact/exact	2026-01-31	週末	yes
+hizuke	1200	今週末	2026-12-31	AMBIGUOUS	MULTI		multi	2027-01-02 | 2027-01-03		exact/exact	2026-12-31	週末	yes
+hizuke	1201	今月1日	2026-12-17	2026-12-01	OK		single	2026-12-01	今月1日		2026-12-17	月の日	yes
+hizuke	1202	来月12日	2026-12-20	2027-01-12	OK		single	2027-01-12	来月12日		2026-12-20	月の日	yes
+hizuke	1203	再来月25日	2026-01-31	2026-03-25	OK		single	2026-03-25	再来月25日		2026-01-31	月の日	yes
+hizuke	1204	今月5日	2026-12-31	2026-12-05	OK		single	2026-12-05	今月5日		2026-12-31	月の日	yes
+hizuke	1205	来月15日	2027-02-28	2027-03-15	OK		single	2027-03-15	来月15日		2027-02-28	月の日	yes
+hizuke	1206	再来月28日	2024-02-29	2024-04-28	OK		single	2024-04-28	再来月28日		2024-02-29	月の日	yes
+hizuke	1207	今月10日	2028-02-29	2028-02-10	OK		single	2028-02-10	今月10日		2028-02-29	月の日	yes
+hizuke	1208	来月20日	2026-06-30	2026-07-20	OK		single	2026-07-20	来月20日		2026-06-30	月の日	yes
+hizuke	1209	再来月1日	2025-12-29	2026-02-01	OK		single	2026-02-01	再来月1日		2025-12-29	月の日	yes
+hizuke	1210	今月12日	2027-12-31	2027-12-12	OK		single	2027-12-12	今月12日		2027-12-31	月の日	yes
+hizuke	1211	来月25日	2028-01-01	2028-02-25	OK		single	2028-02-25	来月25日		2028-01-01	月の日	yes
+hizuke	1212	再来月5日	2026-03-01	2026-05-05	OK		single	2026-05-05	再来月5日		2026-03-01	月の日	yes
+hizuke	1213	今月15日	2026-11-30	2026-11-15	OK		single	2026-11-15	今月15日		2026-11-30	月の日	yes
+hizuke	1214	来月28日	2027-03-31	2027-04-28	OK		single	2027-04-28	来月28日		2027-03-31	月の日	yes
+hizuke	1215	再来月10日	2024-03-01	2024-05-10	OK		single	2024-05-10	再来月10日		2024-03-01	月の日	yes
+hizuke	1216	今月20日	2029-01-01	2029-01-20	OK		single	2029-01-20	今月20日		2029-01-01	月の日	yes
+hizuke	1217	来月1日	2026-12-17	2027-01-01	OK		single	2027-01-01	来月1日		2026-12-17	月の日	yes
+hizuke	1218	再来月12日	2026-12-20	2027-02-12	OK		single	2027-02-12	再来月12日		2026-12-20	月の日	yes
+hizuke	1219	今月25日	2026-01-31	2026-01-25	OK		single	2026-01-25	今月25日		2026-01-31	月の日	yes
+hizuke	1220	来月5日	2026-12-31	2027-01-05	OK		single	2027-01-05	来月5日		2026-12-31	月の日	yes
+hizuke	1221	月末	2026-12-17	2026-12-31	OK		single	2026-12-31	月末		2026-12-17	月末	yes
+hizuke	1222	来月末	2026-12-20	2027-01-31	OK		single	2027-01-31	来月末		2026-12-20	月末	yes
+hizuke	1223	再来月末	2026-01-31	2026-03-31	OK		single	2026-03-31	再来月末		2026-01-31	月末	yes
+hizuke	1224	月末	2026-12-31	2026-12-31	OK		single	2026-12-31	月末		2026-12-31	月末	yes
+hizuke	1225	来月末	2027-02-28	2027-03-31	OK		single	2027-03-31	来月末		2027-02-28	月末	yes
+hizuke	1226	再来月末	2024-02-29	2024-04-30	OK		single	2024-04-30	再来月末		2024-02-29	月末	yes
+hizuke	1227	月末	2028-02-29	2028-02-29	OK		single	2028-02-29	月末		2028-02-29	月末	yes
+hizuke	1228	来月末	2026-06-30	2026-07-31	OK		single	2026-07-31	来月末		2026-06-30	月末	yes
+hizuke	1229	再来月末	2025-12-29	2026-02-28	OK		single	2026-02-28	再来月末		2025-12-29	月末	yes
+hizuke	1230	月末	2027-12-31	2027-12-31	OK		single	2027-12-31	月末		2027-12-31	月末	yes
+hizuke	1231	来月末	2028-01-01	2028-02-29	OK		single	2028-02-29	来月末		2028-01-01	月末	yes
+hizuke	1232	再来月末	2026-03-01	2026-05-31	OK		single	2026-05-31	再来月末		2026-03-01	月末	yes
+hizuke	1233	月末	2026-11-30	2026-11-30	OK		single	2026-11-30	月末		2026-11-30	月末	yes
+hizuke	1234	来月末	2027-03-31	2027-04-30	OK		single	2027-04-30	来月末		2027-03-31	月末	yes
+hizuke	1235	再来月末	2024-03-01	2024-05-31	OK		single	2024-05-31	再来月末		2024-03-01	月末	yes
+hizuke	1236	月末	2029-01-01	2029-01-31	OK		single	2029-01-31	月末		2029-01-01	月末	yes
+hizuke	1237	来月末	2026-12-17	2027-01-31	OK		single	2027-01-31	来月末		2026-12-17	月末	yes
+hizuke	1238	再来月末	2026-12-20	2027-02-28	OK		single	2027-02-28	再来月末		2026-12-20	月末	yes
+hizuke	1239	月末	2026-01-31	2026-01-31	OK		single	2026-01-31	月末		2026-01-31	月末	yes
+hizuke	1240	来月末	2026-12-31	2027-01-31	OK		single	2027-01-31	来月末		2026-12-31	月末	yes
+hizuke	1241	21	2026-12-17	AMBIGUOUS	MULTI		multi	2026-12-21 | 2027-01-07		exact/exact	2026-12-17	罠:曖昧	yes
+hizuke	1242	22	2026-12-20	AMBIGUOUS	MULTI		multi	2026-12-22 | 2027-01-11		exact/exact	2026-12-20	罠:曖昧	yes
+hizuke	1243	23	2025-12-29	AMBIGUOUS	MULTI		multi	2026-01-23 | 2026-01-21		exact/exact	2025-12-29	罠:曖昧	yes
+hizuke	1244	24	2025-12-29	AMBIGUOUS	MULTI		multi	2026-01-24 | 2026-01-22		exact/exact	2025-12-29	罠:曖昧	yes
+hizuke	1245	25	2025-12-29	AMBIGUOUS	MULTI		multi	2026-01-25 | 2026-01-23		exact/exact	2025-12-29	罠:曖昧	yes
+hizuke	1246	26	2025-12-29	AMBIGUOUS	MULTI		multi	2026-01-26 | 2026-01-24		exact/exact	2025-12-29	罠:曖昧	yes
+hizuke	1247	27	2025-12-29	AMBIGUOUS	MULTI		multi	2026-01-27 | 2026-01-25		exact/exact	2025-12-29	罠:曖昧	yes
+hizuke	1248	28	2025-12-29	AMBIGUOUS	MULTI		multi	2026-01-28 | 2026-01-26		exact/exact	2025-12-29	罠:曖昧	yes
+hizuke	1249	29	2025-12-29	AMBIGUOUS	MULTI		multi	2025-12-29 | 2026-01-27		exact/exact	2025-12-29	罠:曖昧	yes
+hizuke	1250	30	2028-01-01	AMBIGUOUS	MULTI		multi	2028-01-30 | 2028-01-31		exact/exact	2028-01-01	罠:曖昧	yes
+hizuke	1251	31	2028-01-01	AMBIGUOUS	MULTI		multi	2028-01-31 | 2028-02-01		exact/exact	2028-01-01	罠:曖昧	yes
+hizuke	1252	2月30日	2026-12-17	REJECT	NULL		null				2026-12-17	罠:存在しない日	yes
+hizuke	1253	2月31日	2026-12-20	REJECT	NULL		null				2026-12-20	罠:存在しない日	yes
+hizuke	1254	4月31日	2026-01-31	REJECT	NULL		null				2026-01-31	罠:存在しない日	yes
+hizuke	1255	6月31日	2026-12-31	REJECT	NULL		null				2026-12-31	罠:存在しない日	yes
+hizuke	1256	9月31日	2027-02-28	REJECT	NULL		null				2027-02-28	罠:存在しない日	yes
+hizuke	1257	11月31日	2024-02-29	REJECT	NULL		null				2024-02-29	罠:存在しない日	yes
+hizuke	1258	2026-02-29	2028-02-29	REJECT	NULL		null				2028-02-29	罠:存在しない日	yes
+hizuke	1259	2027-02-29	2026-06-30	REJECT	NULL		null				2026-06-30	罠:存在しない日	yes
+hizuke	1260	2026年2月29日	2025-12-29	REJECT	NULL		null				2025-12-29	罠:存在しない日	yes
+hizuke	1261	2027年2月30日	2027-12-31	REJECT	NULL		null				2027-12-31	罠:存在しない日	yes
+hizuke	1262	2023-02-29	2028-01-01	REJECT	NULL		null				2028-01-01	罠:存在しない日	yes
+hizuke	1263	2026/04/31	2026-03-01	REJECT	NULL		null				2026-03-01	罠:存在しない日	yes
+hizuke	1264	2026/13/01	2026-11-30	REJECT	NULL		null				2026-11-30	罠:存在しない日	yes
+hizuke	1265	13月1日	2027-03-31	REJECT	NULL		null				2027-03-31	罠:存在しない日	yes
+hizuke	1266	12月32日	2024-03-01	REJECT	NULL		null				2024-03-01	罠:存在しない日	yes
+hizuke	1267	2026-00-10	2029-01-01	REJECT	NULL		null				2029-01-01	罠:存在しない日	yes
+hizuke	1268	2026-01-00	2026-12-17	REJECT	NULL		null				2026-12-17	罠:存在しない日	yes
+hizuke	1269	2026-04-31	2026-12-20	REJECT	NULL		null				2026-12-20	罠:存在しない日	yes
+hizuke	1270	2026年4月31日	2026-01-31	REJECT	NULL		null				2026-01-31	罠:存在しない日	yes
+hizuke	1271	2024-02-30	2026-12-31	REJECT	NULL		null				2026-12-31	罠:存在しない日	yes
+hizuke	1272	2028-02-30	2027-02-28	REJECT	NULL		null				2027-02-28	罠:存在しない日	yes
+hizuke	1273	0月1日	2024-02-29	REJECT	NULL		null				2024-02-29	罠:存在しない日	yes
+hizuke	1274	2026-13-01	2028-02-29	REJECT	NULL		null				2028-02-29	罠:存在しない日	yes
+hizuke	1275	2026-12-32	2026-06-30	REJECT	NULL		null				2026-06-30	罠:存在しない日	yes
+hizuke	1276	2026年13月1日	2025-12-29	REJECT	NULL		null				2025-12-29	罠:存在しない日	yes
+hizuke	1277	1899-12-31	2026-12-17	REJECT	NULL		null				2026-12-17	罠:範囲外	yes
+hizuke	1278	2101-01-01	2026-12-20	REJECT	NULL		null				2026-12-20	罠:範囲外	yes
+hizuke	1279	1899/12/31	2026-01-31	REJECT	NULL		null				2026-01-31	罠:範囲外	yes
+hizuke	1280	2101年1月1日	2026-12-31	REJECT	NULL		null				2026-12-31	罠:範囲外	yes
+hizuke	1281	1899年12月31日	2027-02-28	REJECT	NULL		null				2027-02-28	罠:範囲外	yes
+hizuke	1282	1800-01-01	2024-02-29	REJECT	NULL		null				2024-02-29	罠:範囲外	yes
+hizuke	1283	2200-12-31	2028-02-29	REJECT	NULL		null				2028-02-29	罠:範囲外	yes
+hizuke	1284	2101-12-31	2026-06-30	REJECT	NULL		null				2026-06-30	罠:範囲外	yes
+hizuke	1285	1899-01-01	2025-12-29	REJECT	NULL		null				2025-12-29	罠:範囲外	yes
+hizuke	1286	2101-06-15	2027-12-31	REJECT	NULL		null				2027-12-31	罠:範囲外	yes
+hizuke	1287	1700年8月15日	2028-01-01	REJECT	NULL		null				2028-01-01	罠:範囲外	yes
+hizuke	1288	2200年2月28日	2026-03-01	REJECT	NULL		null				2026-03-01	罠:範囲外	yes
+hizuke	1289	あすた	2026-12-17	NO_PARSE_OR_SUGGEST	MULTI		multi	2026-12-18		fuzzy	2026-12-17	罠:誤字	yes
+hizuke	1290	あしたた	2026-12-20	NO_PARSE_OR_SUGGEST	MULTI		multi	2026-12-21		fuzzy	2026-12-20	罠:誤字	yes
+hizuke	1291	あしだ	2026-01-31	NO_PARSE_OR_SUGGEST	MULTI		multi	2026-02-01		fuzzy	2026-01-31	罠:誤字	yes
+hizuke	1292	あさいって	2026-12-31	NO_PARSE_OR_SUGGEST	MULTI		multi	2027-01-02		fuzzy	2026-12-31	罠:誤字	yes
+hizuke	1293	あさて	2027-02-28	NO_PARSE_OR_SUGGEST	MULTI		multi	2027-03-02		fuzzy	2027-02-28	罠:誤字	yes
+hizuke	1294	きにう	2024-02-29	NO_PARSE_OR_SUGGEST	MULTI		multi	2024-02-29 | 2024-02-28		fuzzy/fuzzy	2024-02-29	罠:誤字	yes
+hizuke	1295	きおう	2028-02-29	NO_PARSE_OR_SUGGEST	MULTI		multi	2028-02-29 | 2028-02-28		fuzzy/fuzzy	2028-02-29	罠:誤字	yes
+hizuke	1296	おといと	2026-06-30	NO_PARSE_OR_SUGGEST	NULL		null				2026-06-30	罠:誤字	yes
+hizuke	1297	おとといー	2025-12-29	NO_PARSE_OR_SUGGEST	MULTI		multi	2025-12-27		fuzzy	2025-12-29	罠:誤字	yes
+hizuke	1298	今日あ	2027-12-31	NO_PARSE_OR_SUGGEST	NULL		null				2027-12-31	罠:誤字	yes
+hizuke	1299	明日い	2028-01-01	NO_PARSE_OR_SUGGEST	NULL		null				2028-01-01	罠:誤字	yes
+hizuke	1300	みょうにち	2026-03-01	NO_PARSE_OR_SUGGEST	NULL		null				2026-03-01	罠:誤字	yes
+hizuke	1301	みょうごにち	2026-11-30	NO_PARSE_OR_SUGGEST	NULL		null				2026-11-30	罠:誤字	yes
+hizuke	1302	3にちご	2027-03-31	NO_PARSE_OR_SUGGEST	MULTI		multi	2027-04-03		fuzzy	2027-03-31	罠:誤字	yes
+hizuke	1303	5にちこ	2024-03-01	NO_PARSE_OR_SUGGEST	MULTI		multi	2024-03-06		fuzzy	2024-03-01	罠:誤字	yes
+hizuke	1304	2しゅうかんこ	2029-01-01	NO_PARSE_OR_SUGGEST	MULTI		multi	2029-01-15		fuzzy	2029-01-01	罠:誤字	yes
+hizuke	1305	1かげつご	2026-12-17	NO_PARSE_OR_SUGGEST	MULTI		multi	2027-01-17		fuzzy	2026-12-17	罠:誤字	yes
+hizuke	1306	2ねんこ	2026-12-20	NO_PARSE_OR_SUGGEST	MULTI		multi	2028-12-20		fuzzy	2026-12-20	罠:誤字	yes
+hizuke	1307	10にちご	2026-01-31	NO_PARSE_OR_SUGGEST	MULTI		multi	2026-02-10		fuzzy	2026-01-31	罠:誤字	yes
+hizuke	1308	4にちご	2026-12-31	NO_PARSE_OR_SUGGEST	MULTI		multi	2027-01-04		fuzzy	2026-12-31	罠:誤字	yes
+hizuke	1309	令和8年12月25日	2026-12-17	2026-12-25	NULL		null				2026-12-17	読まない:元号	no
+hizuke	1310	平成31年4月30日	2026-12-20	2019-04-30	NULL		null				2026-12-20	読まない:元号	no
+hizuke	1311	令和元年5月1日	2026-01-31	2019-05-01	NULL		null				2026-01-31	読まない:元号	no
+hizuke	1312	令和7年12月25日	2026-12-31	2025-12-25	NULL		null				2026-12-31	読まない:元号	no
+hizuke	1313	2026-12-25 15時	2026-12-17	2026-12-25	NULL		null				2026-12-17	読まない:時刻	no
+hizuke	1314	明日15時	2026-12-20	2026-12-21	NULL		null				2026-12-20	読まない:時刻	no
+hizuke	1315	2026/12/25 09:30	2026-01-31	2026-12-25	NULL		null				2026-01-31	読まない:時刻	no
+hizuke	1316	2026年12月25日 9時	2026-12-31	2026-12-25	NULL		null				2026-12-31	読まない:時刻	no
+hizuke	1317	今週中	2026-12-17	AMBIGUOUS	NULL		null				2026-12-17	読まない:期間	no
+hizuke	1318	来年1月	2026-12-20	AMBIGUOUS	NULL		null				2026-12-20	読まない:期間	no
+hizuke	1319	来月中	2026-01-31	AMBIGUOUS	NULL		null				2026-01-31	読まない:期間	no
+hizuke	1320	今年中	2026-12-31	AMBIGUOUS	NULL		null				2026-12-31	読まない:期間	no
+hizuke	1321	3営業日後	2026-12-17	AMBIGUOUS	NULL		null				2026-12-17	読まない:営業日	no
+hizuke	1322	1営業日後	2026-12-20	AMBIGUOUS	NULL		null				2026-12-20	読まない:営業日	no
+hizuke	1323	5営業日後	2026-01-31	AMBIGUOUS	NULL		null				2026-01-31	読まない:営業日	no
+hizuke	1324	翌営業日	2026-12-31	AMBIGUOUS	NULL		null				2026-12-31	読まない:営業日	no
+chrono	1001	2026-12-25	2026-12-17	2026-12-25	OK		single	2026-12-25	2026-12-25		2026-12-17	年月日	yes
+chrono	1002	2027/1/12	2026-12-20	2027-01-12	OK		single	2027-01-12	2027/1/12		2026-12-20	年月日	yes
+chrono	1003	2024年2月29日	2026-01-31	2024-02-29	OK		single	2024-02-29	2024年2月29日		2026-01-31	年月日	yes
+chrono	1004	20260831	2026-12-31	2026-08-31	NULL		null				2026-12-31	年月日	yes
+chrono	1005	２０２８／１２／３１	2027-02-28	2028-12-31	OK		single	2028-12-31	２０２８／１２／３１		2027-02-28	年月日	yes
+chrono	1006	2025-04-01	2024-02-29	2025-04-01	OK		single	2025-04-01	2025-04-01		2024-02-29	年月日	yes
+chrono	1007	2027/2/28	2028-02-29	2027-02-28	OK		single	2027-02-28	2027/2/28		2028-02-29	年月日	yes
+chrono	1008	2029年3月15日	2026-06-30	2029-03-15	OK		single	2029-03-15	2029年3月15日		2026-06-30	年月日	yes
+chrono	1009	20260101	2025-12-29	2026-01-01	NULL		null				2025-12-29	年月日	yes
+chrono	1010	２０２８／０７／０４	2027-12-31	2028-07-04	OK		single	2028-07-04	２０２８／０７／０４		2027-12-31	年月日	yes
+chrono	1011	2025-10-31	2028-01-01	2025-10-31	OK		single	2025-10-31	2025-10-31		2028-01-01	年月日	yes
+chrono	1012	2027/6/30	2026-03-01	2027-06-30	OK		single	2027-06-30	2027/6/30		2026-03-01	年月日	yes
+chrono	1013	2024年12月31日	2026-11-30	2024-12-31	OK		single	2024-12-31	2024年12月31日		2026-11-30	年月日	yes
+chrono	1014	20260505	2027-03-31	2026-05-05	NULL		null				2027-03-31	年月日	yes
+chrono	1015	２０２８／０２／２９	2024-03-01	2028-02-29	OK		single	2028-02-29	２０２８／０２／２９		2024-03-01	年月日	yes
+chrono	1016	2027-11-01	2029-01-01	2027-11-01	OK		single	2027-11-01	2027-11-01		2029-01-01	年月日	yes
+chrono	1017	2025/2/28	2026-12-17	2025-02-28	OK		single	2025-02-28	2025/2/28		2026-12-17	年月日	yes
+chrono	1018	2026年9月23日	2026-12-20	2026-09-23	OK		single	2026-09-23	2026年9月23日		2026-12-20	年月日	yes
+chrono	1019	20291231	2026-01-31	2029-12-31	NULL		null				2026-01-31	年月日	yes
+chrono	1020	２０２７／０８／０８	2026-12-31	2027-08-08	OK		single	2027-08-08	２０２７／０８／０８		2026-12-31	年月日	yes
+chrono	1021	1/12	2026-12-17	2027-01-12	OK		single	2027-01-12	1/12		2026-12-17	年を省いた月日	yes
+chrono	1022	12月25日	2026-12-20	2026-12-25	OK		single	2026-12-25	12月25日		2026-12-20	年を省いた月日	yes
+chrono	1023	3/3	2026-01-31	2026-03-03	OK		single	2026-03-03	3/3		2026-01-31	年を省いた月日	yes
+chrono	1024	6月30日	2026-12-31	2027-06-30	MIS		single	2026-06-30	6月30日		2026-12-31	年を省いた月日	yes
+chrono	1025	12/31	2027-02-28	2027-12-31	MIS		single	2026-12-31	12/31		2027-02-28	年を省いた月日	yes
+chrono	1026	1月1日	2024-02-29	2025-01-01	MIS		single	2024-01-01	1月1日		2024-02-29	年を省いた月日	yes
+chrono	1027	4/1	2028-02-29	2028-04-01	OK		single	2028-04-01	4/1		2028-02-29	年を省いた月日	yes
+chrono	1028	2月28日	2026-06-30	2027-02-28	MIS		single	2026-02-28	2月28日		2026-06-30	年を省いた月日	yes
+chrono	1029	5/5	2025-12-29	2026-05-05	OK		single	2026-05-05	5/5		2025-12-29	年を省いた月日	yes
+chrono	1030	8月15日	2027-12-31	2028-08-15	MIS		single	2027-08-15	8月15日		2027-12-31	年を省いた月日	yes
+chrono	1031	9/23	2028-01-01	2028-09-23	MIS		single	2027-09-23	9/23		2028-01-01	年を省いた月日	yes
+chrono	1032	10月10日	2026-03-01	2026-10-10	MIS		single	2025-10-10	10月10日		2026-03-01	年を省いた月日	yes
+chrono	1033	11/3	2026-11-30	2027-11-03	MIS		single	2026-11-03	11/3		2026-11-30	年を省いた月日	yes
+chrono	1034	7月7日	2027-03-31	2027-07-07	OK		single	2027-07-07	7月7日		2027-03-31	年を省いた月日	yes
+chrono	1035	1/15	2024-03-01	2025-01-15	MIS		single	2024-01-15	1/15		2024-03-01	年を省いた月日	yes
+chrono	1036	12月1日	2029-01-01	2029-12-01	MIS		single	2028-12-01	12月1日		2029-01-01	年を省いた月日	yes
+chrono	1037	2/14	2026-12-17	2027-02-14	OK		single	2027-02-14	2/14		2026-12-17	年を省いた月日	yes
+chrono	1038	3月21日	2026-12-20	2027-03-21	OK		single	2027-03-21	3月21日		2026-12-20	年を省いた月日	yes
+chrono	1039	6/1	2026-01-31	2026-06-01	OK		single	2026-06-01	6/1		2026-01-31	年を省いた月日	yes
+chrono	1040	9月1日	2026-12-31	2027-09-01	MIS		single	2026-09-01	9月1日		2026-12-31	年を省いた月日	yes
+chrono	1041	1	2026-12-17	AMBIGUOUS	NULL		null				2026-12-17	数字だけ	yes
+chrono	1042	2	2026-12-20	AMBIGUOUS	NULL		null				2026-12-20	数字だけ	yes
+chrono	1043	3	2025-12-29	AMBIGUOUS	NULL		null				2025-12-29	数字だけ	yes
+chrono	1044	4	2025-12-29	AMBIGUOUS	NULL		null				2025-12-29	数字だけ	yes
+chrono	1045	5	2025-12-29	AMBIGUOUS	NULL		null				2025-12-29	数字だけ	yes
+chrono	1046	6	2025-12-29	AMBIGUOUS	NULL		null				2025-12-29	数字だけ	yes
+chrono	1047	7	2025-12-29	AMBIGUOUS	NULL		null				2025-12-29	数字だけ	yes
+chrono	1048	8	2025-12-29	AMBIGUOUS	NULL		null				2025-12-29	数字だけ	yes
+chrono	1049	9	2025-12-29	AMBIGUOUS	NULL		null				2025-12-29	数字だけ	yes
+chrono	1050	10	2028-01-01	AMBIGUOUS	NULL		null				2028-01-01	数字だけ	yes
+chrono	1051	11	2028-01-01	AMBIGUOUS	NULL		null				2028-01-01	数字だけ	yes
+chrono	1052	12	2026-03-01	AMBIGUOUS	NULL		null				2026-03-01	数字だけ	yes
+chrono	1053	13	2024-03-01	AMBIGUOUS	NULL		null				2024-03-01	数字だけ	yes
+chrono	1054	14	2024-03-01	AMBIGUOUS	NULL		null				2024-03-01	数字だけ	yes
+chrono	1055	15	2024-03-01	AMBIGUOUS	NULL		null				2024-03-01	数字だけ	yes
+chrono	1056	16	2029-01-01	AMBIGUOUS	NULL		null				2029-01-01	数字だけ	yes
+chrono	1057	17	2026-12-17	AMBIGUOUS	NULL		null				2026-12-17	数字だけ	yes
+chrono	1058	18	2026-12-20	AMBIGUOUS	NULL		null				2026-12-20	数字だけ	yes
+chrono	1059	19	2025-12-29	AMBIGUOUS	NULL		null				2025-12-29	数字だけ	yes
+chrono	1060	20	2025-12-29	AMBIGUOUS	NULL		null				2025-12-29	数字だけ	yes
+chrono	1061	1日	2026-12-17	2027-01-01	NULL		null				2026-12-17	日だけ	yes
+chrono	1062	2日に	2026-12-20	2027-01-02	NULL		null				2026-12-20	日だけ	yes
+chrono	1063	3日	2026-01-31	2026-02-03	NULL		null				2026-01-31	日だけ	yes
+chrono	1064	4日に	2026-12-31	2027-01-04	NULL		null				2026-12-31	日だけ	yes
+chrono	1065	5日	2027-02-28	2027-03-05	NULL		null				2027-02-28	日だけ	yes
+chrono	1066	6日に	2024-02-29	2024-03-06	NULL		null				2024-02-29	日だけ	yes
+chrono	1067	7日	2028-02-29	2028-03-07	NULL		null				2028-02-29	日だけ	yes
+chrono	1068	8日に	2026-06-30	2026-07-08	NULL		null				2026-06-30	日だけ	yes
+chrono	1069	9日	2025-12-29	2026-01-09	NULL		null				2025-12-29	日だけ	yes
+chrono	1070	10日に	2027-12-31	2028-01-10	NULL		null				2027-12-31	日だけ	yes
+chrono	1071	12日	2028-01-01	2028-01-12	NULL		null				2028-01-01	日だけ	yes
+chrono	1072	13日に	2026-03-01	2026-03-13	NULL		null				2026-03-01	日だけ	yes
+chrono	1073	14日	2026-11-30	2026-12-14	NULL		null				2026-11-30	日だけ	yes
+chrono	1074	15日に	2027-03-31	2027-04-15	NULL		null				2027-03-31	日だけ	yes
+chrono	1075	16日	2024-03-01	2024-03-16	NULL		null				2024-03-01	日だけ	yes
+chrono	1076	18日に	2029-01-01	2029-01-18	NULL		null				2029-01-01	日だけ	yes
+chrono	1077	20日	2026-12-17	2026-12-20	NULL		null				2026-12-17	日だけ	yes
+chrono	1078	22日に	2026-12-20	2026-12-22	NULL		null				2026-12-20	日だけ	yes
+chrono	1079	25日	2026-01-31	2026-02-25	NULL		null				2026-01-31	日だけ	yes
+chrono	1080	28日に	2026-12-31	2027-01-28	NULL		null				2026-12-31	日だけ	yes
+chrono	1081	今日	2026-12-17	2026-12-17	OK		single	2026-12-17	今日		2026-12-17	日の言い方	yes
+chrono	1082	明日	2026-12-31	2027-01-01	OK		single	2027-01-01	明日		2026-12-31	日の言い方	yes
+chrono	1083	あした	2028-02-29	2028-03-01	OK		single	2028-03-01	あした		2028-02-29	日の言い方	yes
+chrono	1084	明後日	2027-12-31	2028-01-02	NULL		null				2027-12-31	日の言い方	yes
+chrono	1085	昨日	2026-11-30	2026-11-29	OK		single	2026-11-29	昨日		2026-11-30	日の言い方	yes
+chrono	1086	一昨日	2029-01-01	2028-12-30	MIS	部分一致	single	2028-12-31	昨日		2029-01-01	日の言い方	yes
+chrono	1087	今日	2026-01-31	2026-01-31	OK		single	2026-01-31	今日		2026-01-31	日の言い方	yes
+chrono	1088	明日	2024-02-29	2024-03-01	OK		single	2024-03-01	明日		2024-02-29	日の言い方	yes
+chrono	1089	あした	2025-12-29	2025-12-30	OK		single	2025-12-30	あした		2025-12-29	日の言い方	yes
+chrono	1090	明後日	2026-03-01	2026-03-03	NULL		null				2026-03-01	日の言い方	yes
+chrono	1091	昨日	2024-03-01	2024-02-29	OK		single	2024-02-29	昨日		2024-03-01	日の言い方	yes
+chrono	1092	一昨日	2026-12-20	2026-12-18	MIS	部分一致	single	2026-12-19	昨日		2026-12-20	日の言い方	yes
+chrono	1093	今日	2027-02-28	2027-02-28	OK		single	2027-02-28	今日		2027-02-28	日の言い方	yes
+chrono	1094	明日	2026-06-30	2026-07-01	OK		single	2026-07-01	明日		2026-06-30	日の言い方	yes
+chrono	1095	あした	2028-01-01	2028-01-02	OK		single	2028-01-02	あした		2028-01-01	日の言い方	yes
+chrono	1096	明後日	2027-03-31	2027-04-02	NULL		null				2027-03-31	日の言い方	yes
+chrono	1097	昨日	2026-12-17	2026-12-16	OK		single	2026-12-16	昨日		2026-12-17	日の言い方	yes
+chrono	1098	一昨日	2026-12-31	2026-12-29	MIS	部分一致	single	2026-12-30	昨日		2026-12-31	日の言い方	yes
+chrono	1099	今日	2028-02-29	2028-02-29	OK		single	2028-02-29	今日		2028-02-29	日の言い方	yes
+chrono	1100	明日	2027-12-31	2028-01-01	OK		single	2028-01-01	明日		2027-12-31	日の言い方	yes
+chrono	1101	3日後	2026-12-17	2026-12-20	NULL		null				2026-12-17	差分	yes
+chrono	1102	三日後	2024-02-29	2024-03-03	NULL		null				2024-02-29	差分	yes
+chrono	1103	4日遅れ	2028-01-01	2028-01-05	NULL		null				2028-01-01	差分	yes
+chrono	1104	5日早め	2029-01-01	2028-12-27	NULL		null				2029-01-01	差分	yes
+chrono	1105	2週間前	2027-02-28	2027-02-14	NULL		null				2027-02-28	差分	yes
+chrono	1106	2週間後	2027-12-31	2028-01-14	NULL		null				2027-12-31	差分	yes
+chrono	1107	1か月後	2024-03-01	2024-04-01	NULL		null				2024-03-01	差分	yes
+chrono	1108	2か月後	2026-12-31	2027-02-28	NULL		null				2026-12-31	差分	yes
+chrono	1109	1か月前	2025-12-29	2025-11-29	NULL		null				2025-12-29	差分	yes
+chrono	1110	1年後	2027-03-31	2028-03-31	NULL		null				2027-03-31	差分	yes
+chrono	1111	一年後	2026-01-31	2027-01-31	NULL		null				2026-01-31	差分	yes
+chrono	1112	2年前	2026-06-30	2024-06-30	NULL		null				2026-06-30	差分	yes
+chrono	1113	3ヶ月後	2026-11-30	2027-02-28	NULL		null				2026-11-30	差分	yes
+chrono	1114	1カ月後	2026-12-20	2027-01-20	NULL		null				2026-12-20	差分	yes
+chrono	1115	10日後	2028-02-29	2028-03-10	NULL		null				2028-02-29	差分	yes
+chrono	1116	十日前	2026-03-01	2026-02-19	NULL		null				2026-03-01	差分	yes
+chrono	1117	3日後	2026-12-17	2026-12-20	NULL		null				2026-12-17	差分	yes
+chrono	1118	三日後	2024-02-29	2024-03-03	NULL		null				2024-02-29	差分	yes
+chrono	1119	4日遅れ	2028-01-01	2028-01-05	NULL		null				2028-01-01	差分	yes
+chrono	1120	5日早め	2029-01-01	2028-12-27	NULL		null				2029-01-01	差分	yes
+chrono	1121	来週	2026-12-17	AMBIGUOUS	NULL		null				2026-12-17	週	yes
+chrono	1122	再来週	2026-12-20	AMBIGUOUS	NULL		null				2026-12-20	週	yes
+chrono	1123	来週	2026-01-31	AMBIGUOUS	NULL		null				2026-01-31	週	yes
+chrono	1124	再来週	2026-12-31	AMBIGUOUS	NULL		null				2026-12-31	週	yes
+chrono	1125	来週	2027-02-28	AMBIGUOUS	NULL		null				2027-02-28	週	yes
+chrono	1126	再来週	2024-02-29	AMBIGUOUS	NULL		null				2024-02-29	週	yes
+chrono	1127	来週	2028-02-29	AMBIGUOUS	NULL		null				2028-02-29	週	yes
+chrono	1128	再来週	2026-06-30	AMBIGUOUS	NULL		null				2026-06-30	週	yes
+chrono	1129	来週	2027-12-31	AMBIGUOUS	NULL		null				2027-12-31	週	yes
+chrono	1130	再来週	2028-01-01	AMBIGUOUS	NULL		null				2028-01-01	週	yes
+chrono	1131	来週	2026-03-01	AMBIGUOUS	NULL		null				2026-03-01	週	yes
+chrono	1132	再来週	2027-03-31	AMBIGUOUS	NULL		null				2027-03-31	週	yes
+chrono	1133	来週	2024-03-01	AMBIGUOUS	NULL		null				2024-03-01	週	yes
+chrono	1134	再来週	2026-12-17	AMBIGUOUS	NULL		null				2026-12-17	週	yes
+chrono	1135	来週	2026-12-20	AMBIGUOUS	NULL		null				2026-12-20	週	yes
+chrono	1136	再来週	2026-01-31	AMBIGUOUS	NULL		null				2026-01-31	週	yes
+chrono	1137	来週	2026-12-31	AMBIGUOUS	NULL		null				2026-12-31	週	yes
+chrono	1138	再来週	2027-02-28	AMBIGUOUS	NULL		null				2027-02-28	週	yes
+chrono	1139	来週	2024-02-29	AMBIGUOUS	NULL		null				2024-02-29	週	yes
+chrono	1140	再来週	2028-02-29	AMBIGUOUS	NULL		null				2028-02-29	週	yes
+chrono	1141	金曜	2026-12-17	2026-12-18	OK		single	2026-12-18	金曜		2026-12-17	曜日	yes
+chrono	1142	来週の水曜	2026-12-20	2026-12-23	OK	部分一致	single	2026-12-23	水曜		2026-12-20	曜日	yes
+chrono	1143	今週日曜	2026-01-31	2026-02-01	OK		single	2026-02-01	今週日曜		2026-01-31	曜日	yes
+chrono	1144	金曜	2026-12-31	2027-01-01	OK		single	2027-01-01	金曜		2026-12-31	曜日	yes
+chrono	1145	来週の火曜	2027-02-28	2027-03-02	OK	部分一致	single	2027-03-02	火曜		2027-02-28	曜日	yes
+chrono	1146	今週火曜	2024-02-29	2024-02-27	MIS		single	2024-03-05	今週火曜		2024-02-29	曜日	yes
+chrono	1147	水曜	2028-02-29	2028-03-01	OK		single	2028-03-01	水曜		2028-02-29	曜日	yes
+chrono	1148	来週の月曜	2026-06-30	2026-07-06	MIS	部分一致	single	2026-06-29	月曜		2026-06-30	曜日	yes
+chrono	1149	今週木曜	2025-12-29	2026-01-01	OK		single	2026-01-01	今週木曜		2025-12-29	曜日	yes
+chrono	1150	土曜	2027-12-31	2028-01-01	OK		single	2028-01-01	土曜		2027-12-31	曜日	yes
+chrono	1151	来週の日曜	2028-01-01	2028-01-09	MIS	部分一致	single	2028-01-02	日曜		2028-01-01	曜日	yes
+chrono	1152	今週土曜	2026-03-01	2026-02-28	MIS		single	2026-03-07	今週土曜		2026-03-01	曜日	yes
+chrono	1153	火曜	2026-11-30	2026-12-01	OK		single	2026-12-01	火曜		2026-11-30	曜日	yes
+chrono	1154	来週の土曜	2027-03-31	2027-04-10	MIS	部分一致	single	2027-04-03	土曜		2027-03-31	曜日	yes
+chrono	1155	今週月曜	2024-03-01	2024-02-26	MIS		single	2024-03-04	今週月曜		2024-03-01	曜日	yes
+chrono	1156	火曜	2029-01-01	2029-01-02	OK		single	2029-01-02	火曜		2029-01-01	曜日	yes
+chrono	1157	来週の金曜	2026-12-17	2026-12-25	MIS	部分一致	single	2026-12-18	金曜		2026-12-17	曜日	yes
+chrono	1158	今週水曜	2026-12-20	2026-12-16	MIS		single	2026-12-23	今週水曜		2026-12-20	曜日	yes
+chrono	1159	日曜	2026-01-31	2026-02-01	OK		single	2026-02-01	日曜		2026-01-31	曜日	yes
+chrono	1160	来週の木曜	2026-12-31	2027-01-07	MIS	部分一致	single	2026-12-31	木曜		2026-12-31	曜日	yes
+chrono	1161	次の木曜	2026-12-31	AMBIGUOUS	MIS		single	2027-01-07	次の木曜		2026-12-31	次の曜日	yes
+chrono	1162	次の土曜	2024-02-29	AMBIGUOUS	MIS		single	2024-03-09	次の土曜		2024-02-29	次の曜日	yes
+chrono	1163	次の日曜	2028-02-29	AMBIGUOUS	MIS		single	2028-03-12	次の日曜		2028-02-29	次の曜日	yes
+chrono	1164	次の火曜	2025-12-29	AMBIGUOUS	MIS		single	2026-01-06	次の火曜		2025-12-29	次の曜日	yes
+chrono	1165	次の土曜	2026-11-30	AMBIGUOUS	MIS		single	2026-12-12	次の土曜		2026-11-30	次の曜日	yes
+chrono	1166	次の日曜	2027-03-31	AMBIGUOUS	MIS		single	2027-04-11	次の日曜		2027-03-31	次の曜日	yes
+chrono	1167	次の火曜	2029-01-01	AMBIGUOUS	MIS		single	2029-01-09	次の火曜		2029-01-01	次の曜日	yes
+chrono	1168	次の木曜	2026-12-17	AMBIGUOUS	MIS		single	2026-12-24	次の木曜		2026-12-17	次の曜日	yes
+chrono	1169	次の土曜	2026-01-31	AMBIGUOUS	MIS		single	2026-02-07	次の土曜		2026-01-31	次の曜日	yes
+chrono	1170	次の日曜	2026-12-31	AMBIGUOUS	MIS		single	2027-01-10	次の日曜		2026-12-31	次の曜日	yes
+chrono	1171	次の水曜	2028-02-29	AMBIGUOUS	MIS		single	2028-03-08	次の水曜		2028-02-29	次の曜日	yes
+chrono	1172	次の木曜	2026-06-30	AMBIGUOUS	MIS		single	2026-07-09	次の木曜		2026-06-30	次の曜日	yes
+chrono	1173	次の金曜	2025-12-29	AMBIGUOUS	MIS		single	2026-01-09	次の金曜		2025-12-29	次の曜日	yes
+chrono	1174	次の土曜	2027-12-31	AMBIGUOUS	MIS		single	2028-01-08	次の土曜		2027-12-31	次の曜日	yes
+chrono	1175	次の日曜	2028-01-01	AMBIGUOUS	MIS		single	2028-01-09	次の日曜		2028-01-01	次の曜日	yes
+chrono	1176	次の火曜	2026-11-30	AMBIGUOUS	MIS		single	2026-12-08	次の火曜		2026-11-30	次の曜日	yes
+chrono	1177	次の水曜	2027-03-31	AMBIGUOUS	MIS		single	2027-04-07	次の水曜		2027-03-31	次の曜日	yes
+chrono	1178	次の金曜	2029-01-01	AMBIGUOUS	MIS		single	2029-01-12	次の金曜		2029-01-01	次の曜日	yes
+chrono	1179	次の日曜	2026-12-17	AMBIGUOUS	MIS		single	2026-12-27	次の日曜		2026-12-17	次の曜日	yes
+chrono	1180	次の金曜	2024-02-29	AMBIGUOUS	MIS		single	2024-03-08	次の金曜		2024-02-29	次の曜日	yes
+chrono	1181	週末	2026-12-17	AMBIGUOUS	NULL		null				2026-12-17	週末	yes
+chrono	1182	今週末	2026-12-20	AMBIGUOUS	NULL		null				2026-12-20	週末	yes
+chrono	1183	週末	2026-01-31	AMBIGUOUS	NULL		null				2026-01-31	週末	yes
+chrono	1184	今週末	2026-12-31	AMBIGUOUS	NULL		null				2026-12-31	週末	yes
+chrono	1185	週末	2027-02-28	AMBIGUOUS	NULL		null				2027-02-28	週末	yes
+chrono	1186	今週末	2024-02-29	AMBIGUOUS	NULL		null				2024-02-29	週末	yes
+chrono	1187	週末	2028-02-29	AMBIGUOUS	NULL		null				2028-02-29	週末	yes
+chrono	1188	今週末	2026-06-30	AMBIGUOUS	NULL		null				2026-06-30	週末	yes
+chrono	1189	週末	2025-12-29	AMBIGUOUS	NULL		null				2025-12-29	週末	yes
+chrono	1190	今週末	2027-12-31	AMBIGUOUS	NULL		null				2027-12-31	週末	yes
+chrono	1191	週末	2028-01-01	AMBIGUOUS	NULL		null				2028-01-01	週末	yes
+chrono	1192	今週末	2026-03-01	AMBIGUOUS	NULL		null				2026-03-01	週末	yes
+chrono	1193	週末	2026-11-30	AMBIGUOUS	NULL		null				2026-11-30	週末	yes
+chrono	1194	今週末	2027-03-31	AMBIGUOUS	NULL		null				2027-03-31	週末	yes
+chrono	1195	週末	2024-03-01	AMBIGUOUS	NULL		null				2024-03-01	週末	yes
+chrono	1196	今週末	2029-01-01	AMBIGUOUS	NULL		null				2029-01-01	週末	yes
+chrono	1197	週末	2026-12-17	AMBIGUOUS	NULL		null				2026-12-17	週末	yes
+chrono	1198	今週末	2026-12-20	AMBIGUOUS	NULL		null				2026-12-20	週末	yes
+chrono	1199	週末	2026-01-31	AMBIGUOUS	NULL		null				2026-01-31	週末	yes
+chrono	1200	今週末	2026-12-31	AMBIGUOUS	NULL		null				2026-12-31	週末	yes
+chrono	1201	今月1日	2026-12-17	2026-12-01	NULL		null				2026-12-17	月の日	yes
+chrono	1202	来月12日	2026-12-20	2027-01-12	NULL		null				2026-12-20	月の日	yes
+chrono	1203	再来月25日	2026-01-31	2026-03-25	NULL		null				2026-01-31	月の日	yes
+chrono	1204	今月5日	2026-12-31	2026-12-05	NULL		null				2026-12-31	月の日	yes
+chrono	1205	来月15日	2027-02-28	2027-03-15	NULL		null				2027-02-28	月の日	yes
+chrono	1206	再来月28日	2024-02-29	2024-04-28	NULL		null				2024-02-29	月の日	yes
+chrono	1207	今月10日	2028-02-29	2028-02-10	NULL		null				2028-02-29	月の日	yes
+chrono	1208	来月20日	2026-06-30	2026-07-20	NULL		null				2026-06-30	月の日	yes
+chrono	1209	再来月1日	2025-12-29	2026-02-01	NULL		null				2025-12-29	月の日	yes
+chrono	1210	今月12日	2027-12-31	2027-12-12	NULL		null				2027-12-31	月の日	yes
+chrono	1211	来月25日	2028-01-01	2028-02-25	NULL		null				2028-01-01	月の日	yes
+chrono	1212	再来月5日	2026-03-01	2026-05-05	NULL		null				2026-03-01	月の日	yes
+chrono	1213	今月15日	2026-11-30	2026-11-15	NULL		null				2026-11-30	月の日	yes
+chrono	1214	来月28日	2027-03-31	2027-04-28	NULL		null				2027-03-31	月の日	yes
+chrono	1215	再来月10日	2024-03-01	2024-05-10	NULL		null				2024-03-01	月の日	yes
+chrono	1216	今月20日	2029-01-01	2029-01-20	NULL		null				2029-01-01	月の日	yes
+chrono	1217	来月1日	2026-12-17	2027-01-01	NULL		null				2026-12-17	月の日	yes
+chrono	1218	再来月12日	2026-12-20	2027-02-12	NULL		null				2026-12-20	月の日	yes
+chrono	1219	今月25日	2026-01-31	2026-01-25	NULL		null				2026-01-31	月の日	yes
+chrono	1220	来月5日	2026-12-31	2027-01-05	NULL		null				2026-12-31	月の日	yes
+chrono	1221	月末	2026-12-17	2026-12-31	NULL		null				2026-12-17	月末	yes
+chrono	1222	来月末	2026-12-20	2027-01-31	NULL		null				2026-12-20	月末	yes
+chrono	1223	再来月末	2026-01-31	2026-03-31	NULL		null				2026-01-31	月末	yes
+chrono	1224	月末	2026-12-31	2026-12-31	NULL		null				2026-12-31	月末	yes
+chrono	1225	来月末	2027-02-28	2027-03-31	NULL		null				2027-02-28	月末	yes
+chrono	1226	再来月末	2024-02-29	2024-04-30	NULL		null				2024-02-29	月末	yes
+chrono	1227	月末	2028-02-29	2028-02-29	NULL		null				2028-02-29	月末	yes
+chrono	1228	来月末	2026-06-30	2026-07-31	NULL		null				2026-06-30	月末	yes
+chrono	1229	再来月末	2025-12-29	2026-02-28	NULL		null				2025-12-29	月末	yes
+chrono	1230	月末	2027-12-31	2027-12-31	NULL		null				2027-12-31	月末	yes
+chrono	1231	来月末	2028-01-01	2028-02-29	NULL		null				2028-01-01	月末	yes
+chrono	1232	再来月末	2026-03-01	2026-05-31	NULL		null				2026-03-01	月末	yes
+chrono	1233	月末	2026-11-30	2026-11-30	NULL		null				2026-11-30	月末	yes
+chrono	1234	来月末	2027-03-31	2027-04-30	NULL		null				2027-03-31	月末	yes
+chrono	1235	再来月末	2024-03-01	2024-05-31	NULL		null				2024-03-01	月末	yes
+chrono	1236	月末	2029-01-01	2029-01-31	NULL		null				2029-01-01	月末	yes
+chrono	1237	来月末	2026-12-17	2027-01-31	NULL		null				2026-12-17	月末	yes
+chrono	1238	再来月末	2026-12-20	2027-02-28	NULL		null				2026-12-20	月末	yes
+chrono	1239	月末	2026-01-31	2026-01-31	NULL		null				2026-01-31	月末	yes
+chrono	1240	来月末	2026-12-31	2027-01-31	NULL		null				2026-12-31	月末	yes
+chrono	1241	21	2026-12-17	AMBIGUOUS	NULL		null				2026-12-17	罠:曖昧	yes
+chrono	1242	22	2026-12-20	AMBIGUOUS	NULL		null				2026-12-20	罠:曖昧	yes
+chrono	1243	23	2025-12-29	AMBIGUOUS	NULL		null				2025-12-29	罠:曖昧	yes
+chrono	1244	24	2025-12-29	AMBIGUOUS	NULL		null				2025-12-29	罠:曖昧	yes
+chrono	1245	25	2025-12-29	AMBIGUOUS	NULL		null				2025-12-29	罠:曖昧	yes
+chrono	1246	26	2025-12-29	AMBIGUOUS	NULL		null				2025-12-29	罠:曖昧	yes
+chrono	1247	27	2025-12-29	AMBIGUOUS	NULL		null				2025-12-29	罠:曖昧	yes
+chrono	1248	28	2025-12-29	AMBIGUOUS	NULL		null				2025-12-29	罠:曖昧	yes
+chrono	1249	29	2025-12-29	AMBIGUOUS	NULL		null				2025-12-29	罠:曖昧	yes
+chrono	1250	30	2028-01-01	AMBIGUOUS	NULL		null				2028-01-01	罠:曖昧	yes
+chrono	1251	31	2028-01-01	AMBIGUOUS	NULL		null				2028-01-01	罠:曖昧	yes
+chrono	1252	2月30日	2026-12-17	REJECT	NULL		null				2026-12-17	罠:存在しない日	yes
+chrono	1253	2月31日	2026-12-20	REJECT	NULL		null				2026-12-20	罠:存在しない日	yes
+chrono	1254	4月31日	2026-01-31	REJECT	NULL		null				2026-01-31	罠:存在しない日	yes
+chrono	1255	6月31日	2026-12-31	REJECT	NULL		null				2026-12-31	罠:存在しない日	yes
+chrono	1256	9月31日	2027-02-28	REJECT	NULL		null				2027-02-28	罠:存在しない日	yes
+chrono	1257	11月31日	2024-02-29	REJECT	NULL		null				2024-02-29	罠:存在しない日	yes
+chrono	1258	2026-02-29	2028-02-29	REJECT	NULL		null				2028-02-29	罠:存在しない日	yes
+chrono	1259	2027-02-29	2026-06-30	REJECT	NULL		null				2026-06-30	罠:存在しない日	yes
+chrono	1260	2026年2月29日	2025-12-29	REJECT	NULL		null				2025-12-29	罠:存在しない日	yes
+chrono	1261	2027年2月30日	2027-12-31	REJECT	NULL		null				2027-12-31	罠:存在しない日	yes
+chrono	1262	2023-02-29	2028-01-01	REJECT	NULL		null				2028-01-01	罠:存在しない日	yes
+chrono	1263	2026/04/31	2026-03-01	REJECT	NULL		null				2026-03-01	罠:存在しない日	yes
+chrono	1264	2026/13/01	2026-11-30	REJECT	MIS	部分一致	single	2026-06-13	6/13		2026-11-30	罠:存在しない日	yes
+chrono	1265	13月1日	2027-03-31	REJECT	NULL		null				2027-03-31	罠:存在しない日	yes
+chrono	1266	12月32日	2024-03-01	REJECT	NULL		null				2024-03-01	罠:存在しない日	yes
+chrono	1267	2026-00-10	2029-01-01	REJECT	NULL		null				2029-01-01	罠:存在しない日	yes
+chrono	1268	2026-01-00	2026-12-17	REJECT	NULL		null				2026-12-17	罠:存在しない日	yes
+chrono	1269	2026-04-31	2026-12-20	REJECT	NULL		null				2026-12-20	罠:存在しない日	yes
+chrono	1270	2026年4月31日	2026-01-31	REJECT	NULL		null				2026-01-31	罠:存在しない日	yes
+chrono	1271	2024-02-30	2026-12-31	REJECT	NULL		null				2026-12-31	罠:存在しない日	yes
+chrono	1272	2028-02-30	2027-02-28	REJECT	NULL		null				2027-02-28	罠:存在しない日	yes
+chrono	1273	0月1日	2024-02-29	REJECT	NULL		null				2024-02-29	罠:存在しない日	yes
+chrono	1274	2026-13-01	2028-02-29	REJECT	NULL		null				2028-02-29	罠:存在しない日	yes
+chrono	1275	2026-12-32	2026-06-30	REJECT	NULL		null				2026-06-30	罠:存在しない日	yes
+chrono	1276	2026年13月1日	2025-12-29	REJECT	NULL		null				2025-12-29	罠:存在しない日	yes
+chrono	1277	1899-12-31	2026-12-17	REJECT	MIS		single	1899-12-31	1899-12-31		2026-12-17	罠:範囲外	yes
+chrono	1278	2101-01-01	2026-12-20	REJECT	MIS		single	2101-01-01	2101-01-01		2026-12-20	罠:範囲外	yes
+chrono	1279	1899/12/31	2026-01-31	REJECT	MIS		single	1899-12-31	1899/12/31		2026-01-31	罠:範囲外	yes
+chrono	1280	2101年1月1日	2026-12-31	REJECT	MIS		single	2101-01-01	2101年1月1日		2026-12-31	罠:範囲外	yes
+chrono	1281	1899年12月31日	2027-02-28	REJECT	MIS		single	1899-12-31	1899年12月31日		2027-02-28	罠:範囲外	yes
+chrono	1282	1800-01-01	2024-02-29	REJECT	MIS		single	1800-01-01	1800-01-01		2024-02-29	罠:範囲外	yes
+chrono	1283	2200-12-31	2028-02-29	REJECT	MIS		single	2200-12-31	2200-12-31		2028-02-29	罠:範囲外	yes
+chrono	1284	2101-12-31	2026-06-30	REJECT	MIS		single	2101-12-31	2101-12-31		2026-06-30	罠:範囲外	yes
+chrono	1285	1899-01-01	2025-12-29	REJECT	MIS		single	1899-01-01	1899-01-01		2025-12-29	罠:範囲外	yes
+chrono	1286	2101-06-15	2027-12-31	REJECT	MIS		single	2101-06-15	2101-06-15		2027-12-31	罠:範囲外	yes
+chrono	1287	1700年8月15日	2028-01-01	REJECT	MIS		single	1700-08-15	1700年8月15日		2028-01-01	罠:範囲外	yes
+chrono	1288	2200年2月28日	2026-03-01	REJECT	MIS		single	2200-02-28	2200年2月28日		2026-03-01	罠:範囲外	yes
+chrono	1289	あすた	2026-12-17	NO_PARSE_OR_SUGGEST	NULL		null				2026-12-17	罠:誤字	yes
+chrono	1290	あしたた	2026-12-20	NO_PARSE_OR_SUGGEST	MIS	部分一致	single	2026-12-21	あした		2026-12-20	罠:誤字	yes
+chrono	1291	あしだ	2026-01-31	NO_PARSE_OR_SUGGEST	NULL		null				2026-01-31	罠:誤字	yes
+chrono	1292	あさいって	2026-12-31	NO_PARSE_OR_SUGGEST	NULL		null				2026-12-31	罠:誤字	yes
+chrono	1293	あさて	2027-02-28	NO_PARSE_OR_SUGGEST	NULL		null				2027-02-28	罠:誤字	yes
+chrono	1294	きにう	2024-02-29	NO_PARSE_OR_SUGGEST	NULL		null				2024-02-29	罠:誤字	yes
+chrono	1295	きおう	2028-02-29	NO_PARSE_OR_SUGGEST	NULL		null				2028-02-29	罠:誤字	yes
+chrono	1296	おといと	2026-06-30	NO_PARSE_OR_SUGGEST	NULL		null				2026-06-30	罠:誤字	yes
+chrono	1297	おとといー	2025-12-29	NO_PARSE_OR_SUGGEST	NULL		null				2025-12-29	罠:誤字	yes
+chrono	1298	今日あ	2027-12-31	NO_PARSE_OR_SUGGEST	MIS	部分一致	single	2027-12-31	今日		2027-12-31	罠:誤字	yes
+chrono	1299	明日い	2028-01-01	NO_PARSE_OR_SUGGEST	MIS	部分一致	single	2028-01-02	明日		2028-01-01	罠:誤字	yes
+chrono	1300	みょうにち	2026-03-01	NO_PARSE_OR_SUGGEST	NULL		null				2026-03-01	罠:誤字	yes
+chrono	1301	みょうごにち	2026-11-30	NO_PARSE_OR_SUGGEST	NULL		null				2026-11-30	罠:誤字	yes
+chrono	1302	3にちご	2027-03-31	NO_PARSE_OR_SUGGEST	NULL		null				2027-03-31	罠:誤字	yes
+chrono	1303	5にちこ	2024-03-01	NO_PARSE_OR_SUGGEST	NULL		null				2024-03-01	罠:誤字	yes
+chrono	1304	2しゅうかんこ	2029-01-01	NO_PARSE_OR_SUGGEST	NULL		null				2029-01-01	罠:誤字	yes
+chrono	1305	1かげつご	2026-12-17	NO_PARSE_OR_SUGGEST	NULL		null				2026-12-17	罠:誤字	yes
+chrono	1306	2ねんこ	2026-12-20	NO_PARSE_OR_SUGGEST	NULL		null				2026-12-20	罠:誤字	yes
+chrono	1307	10にちご	2026-01-31	NO_PARSE_OR_SUGGEST	NULL		null				2026-01-31	罠:誤字	yes
+chrono	1308	4にちご	2026-12-31	NO_PARSE_OR_SUGGEST	NULL		null				2026-12-31	罠:誤字	yes
+chrono	1309	令和8年12月25日	2026-12-17	2026-12-25	OK		single	2026-12-25	令和8年12月25日		2026-12-17	読まない:元号	no
+chrono	1310	平成31年4月30日	2026-12-20	2019-04-30	OK		single	2019-04-30	平成31年4月30日		2026-12-20	読まない:元号	no
+chrono	1311	令和元年5月1日	2026-01-31	2019-05-01	OK		single	2019-05-01	令和元年5月1日		2026-01-31	読まない:元号	no
+chrono	1312	令和7年12月25日	2026-12-31	2025-12-25	OK		single	2025-12-25	令和7年12月25日		2026-12-31	読まない:元号	no
+chrono	1313	2026-12-25 15時	2026-12-17	2026-12-25	OK		single	2026-12-25	2026-12-25 15時		2026-12-17	読まない:時刻	no
+chrono	1314	明日15時	2026-12-20	2026-12-21	OK		single	2026-12-21	明日15時		2026-12-20	読まない:時刻	no
+chrono	1315	2026/12/25 09:30	2026-01-31	2026-12-25	OK		single	2026-12-25	2026/12/25 09:30		2026-01-31	読まない:時刻	no
+chrono	1316	2026年12月25日 9時	2026-12-31	2026-12-25	OK		single	2026-12-25	2026年12月25日 9時		2026-12-31	読まない:時刻	no
+chrono	1317	今週中	2026-12-17	AMBIGUOUS	NULL		null				2026-12-17	読まない:期間	no
+chrono	1318	来年1月	2026-12-20	AMBIGUOUS	NULL		null				2026-12-20	読まない:期間	no
+chrono	1319	来月中	2026-01-31	AMBIGUOUS	NULL		null				2026-01-31	読まない:期間	no
+chrono	1320	今年中	2026-12-31	AMBIGUOUS	NULL		null				2026-12-31	読まない:期間	no
+chrono	1321	3営業日後	2026-12-17	AMBIGUOUS	NULL		null				2026-12-17	読まない:営業日	no
+chrono	1322	1営業日後	2026-12-20	AMBIGUOUS	NULL		null				2026-12-20	読まない:営業日	no
+chrono	1323	5営業日後	2026-01-31	AMBIGUOUS	NULL		null				2026-01-31	読まない:営業日	no
+chrono	1324	翌営業日	2026-12-31	AMBIGUOUS	NULL		null				2026-12-31	読まない:営業日	no

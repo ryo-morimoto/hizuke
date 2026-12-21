@@ -36,6 +36,8 @@ pnpm test:ui --project=chromium tests/ui/examples/react-aria-combobox.spec.ts
   候補にする。候補の文字は `label + ISO 日付 + 曜日` で、`selected` が -1 のときはどれも選ばない。
 - 入力が空でないときは候補の最後にカレンダーの行を足す。読めないときもこの行を残す（D-005・D-080）。
 - 週の始まりは `reader.resolvePolicy()` の結果から引く（D-090・D-099）。
+- 共有の `@hizuke/locale-ja` は変えず、例側の薄い包みで `weekReckoning === 'mon'` のときだけ
+  既定候補 `start-of-next-week` の表示を D-071 の言い方に合わせる。
 
 ## 包み方
 

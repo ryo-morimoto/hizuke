@@ -31,7 +31,18 @@ import { createDateReader } from 'hizuke'
 import { jaLocalePack } from '@hizuke/locale-ja'
 import { businessPolicy } from './policy.js'
 
-const reader = createDateReader(jaLocalePack)
+/**
+ * 共有の ja の束は変えず、この例の読みの週（月曜始まり）に合わせて既定候補の表示だけを整える。
+ */
+const exampleLocalePack = {
+  ...jaLocalePack,
+  defaultLabel(token, resolved) {
+    if (token === 'start-of-next-week' && resolved.weekReckoning === 'mon') return '来週の月曜'
+    return jaLocalePack.defaultLabel?.(token, resolved) ?? token
+  },
+}
+
+const reader = createDateReader(exampleLocalePack)
 const resolvedPolicy = reader.resolvePolicy({ locale: 'ja-JP', policy: businessPolicy })
 const BUSY_KEYS = new Set(['Enter', 'Tab', 'Escape', 'ArrowUp', 'ArrowDown'])
 const WEEKDAY_LABELS = ['日', '月', '火', '水', '木', '金', '土']

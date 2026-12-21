@@ -13,7 +13,7 @@ const DEFAULT_LABELS: Record<DefaultToken, string> = {
   today: '今日',
   'offset:+1d': '明日',
   'offset:+2d': '明後日',
-  'start-of-next-week': '来週の月曜',
+  'start-of-next-week': '来週の初日',
   'offset:+7d': '1週間後',
   'end-of-month': '今月末',
 }
