@@ -27,12 +27,22 @@ export default defineConfig({
     { name: 'webkit', use: { browserName: 'webkit' } },
     { name: 'firefox', use: { browserName: 'firefox' } },
   ],
-  webServer: {
-    command: 'node tests/fixtures/ui/server.mjs',
-    url: baseURL,
-    reuseExistingServer: !process.env.CI,
-    timeout: 15_000,
-    stdout: 'ignore',
-    stderr: 'pipe',
-  },
+  webServer: [
+    {
+      command: 'node tests/fixtures/ui/server.mjs',
+      url: baseURL,
+      reuseExistingServer: !process.env.CI,
+      timeout: 15_000,
+      stdout: 'ignore',
+      stderr: 'pipe',
+    },
+    {
+      command: 'pnpm --filter @hizuke/example-react-aria-combobox dev',
+      url: 'http://127.0.0.1:5181/',
+      reuseExistingServer: !process.env.CI,
+      timeout: 30_000,
+      stdout: 'ignore',
+      stderr: 'pipe',
+    },
+  ],
 })

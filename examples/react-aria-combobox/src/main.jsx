@@ -7,11 +7,11 @@ function App() {
   const record = (source, key) => setHostLog((log) => [...log, `${source}:${key}`])
 
   return (
-    <main>
-      <h1>hizuke S2 スパイク: React Aria ComboBox</h1>
-      <p>ダミー候補で、キー・IME・ARIA とカレンダー接続の包み方を確かめる最小の入力欄。</p>
+    <main data-live-announcer="true">
+      <h1>hizuke example: React Aria ComboBox</h1>
+      <p>React Aria の ComboBox と Calendar に hizuke の読み取りを接続した例。</p>
 
-      <h2>表のセル（開始モード: 打ち始め / 空白 / Alt+↓ で開く）</h2>
+      <h2>表のセル（起動モード: 打ち始め / 空白 / Alt+↓ で開く）</h2>
       <table>
         <tbody>
           <tr>
@@ -20,20 +20,23 @@ function App() {
                 scene="table-cell"
                 inputId="cell-1"
                 label="日付1"
-                onHostKey={(key) => {
-                  record('table-cell-1', key)
-                  document.getElementById('cell-2')?.focus()
-                }}
+                onHostEnter={() => document.getElementById('cell-2')?.focus()}
+                onHostKey={(key) => record('table-cell-1', key)}
               />
             </td>
             <td>
-              <DateInput scene="table-cell" inputId="cell-2" label="日付2" onHostKey={(key) => record('table-cell-2', key)} />
+              <DateInput
+                scene="table-cell"
+                inputId="cell-2"
+                label="日付2"
+                onHostKey={(key) => record('table-cell-2', key)}
+              />
             </td>
           </tr>
         </tbody>
       </table>
 
-      <h2>フォームの欄（開始モード: focus で開く）</h2>
+      <h2>フォームの欄（即時モード: focus で開く）</h2>
       <form
         onSubmit={(e) => {
           e.preventDefault()

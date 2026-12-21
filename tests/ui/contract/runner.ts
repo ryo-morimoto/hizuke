@@ -232,7 +232,8 @@ async function readAnnouncement(page: Page): Promise<string | null> {
       const style = getComputedStyle(html)
       if (style.display === 'none' || style.visibility === 'hidden') return false
       const rect = html.getBoundingClientRect()
-      return rect.width > 0 && rect.height > 0
+      // 1px 幅の live region は画面に出さず読み上げ専用にする部品の慣習。
+      return rect.width > 1 && rect.height > 1
     }
     const texts = [...document.querySelectorAll('[role="status"], [aria-live]')]
       .filter(isVisible)
@@ -278,7 +279,10 @@ async function readAriaInfo(page: Page): Promise<{
       .filter(isVisible)
       .map((element) => (element.textContent ?? '').replace(/\s+/g, ' ').trim())
       .filter(Boolean)
-    const dayInDialog = active !== null && dialog !== null && dialog.contains(active) && active.tagName === 'BUTTON'
+    const dayIsButton =
+      active !== null &&
+      (active.tagName === 'BUTTON' || active.getAttribute('role') === 'button')
+    const dayInDialog = active !== null && dialog !== null && dialog.contains(active) && dayIsButton
     return {
       comboboxVisible: isVisible(combobox),
       expanded: combobox?.getAttribute('aria-expanded') ?? null,

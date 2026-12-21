@@ -8,7 +8,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@hizuke/locale-ja": "workspace:*",
     "@internationalized/date": "3.12.4",
+    "hizuke": "workspace:*",
     "react": "19.3.1",
     "react-aria-components": "1.23.0",
     "react-dom": "19.3.1"
