@@ -37,6 +37,14 @@ export default defineConfig({
       stderr: 'pipe',
     },
     {
+      command: 'pnpm --filter @hizuke/example-react-aria-combobox dev',
+      url: 'http://127.0.0.1:5181/',
+      reuseExistingServer: !process.env.CI,
+      timeout: 30_000,
+      stdout: 'ignore',
+      stderr: 'pipe',
+    },
+    {
       command: 'pnpm --filter @hizuke/example-shadcn-baseui-command dev',
       url: 'http://127.0.0.1:5182/',
       reuseExistingServer: !process.env.CI,
