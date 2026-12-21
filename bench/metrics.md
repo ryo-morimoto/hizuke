@@ -2,7 +2,7 @@
 
 **結論:** draft では、47 件の bench の値（hizuke の黙った読み違え 0/47、罠 0/15、仕様の「読める入力」の一意な日付で false rejection 0/26、0 件の片側 95% 上限 6.2%）を、前提と限界つきで出す。影響は推計式と数値の範囲で示し、一つの断定的な数字にはしない。draft の前に corpus を 300 件以上に広げ、target workflow の実入力 10〜20 件を held-out として確かめる。利用者実験と 2 人目のラベル付けは alpha に回す。
 
-決定は [`data/decisions.yaml`](../data/decisions.yaml) の D-123。数値は次のコマンドで出し直す。
+決定は [`data/decisions.yaml`](../data/decisions.yaml) の D-123。draft の実際の数値と影響の説明は [`results/impact.md`](results/impact.md) にある。数値は次のコマンドで出し直す。
 全量は `bench/results/metrics.md` と `artifacts/bench/metrics.md` に書き、コンソールにはサマリだけを出す。
 
 ```sh

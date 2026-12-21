@@ -24,7 +24,7 @@ const artifactsRoot = resolve(
 )
 const TODAY = '2026-12-17'
 const TIMEZONE = 'Asia/Tokyo'
-const SETS = ['main', 'extra']
+const SETS = ['main', 'extra', 'draft']
 
 function ensureBuilt() {
   const result = spawnSync('pnpm', ['run', 'build'], {
@@ -191,12 +191,14 @@ function writeProvenance(gitStart) {
   const artifactFiles = [
     ...rawFiles,
     resolve(artifactsRoot, 'matrix.md'),
+    resolve(artifactsRoot, 'draft-matrix.md'),
     resolve(artifactsRoot, 'summary.json'),
     resolve(artifactsRoot, 'metrics.md'),
   ]
   const outputFiles = [
     resolve(resultsRoot, 'main.tsv'),
     resolve(resultsRoot, 'extra.tsv'),
+    resolve(resultsRoot, 'draft.tsv'),
     resolve(resultsRoot, 'matrix.md'),
     resolve(resultsRoot, 'metrics.md'),
   ]

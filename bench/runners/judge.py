@@ -40,6 +40,14 @@ LIBS = [  # key, display, file
     ('rec_zh', '(参考)Recognizers JS zh-cn', 'recognizers_zh'),
 ]
 
+# 拡張 corpus（D-123）は S3 の範囲どおり hizuke と chrono-node だけを測る。
+DRAFT_LIBS = [lib for lib in LIBS if lib[0] in ('hizuke', 'chrono')]
+SETS = [
+    ('main', LIBS),
+    ('extra', LIBS),
+    ('draft', DRAFT_LIBS),
+]
+
 
 def strip_particle(s):
     return re.sub(r'(に|です|で)$', '', s.strip())
@@ -197,7 +205,7 @@ def extra_columns(fieldnames):
     return [name for name in (fieldnames or []) if name not in CORPUS_COLUMNS]
 
 
-def run(corpus, dirn, outname, results_dir=None):
+def run(corpus, dirn, outname, results_dir=None, libs=None):
     with open(corpus, encoding='utf-8') as fh:
         reader = csv.DictReader(fh, delimiter='\t')
         fieldnames = list(reader.fieldnames or [])
@@ -211,7 +219,7 @@ def run(corpus, dirn, outname, results_dir=None):
         'lib', 'id', 'input', 'base', 'expected', 'class', 'flag', 'kind',
         'dates', 'matched', 'note',
     ] + extras]
-    for key, disp, f in LIBS:
+    for key, disp, f in (libs or LIBS):
         data = load(dirn, key, f)
         for r in rows:
             i = int(r['id'])
@@ -265,13 +273,13 @@ def matrix(rows, res, keys):
     return h
 
 
-def set_summary(rows, res):
+def set_summary(rows, res, libs=None):
     traps = [int(r['id']) for r in rows if r['expected'] in TRAPS]
     summary = OrderedDict()
     summary['n'] = len(rows)
     summary['traps'] = len(traps)
     summary['libraries'] = OrderedDict()
-    for key, disp, f in LIBS:
+    for key, disp, f in (libs or LIBS):
         counts = OrderedDict(
             display=disp,
             correct=0,
@@ -301,9 +309,9 @@ def set_summary(rows, res):
     return summary
 
 
-def counts(summary):
+def counts(summary, libs=None):
     out = '| ライブラリ | 正しい | 黙った読み違え | 読まない | 候補として複数 | 罠での黙った読み違え |\n|---|---|---|---|---|---|\n'
-    for key, disp, f in LIBS:
+    for key, disp, f in (libs or LIBS):
         c = summary['libraries'][key]
         out += '| %s | %d%s | %d | %d | %d | %d/%d |\n' % (
             disp,
@@ -320,20 +328,34 @@ def counts(summary):
 
 if __name__ == '__main__':
     os.makedirs(ARTIFACTS, exist_ok=True)
-    rows, res = run(os.path.join(B, 'corpus', 'main.tsv'), 'main', 'main.tsv')
-    rows2, res2 = run(os.path.join(B, 'corpus', 'extra.tsv'), 'extra', 'extra.tsv')
-    summary = {
-        'schema': 1,
-        'sets': {
-            'main': set_summary(rows, res),
-            'extra': set_summary(rows2, res2),
-        },
-    }
+    all_rows = {}
+    all_res = {}
+    summary = {'schema': 1, 'sets': {}}
+    for set_name, libs in SETS:
+        corpus_path = os.path.join(B, 'corpus', set_name + '.tsv')
+        if not os.path.exists(corpus_path):
+            continue
+        rows, res = run(corpus_path, set_name, set_name + '.tsv', libs=libs)
+        all_rows[set_name] = rows
+        all_res[set_name] = res
+        summary['sets'][set_name] = set_summary(rows, res, libs)
+        keys = [key for key, disp, f in libs]
+        md = '## %s matrix\n' % set_name + matrix(rows, res, keys)
+        md += '\n## %s counts\n' % set_name + counts(summary['sets'][set_name], libs)
+        if set_name == 'draft':
+            with open(os.path.join(ARTIFACTS, 'draft-matrix.md'), 'w', encoding='utf-8') as fh:
+                fh.write(md)
+        else:
+            matrix_path = os.path.join(ARTIFACTS, set_name + '-matrix.md')
+            with open(matrix_path, 'w', encoding='utf-8') as fh:
+                fh.write(md)
+
+    # 既存 47 件の matrix.md（main と extra）は従来どおり残す。
     keys = ['hizuke', 'chrono', 'sugar', 'dateparser', 'rec_js', 'whichtime', 'rosetta', 'jatimex', 'japanese_date']
-    md = '## main matrix\n' + matrix(rows, res, keys)
-    md += '\n## variants\n' + matrix(rows, res, ['chrono_fwd', 'sugar_future', 'dateparser_future', 'rec_py', 'rec_js_nofb', 'rec_zh'])
+    md = '## main matrix\n' + matrix(all_rows['main'], all_res['main'], keys)
+    md += '\n## variants\n' + matrix(all_rows['main'], all_res['main'], ['chrono_fwd', 'sugar_future', 'dateparser_future', 'rec_py', 'rec_js_nofb', 'rec_zh'])
     md += '\n## counts\n' + counts(summary['sets']['main'])
-    md += '\n## extra matrix\n' + matrix(rows2, res2, keys + ['chrono_fwd', 'dateparser_future'])
+    md += '\n## extra matrix\n' + matrix(all_rows['extra'], all_res['extra'], keys + ['chrono_fwd', 'dateparser_future'])
     md += '\n## extra counts\n' + counts(summary['sets']['extra'])
     with open(os.path.join(B, 'results', 'matrix.md'), 'w', encoding='utf-8') as fh:
         fh.write(md)
@@ -359,5 +381,5 @@ if __name__ == '__main__':
                 set_summary_value['traps'],
             )
         )
-    print('[bench] 確定結果: bench/results/main.tsv, bench/results/extra.tsv, bench/results/matrix.md')
-    print('[bench] 全量: artifacts/bench/matrix.md, artifacts/bench/summary.json')
+    print('[bench] 確定結果: bench/results/main.tsv, bench/results/extra.tsv, bench/results/draft.tsv, bench/results/matrix.md')
+    print('[bench] 全量: artifacts/bench/matrix.md, artifacts/bench/draft-matrix.md, artifacts/bench/summary.json')

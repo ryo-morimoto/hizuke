@@ -17,9 +17,19 @@ ARTIFACTS = os.path.abspath(
     os.environ.get('BENCH_ARTIFACTS') or os.path.join(ROOT, 'artifacts', 'bench')
 )
 TRAPS = {'AMBIGUOUS', 'REJECT', 'NO_PARSE_OR_SUGGEST'}
+ALL_SETS = ('main', 'extra', 'draft')
 # packages/hizuke/README.md の「読まない入力（今）」に入っている一意の日付:
 # 元号4件（main 31, extra 101-103）と時刻2件（main 33, extra 104）。
 UNSUPPORTED_IDS = {31, 33, 101, 102, 103, 104}
+
+
+def is_unsupported(i, row):
+    flag = (row.get('supported') or '').strip().lower()
+    if flag in ('no', 'false', '0'):
+        return True
+    if flag in ('yes', 'true', '1'):
+        return False
+    return i in UNSUPPORTED_IDS
 
 DISPLAY = {
     'hizuke': 'hizuke',
@@ -40,10 +50,12 @@ DISPLAY = {
 }
 
 
-def load_corpus():
+def load_corpus(sets=ALL_SETS):
     rows = OrderedDict()
-    for name in ('main', 'extra'):
+    for name in sets:
         path = os.path.join(B, 'corpus', name + '.tsv')
+        if not os.path.exists(path):
+            continue
         with open(path, encoding='utf-8') as f:
             for r in csv.DictReader(f, delimiter='\t'):
                 r['id'] = int(r['id'])
@@ -52,16 +64,39 @@ def load_corpus():
     return rows
 
 
-def load_results():
+def load_results(sets=ALL_SETS):
     libs = OrderedDict()
-    for name in ('main', 'extra'):
+    for name in sets:
         path = os.path.join(B, 'results', name + '.tsv')
+        if not os.path.exists(path):
+            continue
         with open(path, encoding='utf-8') as f:
             for r in csv.DictReader(f, delimiter='\t'):
                 r['id'] = int(r['id'])
-                r['set'] = name
                 libs.setdefault(r['lib'], {})[r['id']] = r
     return libs
+
+
+def complete_libs(corpus, results):
+    """corpus の全 id の結果を持つライブラリだけを残す。"""
+    ids = set(corpus)
+    return OrderedDict(
+        (lib, rows) for lib, rows in results.items()
+        if ids <= set(rows)
+    )
+
+
+def subset(corpus, results, set_names):
+    """指定したセットだけの corpus と、その全 id を持つ結果を返す。"""
+    sub_corpus = OrderedDict(
+        (i, r) for i, r in corpus.items() if r['set'] in set_names
+    )
+    sub_results = OrderedDict(
+        (lib, dict((i, rows[i]) for i in sub_corpus))
+        for lib, rows in results.items()
+        if set(sub_corpus) <= set(rows)
+    )
+    return sub_corpus, sub_results
 
 
 def split_dates(text):
@@ -104,8 +139,8 @@ def summarize(corpus, results):
     for expected in ('AMBIGUOUS', 'REJECT', 'NO_PARSE_OR_SUGGEST'):
         trap_kinds[expected] = sum(1 for i in ids if corpus[i]['expected'] == expected)
     unique = [i for i in ids if corpus[i]['expected'] not in TRAPS]
-    supported = [i for i in unique if i not in UNSUPPORTED_IDS]
-    unsupported = [i for i in unique if i in UNSUPPORTED_IDS]
+    supported = [i for i in unique if not is_unsupported(i, corpus[i])]
+    unsupported = [i for i in unique if is_unsupported(i, corpus[i])]
     for lib, rows in results.items():
         missing = [i for i in ids if i not in rows]
         if missing:
@@ -147,19 +182,17 @@ def summarize(corpus, results):
                 fr = cls in ('NULL', 'MULTI-')
                 if fr:
                     d['false_rejection_all'] += 1
-                    if i in UNSUPPORTED_IDS:
-                        pass
-                    else:
+                    if not is_unsupported(i, corpus[i]):
                         d['false_rejection_supported'] += 1
                 if cls == 'MULTI+':
                     d['deferred_selection_supported'] += 1
                 if exp in dates[:1]:
                     d['coverage_k1_all'] += 1
-                    if i not in UNSUPPORTED_IDS:
+                    if not is_unsupported(i, corpus[i]):
                         d['coverage_k1_supported'] += 1
                 if exp in dates[:3]:
                     d['coverage_k3_all'] += 1
-                    if i not in UNSUPPORTED_IDS:
+                    if not is_unsupported(i, corpus[i]):
                         d['coverage_k3_supported'] += 1
         d['silent_wrong_flags'] = {
             i: (rows[i]['class'] == 'MIS') for i in ids
@@ -173,16 +206,25 @@ def summarize(corpus, results):
     return out
 
 
+def present_sets(corpus):
+    return [name for name in ALL_SETS if any(r['set'] == name for r in corpus.values())]
+
+
 def category_counts(corpus, results):
     """正しい / 黙った読み違え / 読まない / 候補として複数 / 罠での読み違えを数える。"""
     out = OrderedDict()
+    sets = present_sets(corpus)
+    scopes = sets + ['all']
     for lib, rows in results.items():
         lib_out = OrderedDict()
-        for set_name in ('main', 'extra', 'all'):
+        for set_name in scopes:
             ids = [
                 i for i in corpus
                 if set_name == 'all' or corpus[i]['set'] == set_name
             ]
+            # そのライブラリが全件を測っていないセットは飛ばす
+            if any(i not in rows for i in ids):
+                continue
             traps = [i for i in ids if corpus[i]['expected'] in TRAPS]
             d = OrderedDict(
                 n=len(ids),
@@ -210,15 +252,18 @@ def category_counts(corpus, results):
     return out
 
 
-def category_table(corpus, results, keys=None):
+def category_table(corpus, results, keys=None, scopes=None):
     cats = category_counts(corpus, results)
-    selected = list(cats) if keys is None else list(keys)
+    selected = list(cats) if keys is None else [k for k in keys if k in cats]
+    scopes = scopes or (present_sets(corpus) + ['all'])
     lines = [
         '| ライブラリ | セット | 件数 | 正しい | 黙った読み違え | 読まない | 候補として複数 | 罠での黙った読み違え |',
         '|---|---|---|---|---|---|---|---|',
     ]
     for lib in selected:
-        for set_name in ('main', 'extra', 'all'):
+        for set_name in scopes:
+            if set_name not in cats[lib]:
+                continue
             d = cats[lib][set_name]
             lines.append(
                 '| %s | %s | %d | %d | %d | %d | %d | %d/%d |'
@@ -254,10 +299,13 @@ def pct(k, n):
 def headline(corpus, results):
     s = summarize(corpus, results)
     lines = []
-    lines.append('# corpus: %d 件 (main %d, extra %d)' % (
+    set_counts = present_sets(corpus)
+    lines.append('# corpus: %d 件 (%s)' % (
         len(corpus),
-        sum(1 for r in corpus.values() if r['set'] == 'main'),
-        sum(1 for r in corpus.values() if r['set'] == 'extra')))
+        ', '.join(
+            '%s %d' % (name, sum(1 for r in corpus.values() if r['set'] == name))
+            for name in set_counts
+        )))
     sample = next(iter(s.values()))
     lines.append('# traps: %d 件 (曖昧 %d, 存在しない日 %d, 誤字 %d)' % (
         sample['n_traps'],
@@ -269,7 +317,7 @@ def headline(corpus, results):
     hizuke = s.get('hizuke')
     if hizuke:
         lines.append('')
-        lines.append('## hizuke (D-123 で draft に出す値)')
+        lines.append('## hizuke')
         lines.append('silent wrong: %s / 罠 %s' % (
             pct(hizuke['silent_wrong'], hizuke['n']),
             pct(hizuke['trap_silent_wrong'], hizuke['n_traps'])))
@@ -296,16 +344,54 @@ def headline(corpus, results):
     return lines, s
 
 
-def report(corpus, results):
-    lines, s = headline(corpus, results)
-    lines.append('')
-    lines.append('## 件数（正しい / 黙った読み違え / 読まない / 候補として複数 / 罠での黙った読み違え）')
-    lines.append(category_table(corpus, results))
-    lines.append('')
-    lines.append('## 全ライブラリ')
-    lines.append('| ライブラリ | silent wrong | 罠 silent | false rejection (読める一意) | false rejection (全一意) | 候補網羅 k=1 (読める一意) |')
-    lines.append('|---|---|---|---|---|---|')
-    for key, d in s.items():
+def scope_table(corpus, results):
+    sets = present_sets(corpus)
+    scopes = [(name, {name}) for name in sets]
+    if 'main' in sets and 'extra' in sets:
+        scopes.append(('main+extra', {'main', 'extra'}))
+    if len(sets) > 1:
+        scopes.append(('all', set(sets)))
+    lines = [
+        '| スコープ | 件数 | 罠 | silent wrong | 罠 silent | 0 件上限 (全体/罠) | 読める一意 | false rejection | 候補網羅 k=1 | 候補網羅 k=3 | chrono-node ja との McNemar |',
+        '|---|---|---|---|---|---|---|---|---|---|---|',
+    ]
+    for label, names in scopes:
+        sub_corpus, sub_results = subset(corpus, results, names)
+        if not sub_corpus:
+            continue
+        sub_results = complete_libs(sub_corpus, sub_results)
+        summary = summarize(sub_corpus, sub_results)
+        h = summary.get('hizuke')
+        if h is None:
+            continue
+        mcnemar = '-'
+        comp = summary.get('chrono')
+        if comp:
+            b, c, p = compare(h['silent_wrong_flags'], comp['silent_wrong_flags'])
+            mcnemar = 'b=%d c=%d p=%.2f' % (b, c, p)
+        lines.append('| %s | %d | %d | %s | %s | %.1f%% / %.1f%% | %d | %s | %s | %s | %s |' % (
+            label,
+            h['n'],
+            h['n_traps'],
+            pct(h['silent_wrong'], h['n']),
+            pct(h['trap_silent_wrong'], h['n_traps']),
+            100.0 * upper_zero_one_sided(h['n']),
+            100.0 * upper_zero_one_sided(h['n_traps']),
+            h['n_supported'],
+            pct(h['false_rejection_supported'], h['n_supported']),
+            pct(h['coverage_k1_supported'], h['n_supported']),
+            pct(h['coverage_k3_supported'], h['n_supported']),
+            mcnemar,
+        ))
+    return '\n'.join(lines)
+
+
+def library_table(summary):
+    lines = [
+        '| ライブラリ | silent wrong | 罠 silent | false rejection (読める一意) | false rejection (全一意) | 候補網羅 k=1 (読める一意) |',
+        '|---|---|---|---|---|---|',
+    ]
+    for key, d in summary.items():
         lines.append('| %s | %s | %s | %s | %s | %s |' % (
             DISPLAY.get(key, key),
             pct(d['silent_wrong'], d['n']),
@@ -316,11 +402,74 @@ def report(corpus, results):
     return '\n'.join(lines)
 
 
+def category_breakdown(corpus, results, set_name='draft', lib='hizuke'):
+    """カテゴリ列を持つセットの件数と区分を数える（率は件数と上限だけ）。"""
+    rows = results.get(lib)
+    if rows is None:
+        return ''
+    ids = [i for i, r in corpus.items() if r['set'] == set_name and r.get('category')]
+    if not ids:
+        return ''
+    cats = OrderedDict()
+    for i in ids:
+        if i not in rows:
+            continue
+        name = corpus[i]['category']
+        d = cats.setdefault(name, OrderedDict(n=0, ok=0, mis=0, null=0, multi=0))
+        d['n'] += 1
+        cls = rows[i]['class']
+        if cls == 'OK':
+            d['ok'] += 1
+        elif cls == 'MIS':
+            d['mis'] += 1
+        elif cls == 'NULL':
+            d['null'] += 1
+        elif cls.startswith('MULTI'):
+            d['multi'] += 1
+    lines = [
+        '| カテゴリ (%s / %s) | 件数 | 正しい | 黙った読み違え | 読まない | 候補として複数 | 0 件上限 |' % (set_name, DISPLAY.get(lib, lib)),
+        '|---|---|---|---|---|---|---|',
+    ]
+    for name, d in cats.items():
+        upper = '%.1f%%' % (100.0 * upper_zero_one_sided(d['n'])) if d['mis'] == 0 else '-'
+        lines.append('| %s | %d | %d | %d | %d | %d | %s |' % (
+            name, d['n'], d['ok'], d['mis'], d['null'], d['multi'], upper))
+    return '\n'.join(lines)
+
+
+def report(corpus, results):
+    complete = complete_libs(corpus, results)
+    lines, s = headline(corpus, complete)
+    lines.append('')
+    lines.append('## セット別の主要指標')
+    lines.append(scope_table(corpus, results))
+    lines.append('')
+    lines.append('## 件数（正しい / 黙った読み違え / 読まない / 候補として複数 / 罠での黙った読み違え）')
+    lines.append(category_table(corpus, results))
+    lines.append('')
+    breakdown = category_breakdown(corpus, results)
+    if breakdown:
+        lines.append('## draft のカテゴリ別件数')
+        lines.append(breakdown)
+        lines.append('')
+    lines.append('## 全ライブラリ')
+    lines.append(library_table(s))
+    sets = set(present_sets(corpus))
+    if sets == {'main', 'extra', 'draft'}:
+        base_corpus, base_results = subset(corpus, results, {'main', 'extra'})
+        base_results = complete_libs(base_corpus, base_results)
+        lines.append('')
+        lines.append('## 既存 47 件 (main+extra) の全ライブラリ')
+        lines.append(library_table(summarize(base_corpus, base_results)))
+    return '\n'.join(lines)
+
+
 def brief(corpus, results):
-    lines, s = headline(corpus, results)
+    complete = complete_libs(corpus, results)
+    lines, s = headline(corpus, complete)
     lines.append('')
     lines.append('## hizuke の件数')
-    lines.append(category_table(corpus, results, ['hizuke']))
+    lines.append(category_table(corpus, complete, ['hizuke']))
     return '\n'.join(lines)
 
 

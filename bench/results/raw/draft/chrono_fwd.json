@@ -1,0 +1,2468 @@
+[
+ {
+  "id": 1001,
+  "results": [
+   {
+    "text": "2026-12-25",
+    "date": "2026-12-25",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Fri Dec 25 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1002,
+  "results": [
+   {
+    "text": "2027/1/12",
+    "date": "2027-01-12",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Tue Jan 12 2027 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1003,
+  "results": [
+   {
+    "text": "2024年2月29日",
+    "date": "2024-02-29",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Thu Feb 29 2024 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1004,
+  "results": []
+ },
+ {
+  "id": 1005,
+  "results": [
+   {
+    "text": "２０２８／１２／３１",
+    "date": "2028-12-31",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Sun Dec 31 2028 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1006,
+  "results": [
+   {
+    "text": "2025-04-01",
+    "date": "2025-04-01",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Tue Apr 01 2025 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1007,
+  "results": [
+   {
+    "text": "2027/2/28",
+    "date": "2027-02-28",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Sun Feb 28 2027 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1008,
+  "results": [
+   {
+    "text": "2029年3月15日",
+    "date": "2029-03-15",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Thu Mar 15 2029 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1009,
+  "results": []
+ },
+ {
+  "id": 1010,
+  "results": [
+   {
+    "text": "２０２８／０７／０４",
+    "date": "2028-07-04",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Tue Jul 04 2028 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1011,
+  "results": [
+   {
+    "text": "2025-10-31",
+    "date": "2025-10-31",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Fri Oct 31 2025 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1012,
+  "results": [
+   {
+    "text": "2027/6/30",
+    "date": "2027-06-30",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Wed Jun 30 2027 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1013,
+  "results": [
+   {
+    "text": "2024年12月31日",
+    "date": "2024-12-31",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Tue Dec 31 2024 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1014,
+  "results": []
+ },
+ {
+  "id": 1015,
+  "results": [
+   {
+    "text": "２０２８／０２／２９",
+    "date": "2028-02-29",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Tue Feb 29 2028 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1016,
+  "results": [
+   {
+    "text": "2027-11-01",
+    "date": "2027-11-01",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Mon Nov 01 2027 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1017,
+  "results": [
+   {
+    "text": "2025/2/28",
+    "date": "2025-02-28",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Fri Feb 28 2025 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1018,
+  "results": [
+   {
+    "text": "2026年9月23日",
+    "date": "2026-09-23",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Wed Sep 23 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1019,
+  "results": []
+ },
+ {
+  "id": 1020,
+  "results": [
+   {
+    "text": "２０２７／０８／０８",
+    "date": "2027-08-08",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Sun Aug 08 2027 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1021,
+  "results": [
+   {
+    "text": "1/12",
+    "date": "2027-01-12",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": false,
+    "iso": "Tue Jan 12 2027 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1022,
+  "results": [
+   {
+    "text": "12月25日",
+    "date": "2026-12-25",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": false,
+    "iso": "Fri Dec 25 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1023,
+  "results": [
+   {
+    "text": "3/3",
+    "date": "2026-03-03",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": false,
+    "iso": "Tue Mar 03 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1024,
+  "results": [
+   {
+    "text": "6月30日",
+    "date": "2027-06-30",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": false,
+    "iso": "Wed Jun 30 2027 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1025,
+  "results": [
+   {
+    "text": "12/31",
+    "date": "2027-12-31",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": false,
+    "iso": "Fri Dec 31 2027 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1026,
+  "results": [
+   {
+    "text": "1月1日",
+    "date": "2025-01-01",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": false,
+    "iso": "Wed Jan 01 2025 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1027,
+  "results": [
+   {
+    "text": "4/1",
+    "date": "2028-04-01",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": false,
+    "iso": "Sat Apr 01 2028 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1028,
+  "results": [
+   {
+    "text": "2月28日",
+    "date": "2027-02-28",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": false,
+    "iso": "Sun Feb 28 2027 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1029,
+  "results": [
+   {
+    "text": "5/5",
+    "date": "2026-05-05",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": false,
+    "iso": "Tue May 05 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1030,
+  "results": [
+   {
+    "text": "8月15日",
+    "date": "2028-08-15",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": false,
+    "iso": "Tue Aug 15 2028 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1031,
+  "results": [
+   {
+    "text": "9/23",
+    "date": "2028-09-23",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": false,
+    "iso": "Sat Sep 23 2028 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1032,
+  "results": [
+   {
+    "text": "10月10日",
+    "date": "2026-10-10",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": false,
+    "iso": "Sat Oct 10 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1033,
+  "results": [
+   {
+    "text": "11/3",
+    "date": "2027-11-03",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": false,
+    "iso": "Wed Nov 03 2027 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1034,
+  "results": [
+   {
+    "text": "7月7日",
+    "date": "2027-07-07",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": false,
+    "iso": "Wed Jul 07 2027 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1035,
+  "results": [
+   {
+    "text": "1/15",
+    "date": "2025-01-15",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": false,
+    "iso": "Wed Jan 15 2025 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1036,
+  "results": [
+   {
+    "text": "12月1日",
+    "date": "2029-12-01",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": false,
+    "iso": "Sat Dec 01 2029 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1037,
+  "results": [
+   {
+    "text": "2/14",
+    "date": "2027-02-14",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": false,
+    "iso": "Sun Feb 14 2027 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1038,
+  "results": [
+   {
+    "text": "3月21日",
+    "date": "2027-03-21",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": false,
+    "iso": "Sun Mar 21 2027 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1039,
+  "results": [
+   {
+    "text": "6/1",
+    "date": "2026-06-01",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": false,
+    "iso": "Mon Jun 01 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1040,
+  "results": [
+   {
+    "text": "9月1日",
+    "date": "2027-09-01",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": false,
+    "iso": "Wed Sep 01 2027 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1041,
+  "results": []
+ },
+ {
+  "id": 1042,
+  "results": []
+ },
+ {
+  "id": 1043,
+  "results": []
+ },
+ {
+  "id": 1044,
+  "results": []
+ },
+ {
+  "id": 1045,
+  "results": []
+ },
+ {
+  "id": 1046,
+  "results": []
+ },
+ {
+  "id": 1047,
+  "results": []
+ },
+ {
+  "id": 1048,
+  "results": []
+ },
+ {
+  "id": 1049,
+  "results": []
+ },
+ {
+  "id": 1050,
+  "results": []
+ },
+ {
+  "id": 1051,
+  "results": []
+ },
+ {
+  "id": 1052,
+  "results": []
+ },
+ {
+  "id": 1053,
+  "results": []
+ },
+ {
+  "id": 1054,
+  "results": []
+ },
+ {
+  "id": 1055,
+  "results": []
+ },
+ {
+  "id": 1056,
+  "results": []
+ },
+ {
+  "id": 1057,
+  "results": []
+ },
+ {
+  "id": 1058,
+  "results": []
+ },
+ {
+  "id": 1059,
+  "results": []
+ },
+ {
+  "id": 1060,
+  "results": []
+ },
+ {
+  "id": 1061,
+  "results": []
+ },
+ {
+  "id": 1062,
+  "results": []
+ },
+ {
+  "id": 1063,
+  "results": []
+ },
+ {
+  "id": 1064,
+  "results": []
+ },
+ {
+  "id": 1065,
+  "results": []
+ },
+ {
+  "id": 1066,
+  "results": []
+ },
+ {
+  "id": 1067,
+  "results": []
+ },
+ {
+  "id": 1068,
+  "results": []
+ },
+ {
+  "id": 1069,
+  "results": []
+ },
+ {
+  "id": 1070,
+  "results": []
+ },
+ {
+  "id": 1071,
+  "results": []
+ },
+ {
+  "id": 1072,
+  "results": []
+ },
+ {
+  "id": 1073,
+  "results": []
+ },
+ {
+  "id": 1074,
+  "results": []
+ },
+ {
+  "id": 1075,
+  "results": []
+ },
+ {
+  "id": 1076,
+  "results": []
+ },
+ {
+  "id": 1077,
+  "results": []
+ },
+ {
+  "id": 1078,
+  "results": []
+ },
+ {
+  "id": 1079,
+  "results": []
+ },
+ {
+  "id": 1080,
+  "results": []
+ },
+ {
+  "id": 1081,
+  "results": [
+   {
+    "text": "今日",
+    "date": "2026-12-17",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Thu Dec 17 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1082,
+  "results": [
+   {
+    "text": "明日",
+    "date": "2027-01-01",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Fri Jan 01 2027 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1083,
+  "results": [
+   {
+    "text": "あした",
+    "date": "2028-03-01",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Wed Mar 01 2028 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1084,
+  "results": []
+ },
+ {
+  "id": 1085,
+  "results": [
+   {
+    "text": "昨日",
+    "date": "2026-11-29",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Sun Nov 29 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1086,
+  "results": [
+   {
+    "text": "昨日",
+    "date": "2028-12-31",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Sun Dec 31 2028 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1087,
+  "results": [
+   {
+    "text": "今日",
+    "date": "2026-01-31",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Sat Jan 31 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1088,
+  "results": [
+   {
+    "text": "明日",
+    "date": "2024-03-01",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Fri Mar 01 2024 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1089,
+  "results": [
+   {
+    "text": "あした",
+    "date": "2025-12-30",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Tue Dec 30 2025 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1090,
+  "results": []
+ },
+ {
+  "id": 1091,
+  "results": [
+   {
+    "text": "昨日",
+    "date": "2024-02-29",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Thu Feb 29 2024 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1092,
+  "results": [
+   {
+    "text": "昨日",
+    "date": "2026-12-19",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Sat Dec 19 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1093,
+  "results": [
+   {
+    "text": "今日",
+    "date": "2027-02-28",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Sun Feb 28 2027 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1094,
+  "results": [
+   {
+    "text": "明日",
+    "date": "2026-07-01",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Wed Jul 01 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1095,
+  "results": [
+   {
+    "text": "あした",
+    "date": "2028-01-02",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Sun Jan 02 2028 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1096,
+  "results": []
+ },
+ {
+  "id": 1097,
+  "results": [
+   {
+    "text": "昨日",
+    "date": "2026-12-16",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Wed Dec 16 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1098,
+  "results": [
+   {
+    "text": "昨日",
+    "date": "2026-12-30",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Wed Dec 30 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1099,
+  "results": [
+   {
+    "text": "今日",
+    "date": "2028-02-29",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Tue Feb 29 2028 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1100,
+  "results": [
+   {
+    "text": "明日",
+    "date": "2028-01-01",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Sat Jan 01 2028 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1101,
+  "results": []
+ },
+ {
+  "id": 1102,
+  "results": []
+ },
+ {
+  "id": 1103,
+  "results": []
+ },
+ {
+  "id": 1104,
+  "results": []
+ },
+ {
+  "id": 1105,
+  "results": []
+ },
+ {
+  "id": 1106,
+  "results": []
+ },
+ {
+  "id": 1107,
+  "results": []
+ },
+ {
+  "id": 1108,
+  "results": []
+ },
+ {
+  "id": 1109,
+  "results": []
+ },
+ {
+  "id": 1110,
+  "results": []
+ },
+ {
+  "id": 1111,
+  "results": []
+ },
+ {
+  "id": 1112,
+  "results": []
+ },
+ {
+  "id": 1113,
+  "results": []
+ },
+ {
+  "id": 1114,
+  "results": []
+ },
+ {
+  "id": 1115,
+  "results": []
+ },
+ {
+  "id": 1116,
+  "results": []
+ },
+ {
+  "id": 1117,
+  "results": []
+ },
+ {
+  "id": 1118,
+  "results": []
+ },
+ {
+  "id": 1119,
+  "results": []
+ },
+ {
+  "id": 1120,
+  "results": []
+ },
+ {
+  "id": 1121,
+  "results": []
+ },
+ {
+  "id": 1122,
+  "results": []
+ },
+ {
+  "id": 1123,
+  "results": []
+ },
+ {
+  "id": 1124,
+  "results": []
+ },
+ {
+  "id": 1125,
+  "results": []
+ },
+ {
+  "id": 1126,
+  "results": []
+ },
+ {
+  "id": 1127,
+  "results": []
+ },
+ {
+  "id": 1128,
+  "results": []
+ },
+ {
+  "id": 1129,
+  "results": []
+ },
+ {
+  "id": 1130,
+  "results": []
+ },
+ {
+  "id": 1131,
+  "results": []
+ },
+ {
+  "id": 1132,
+  "results": []
+ },
+ {
+  "id": 1133,
+  "results": []
+ },
+ {
+  "id": 1134,
+  "results": []
+ },
+ {
+  "id": 1135,
+  "results": []
+ },
+ {
+  "id": 1136,
+  "results": []
+ },
+ {
+  "id": 1137,
+  "results": []
+ },
+ {
+  "id": 1138,
+  "results": []
+ },
+ {
+  "id": 1139,
+  "results": []
+ },
+ {
+  "id": 1140,
+  "results": []
+ },
+ {
+  "id": 1141,
+  "results": [
+   {
+    "text": "金曜",
+    "date": "2026-12-18",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Fri Dec 18 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1142,
+  "results": [
+   {
+    "text": "水曜",
+    "date": "2026-12-23",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Wed Dec 23 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1143,
+  "results": [
+   {
+    "text": "今週日曜",
+    "date": "2026-02-01",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Sun Feb 01 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1144,
+  "results": [
+   {
+    "text": "金曜",
+    "date": "2027-01-01",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Fri Jan 01 2027 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1145,
+  "results": [
+   {
+    "text": "火曜",
+    "date": "2027-03-02",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Tue Mar 02 2027 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1146,
+  "results": [
+   {
+    "text": "今週火曜",
+    "date": "2024-03-05",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Tue Mar 05 2024 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1147,
+  "results": [
+   {
+    "text": "水曜",
+    "date": "2028-03-01",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Wed Mar 01 2028 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1148,
+  "results": [
+   {
+    "text": "月曜",
+    "date": "2026-07-06",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Mon Jul 06 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1149,
+  "results": [
+   {
+    "text": "今週木曜",
+    "date": "2026-01-01",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Thu Jan 01 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1150,
+  "results": [
+   {
+    "text": "土曜",
+    "date": "2028-01-01",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Sat Jan 01 2028 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1151,
+  "results": [
+   {
+    "text": "日曜",
+    "date": "2028-01-02",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Sun Jan 02 2028 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1152,
+  "results": [
+   {
+    "text": "今週土曜",
+    "date": "2026-03-07",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Sat Mar 07 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1153,
+  "results": [
+   {
+    "text": "火曜",
+    "date": "2026-12-01",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Tue Dec 01 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1154,
+  "results": [
+   {
+    "text": "土曜",
+    "date": "2027-04-03",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Sat Apr 03 2027 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1155,
+  "results": [
+   {
+    "text": "今週月曜",
+    "date": "2024-03-04",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Mon Mar 04 2024 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1156,
+  "results": [
+   {
+    "text": "火曜",
+    "date": "2029-01-02",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Tue Jan 02 2029 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1157,
+  "results": [
+   {
+    "text": "金曜",
+    "date": "2026-12-18",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Fri Dec 18 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1158,
+  "results": [
+   {
+    "text": "今週水曜",
+    "date": "2026-12-23",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Wed Dec 23 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1159,
+  "results": [
+   {
+    "text": "日曜",
+    "date": "2026-02-01",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Sun Feb 01 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1160,
+  "results": [
+   {
+    "text": "木曜",
+    "date": "2026-12-31",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Thu Dec 31 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1161,
+  "results": [
+   {
+    "text": "次の木曜",
+    "date": "2027-01-07",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Thu Jan 07 2027 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1162,
+  "results": [
+   {
+    "text": "次の土曜",
+    "date": "2024-03-09",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Sat Mar 09 2024 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1163,
+  "results": [
+   {
+    "text": "次の日曜",
+    "date": "2028-03-12",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Sun Mar 12 2028 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1164,
+  "results": [
+   {
+    "text": "次の火曜",
+    "date": "2026-01-06",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Tue Jan 06 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1165,
+  "results": [
+   {
+    "text": "次の土曜",
+    "date": "2026-12-12",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Sat Dec 12 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1166,
+  "results": [
+   {
+    "text": "次の日曜",
+    "date": "2027-04-11",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Sun Apr 11 2027 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1167,
+  "results": [
+   {
+    "text": "次の火曜",
+    "date": "2029-01-09",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Tue Jan 09 2029 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1168,
+  "results": [
+   {
+    "text": "次の木曜",
+    "date": "2026-12-24",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Thu Dec 24 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1169,
+  "results": [
+   {
+    "text": "次の土曜",
+    "date": "2026-02-07",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Sat Feb 07 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1170,
+  "results": [
+   {
+    "text": "次の日曜",
+    "date": "2027-01-10",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Sun Jan 10 2027 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1171,
+  "results": [
+   {
+    "text": "次の水曜",
+    "date": "2028-03-08",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Wed Mar 08 2028 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1172,
+  "results": [
+   {
+    "text": "次の木曜",
+    "date": "2026-07-09",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Thu Jul 09 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1173,
+  "results": [
+   {
+    "text": "次の金曜",
+    "date": "2026-01-09",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Fri Jan 09 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1174,
+  "results": [
+   {
+    "text": "次の土曜",
+    "date": "2028-01-08",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Sat Jan 08 2028 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1175,
+  "results": [
+   {
+    "text": "次の日曜",
+    "date": "2028-01-09",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Sun Jan 09 2028 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1176,
+  "results": [
+   {
+    "text": "次の火曜",
+    "date": "2026-12-08",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Tue Dec 08 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1177,
+  "results": [
+   {
+    "text": "次の水曜",
+    "date": "2027-04-07",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Wed Apr 07 2027 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1178,
+  "results": [
+   {
+    "text": "次の金曜",
+    "date": "2029-01-12",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Fri Jan 12 2029 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1179,
+  "results": [
+   {
+    "text": "次の日曜",
+    "date": "2026-12-27",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Sun Dec 27 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1180,
+  "results": [
+   {
+    "text": "次の金曜",
+    "date": "2024-03-08",
+    "hasTime": false,
+    "certainDay": false,
+    "certainMonth": false,
+    "certainYear": false,
+    "iso": "Fri Mar 08 2024 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1181,
+  "results": []
+ },
+ {
+  "id": 1182,
+  "results": []
+ },
+ {
+  "id": 1183,
+  "results": []
+ },
+ {
+  "id": 1184,
+  "results": []
+ },
+ {
+  "id": 1185,
+  "results": []
+ },
+ {
+  "id": 1186,
+  "results": []
+ },
+ {
+  "id": 1187,
+  "results": []
+ },
+ {
+  "id": 1188,
+  "results": []
+ },
+ {
+  "id": 1189,
+  "results": []
+ },
+ {
+  "id": 1190,
+  "results": []
+ },
+ {
+  "id": 1191,
+  "results": []
+ },
+ {
+  "id": 1192,
+  "results": []
+ },
+ {
+  "id": 1193,
+  "results": []
+ },
+ {
+  "id": 1194,
+  "results": []
+ },
+ {
+  "id": 1195,
+  "results": []
+ },
+ {
+  "id": 1196,
+  "results": []
+ },
+ {
+  "id": 1197,
+  "results": []
+ },
+ {
+  "id": 1198,
+  "results": []
+ },
+ {
+  "id": 1199,
+  "results": []
+ },
+ {
+  "id": 1200,
+  "results": []
+ },
+ {
+  "id": 1201,
+  "results": []
+ },
+ {
+  "id": 1202,
+  "results": []
+ },
+ {
+  "id": 1203,
+  "results": []
+ },
+ {
+  "id": 1204,
+  "results": []
+ },
+ {
+  "id": 1205,
+  "results": []
+ },
+ {
+  "id": 1206,
+  "results": []
+ },
+ {
+  "id": 1207,
+  "results": []
+ },
+ {
+  "id": 1208,
+  "results": []
+ },
+ {
+  "id": 1209,
+  "results": []
+ },
+ {
+  "id": 1210,
+  "results": []
+ },
+ {
+  "id": 1211,
+  "results": []
+ },
+ {
+  "id": 1212,
+  "results": []
+ },
+ {
+  "id": 1213,
+  "results": []
+ },
+ {
+  "id": 1214,
+  "results": []
+ },
+ {
+  "id": 1215,
+  "results": []
+ },
+ {
+  "id": 1216,
+  "results": []
+ },
+ {
+  "id": 1217,
+  "results": []
+ },
+ {
+  "id": 1218,
+  "results": []
+ },
+ {
+  "id": 1219,
+  "results": []
+ },
+ {
+  "id": 1220,
+  "results": []
+ },
+ {
+  "id": 1221,
+  "results": []
+ },
+ {
+  "id": 1222,
+  "results": []
+ },
+ {
+  "id": 1223,
+  "results": []
+ },
+ {
+  "id": 1224,
+  "results": []
+ },
+ {
+  "id": 1225,
+  "results": []
+ },
+ {
+  "id": 1226,
+  "results": []
+ },
+ {
+  "id": 1227,
+  "results": []
+ },
+ {
+  "id": 1228,
+  "results": []
+ },
+ {
+  "id": 1229,
+  "results": []
+ },
+ {
+  "id": 1230,
+  "results": []
+ },
+ {
+  "id": 1231,
+  "results": []
+ },
+ {
+  "id": 1232,
+  "results": []
+ },
+ {
+  "id": 1233,
+  "results": []
+ },
+ {
+  "id": 1234,
+  "results": []
+ },
+ {
+  "id": 1235,
+  "results": []
+ },
+ {
+  "id": 1236,
+  "results": []
+ },
+ {
+  "id": 1237,
+  "results": []
+ },
+ {
+  "id": 1238,
+  "results": []
+ },
+ {
+  "id": 1239,
+  "results": []
+ },
+ {
+  "id": 1240,
+  "results": []
+ },
+ {
+  "id": 1241,
+  "results": []
+ },
+ {
+  "id": 1242,
+  "results": []
+ },
+ {
+  "id": 1243,
+  "results": []
+ },
+ {
+  "id": 1244,
+  "results": []
+ },
+ {
+  "id": 1245,
+  "results": []
+ },
+ {
+  "id": 1246,
+  "results": []
+ },
+ {
+  "id": 1247,
+  "results": []
+ },
+ {
+  "id": 1248,
+  "results": []
+ },
+ {
+  "id": 1249,
+  "results": []
+ },
+ {
+  "id": 1250,
+  "results": []
+ },
+ {
+  "id": 1251,
+  "results": []
+ },
+ {
+  "id": 1252,
+  "results": []
+ },
+ {
+  "id": 1253,
+  "results": []
+ },
+ {
+  "id": 1254,
+  "results": []
+ },
+ {
+  "id": 1255,
+  "results": []
+ },
+ {
+  "id": 1256,
+  "results": []
+ },
+ {
+  "id": 1257,
+  "results": []
+ },
+ {
+  "id": 1258,
+  "results": []
+ },
+ {
+  "id": 1259,
+  "results": []
+ },
+ {
+  "id": 1260,
+  "results": []
+ },
+ {
+  "id": 1261,
+  "results": []
+ },
+ {
+  "id": 1262,
+  "results": []
+ },
+ {
+  "id": 1263,
+  "results": []
+ },
+ {
+  "id": 1264,
+  "results": [
+   {
+    "text": "6/13",
+    "date": "2027-06-13",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": false,
+    "iso": "Sun Jun 13 2027 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1265,
+  "results": []
+ },
+ {
+  "id": 1266,
+  "results": []
+ },
+ {
+  "id": 1267,
+  "results": []
+ },
+ {
+  "id": 1268,
+  "results": []
+ },
+ {
+  "id": 1269,
+  "results": []
+ },
+ {
+  "id": 1270,
+  "results": []
+ },
+ {
+  "id": 1271,
+  "results": []
+ },
+ {
+  "id": 1272,
+  "results": []
+ },
+ {
+  "id": 1273,
+  "results": []
+ },
+ {
+  "id": 1274,
+  "results": []
+ },
+ {
+  "id": 1275,
+  "results": []
+ },
+ {
+  "id": 1276,
+  "results": []
+ },
+ {
+  "id": 1277,
+  "results": [
+   {
+    "text": "1899-12-31",
+    "date": "1899-12-31",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Sun Dec 31 1899 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1278,
+  "results": [
+   {
+    "text": "2101-01-01",
+    "date": "2101-01-01",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Sat Jan 01 2101 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1279,
+  "results": [
+   {
+    "text": "1899/12/31",
+    "date": "1899-12-31",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Sun Dec 31 1899 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1280,
+  "results": [
+   {
+    "text": "2101年1月1日",
+    "date": "2101-01-01",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Sat Jan 01 2101 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1281,
+  "results": [
+   {
+    "text": "1899年12月31日",
+    "date": "1899-12-31",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Sun Dec 31 1899 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1282,
+  "results": [
+   {
+    "text": "1800-01-01",
+    "date": "1800-01-01",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Wed Jan 01 1800 12:00:00 GMT+0918 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1283,
+  "results": [
+   {
+    "text": "2200-12-31",
+    "date": "2200-12-31",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Wed Dec 31 2200 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1284,
+  "results": [
+   {
+    "text": "2101-12-31",
+    "date": "2101-12-31",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Sat Dec 31 2101 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1285,
+  "results": [
+   {
+    "text": "1899-01-01",
+    "date": "1899-01-01",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Sun Jan 01 1899 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1286,
+  "results": [
+   {
+    "text": "2101-06-15",
+    "date": "2101-06-15",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Wed Jun 15 2101 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1287,
+  "results": [
+   {
+    "text": "1700年8月15日",
+    "date": "1700-08-15",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Sun Aug 15 1700 12:00:00 GMT+0918 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1288,
+  "results": [
+   {
+    "text": "2200年2月28日",
+    "date": "2200-02-28",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Fri Feb 28 2200 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1289,
+  "results": []
+ },
+ {
+  "id": 1290,
+  "results": [
+   {
+    "text": "あした",
+    "date": "2026-12-21",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Mon Dec 21 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1291,
+  "results": []
+ },
+ {
+  "id": 1292,
+  "results": []
+ },
+ {
+  "id": 1293,
+  "results": []
+ },
+ {
+  "id": 1294,
+  "results": []
+ },
+ {
+  "id": 1295,
+  "results": []
+ },
+ {
+  "id": 1296,
+  "results": []
+ },
+ {
+  "id": 1297,
+  "results": []
+ },
+ {
+  "id": 1298,
+  "results": [
+   {
+    "text": "今日",
+    "date": "2027-12-31",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Fri Dec 31 2027 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1299,
+  "results": [
+   {
+    "text": "明日",
+    "date": "2028-01-02",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Sun Jan 02 2028 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1300,
+  "results": []
+ },
+ {
+  "id": 1301,
+  "results": []
+ },
+ {
+  "id": 1302,
+  "results": []
+ },
+ {
+  "id": 1303,
+  "results": []
+ },
+ {
+  "id": 1304,
+  "results": []
+ },
+ {
+  "id": 1305,
+  "results": []
+ },
+ {
+  "id": 1306,
+  "results": []
+ },
+ {
+  "id": 1307,
+  "results": []
+ },
+ {
+  "id": 1308,
+  "results": []
+ },
+ {
+  "id": 1309,
+  "results": [
+   {
+    "text": "令和8年12月25日",
+    "date": "2026-12-25",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Fri Dec 25 2026 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1310,
+  "results": [
+   {
+    "text": "平成31年4月30日",
+    "date": "2019-04-30",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Tue Apr 30 2019 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1311,
+  "results": [
+   {
+    "text": "令和元年5月1日",
+    "date": "2019-05-01",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Wed May 01 2019 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1312,
+  "results": [
+   {
+    "text": "令和7年12月25日",
+    "date": "2025-12-25",
+    "hasTime": false,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Thu Dec 25 2025 12:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1313,
+  "results": [
+   {
+    "text": "2026-12-25 15時",
+    "date": "2026-12-25",
+    "hasTime": true,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Fri Dec 25 2026 15:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1314,
+  "results": [
+   {
+    "text": "明日15時",
+    "date": "2026-12-21",
+    "hasTime": true,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Mon Dec 21 2026 15:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1315,
+  "results": [
+   {
+    "text": "2026/12/25 09:30",
+    "date": "2026-12-25",
+    "hasTime": true,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Fri Dec 25 2026 09:30:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1316,
+  "results": [
+   {
+    "text": "2026年12月25日 9時",
+    "date": "2026-12-25",
+    "hasTime": true,
+    "certainDay": true,
+    "certainMonth": true,
+    "certainYear": true,
+    "iso": "Fri Dec 25 2026 09:00:00 GMT+0900 (Japan Standard Time)"
+   }
+  ]
+ },
+ {
+  "id": 1317,
+  "results": []
+ },
+ {
+  "id": 1318,
+  "results": []
+ },
+ {
+  "id": 1319,
+  "results": []
+ },
+ {
+  "id": 1320,
+  "results": []
+ },
+ {
+  "id": 1321,
+  "results": []
+ },
+ {
+  "id": 1322,
+  "results": []
+ },
+ {
+  "id": 1323,
+  "results": []
+ },
+ {
+  "id": 1324,
+  "results": []
+ }
+]

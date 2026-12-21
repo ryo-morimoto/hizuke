@@ -14,8 +14,10 @@ import metrics
 class MetricsTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.corpus = metrics.load_corpus()
-        cls.results = metrics.load_results()
+        # D-123 の 47 件（main+extra）の回帰。拡張 corpus は DraftMetricsTest。
+        cls.corpus = metrics.load_corpus(('main', 'extra'))
+        cls.results = metrics.complete_libs(
+            cls.corpus, metrics.load_results(('main', 'extra')))
         cls.s = metrics.summarize(cls.corpus, cls.results)
         cls.cats = metrics.category_counts(cls.corpus, cls.results)
 
@@ -101,6 +103,93 @@ class MetricsTest(unittest.TestCase):
         self.assertIn('## hizuke の件数', metrics.brief(self.corpus, self.results))
         self.assertIn('| hizuke | main | 35 | 22 | 0 | 7 | 6 | 0/11 |', text)
         self.assertIn('| hizuke | extra | 12 | 4 | 0 | 7 | 1 | 0/4 |', text)
+
+
+class DraftMetricsTest(unittest.TestCase):
+    """D-123（S3）の拡張 corpus と、hizuke / chrono-node の draft の数値。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.corpus = metrics.load_corpus()
+        cls.results = metrics.complete_libs(
+            cls.corpus, metrics.load_results())
+        cls.s = metrics.summarize(cls.corpus, cls.results)
+        cls.draft = metrics.load_corpus(('draft',))
+        cls.draft_results = metrics.complete_libs(
+            cls.draft, metrics.load_results(('draft',)))
+        cls.draft_s = metrics.summarize(cls.draft, cls.draft_results)
+        cls.cats = metrics.category_counts(cls.corpus, cls.results)
+
+    def test_corpus_scope(self):
+        self.assertEqual(len(self.corpus), 371)
+        self.assertEqual(
+            sum(1 for r in self.corpus.values() if r['set'] == 'main'), 35)
+        self.assertEqual(
+            sum(1 for r in self.corpus.values() if r['set'] == 'extra'), 12)
+        self.assertEqual(len(self.draft), 324)
+        self.assertGreaterEqual(len(self.draft), 300)
+
+    def test_draft_categories_and_bases(self):
+        readable = [
+            '年月日', '年を省いた月日', '数字だけ', '日だけ', '日の言い方',
+            '差分', '週', '曜日', '次の曜日', '週末', '月の日', '月末',
+        ]
+        for category in readable:
+            count = sum(1 for r in self.draft.values() if r['category'] == category)
+            self.assertGreaterEqual(count, 15, category)
+        traps = [
+            r for r in self.draft.values()
+            if r['expected'] in metrics.TRAPS
+        ]
+        self.assertGreaterEqual(len(traps), 60)
+        trap_kinds = set(r['note'].split(':')[0] for r in traps)
+        self.assertIn('罠', trap_kinds)
+        self.assertTrue(any(r['expected'] == 'REJECT' for r in traps))
+        self.assertTrue(any(r['expected'] == 'NO_PARSE_OR_SUGGEST' for r in traps))
+        self.assertGreaterEqual(len(set(r['base'] for r in self.draft.values())), 10)
+        self.assertEqual(
+            sum(1 for r in self.draft.values() if r.get('supported') == 'no'), 16)
+
+    def test_hizuke_draft_metrics(self):
+        h = self.draft_s['hizuke']
+        self.assertEqual(h['n'], 324)
+        self.assertEqual(h['n_traps'], 156)
+        self.assertEqual(h['silent_wrong'], 0)
+        self.assertEqual(h['trap_silent_wrong'], 0)
+        self.assertEqual(h['n_supported'], 160)
+        self.assertEqual(h['n_unsupported'], 8)
+        self.assertEqual(h['false_rejection_supported'], 0)
+        self.assertEqual(h['false_rejection_all'], 8)
+        self.assertEqual(h['coverage_k1_supported'], 160)
+        self.assertEqual(h['coverage_k3_supported'], 160)
+
+    def test_chrono_draft_comparison(self):
+        h = self.draft_s['hizuke']
+        chrono = self.draft_s['chrono']
+        self.assertEqual(chrono['silent_wrong'], 59)
+        self.assertEqual(chrono['trap_silent_wrong'], 36)
+        b, c, p = metrics.compare(
+            h['silent_wrong_flags'], chrono['silent_wrong_flags'])
+        self.assertEqual((b, c), (59, 0))
+        self.assertLess(p, 0.05)
+
+    def test_combined_report_keeps_47_and_shows_draft(self):
+        text = metrics.report(self.corpus, metrics.load_results())
+        self.assertIn('| main+extra | 47 | 15 | 0/47 (0.0%) | 0/15 (0.0%) | 6.2% / 18.1% | 26 | 0/26 (0.0%) | 26/26 (100.0%) | 26/26 (100.0%) | b=3 c=0 p=0.25 |', text)
+        self.assertIn('| draft | 324 | 156 | 0/324 (0.0%) |', text)
+        self.assertIn('| all | 371 | 171 | 0/371 (0.0%) |', text)
+        self.assertIn('## draft のカテゴリ別件数', text)
+        self.assertIn('| 年月日 | 20 |', text)
+
+    def test_draft_category_counts(self):
+        h = self.cats['hizuke']
+        self.assertEqual(h['draft']['n'], 324)
+        self.assertEqual(h['draft']['correct'], 160)
+        self.assertEqual(h['draft']['silent_wrong'], 0)
+        self.assertEqual(h['draft']['no_read'], 58)
+        self.assertEqual(h['draft']['multiple'], 106)
+        self.assertEqual(h['all']['n'], 371)
+        self.assertEqual(h['all']['silent_wrong'], 0)
 
 
 class JudgeTest(unittest.TestCase):
