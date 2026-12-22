@@ -1,8 +1,8 @@
 # hizuke
 
-> **pre-alpha.** 設計と調査だけのリポジトリ。実装は無い。
+> **pre-alpha.** draft release の範囲（`hizuke` の層 0〜2 の読み取り、日本語の束、2 つの example）を実装している。npm には出さない（D-119）。
 
-相対日付を、**読み違えを黙って通さない**候補にする入力の、仕様・設計案・調査をまとめる。暦と週は世界の標準（ISO 8601・CLDR・Temporal・BCP 47）に乗せ、言語ごとの語はロケールの束として差し込む。最初の束は日本語（`明日`・`4日遅れ`・`来月12日`・`1/12`）。
+相対日付を、**読み違えを黙って通さない**候補にする入力のためのライブラリと仕様をまとめる。暦と週は世界の標準（ISO 8601・CLDR・Temporal・BCP 47）に乗せ、言語ごとの語はロケールの束として差し込む。最初の束は日本語（`明日`・`4日遅れ`・`来月12日`・`1/12`）。
 
 | 性質（仕様） | 例 |
 | -- | -- |
@@ -36,6 +36,10 @@ docs と .agents は削除可能な一時領域で、正本ではない（docs �
 | [`data/libraries.yaml`](data/libraries.yaml) | 比べた日付パーサーの版・日本語対応・件数 |
 | [`data/references.yaml`](data/references.yaml) | 先行研究と資料。確度（本文を確認 / 一部 / 要旨のみ）つき |
 | [`data/review.yaml`](data/review.yaml) | 論文査読の基準で見た評価と、不足（`G-xx`） |
+
+## draft の状態（2026-12-22）
+
+B6 で draft の完了条件を確認した。core と examples/react-aria-combobox・examples/shadcn-baseui-command は動き、影響の説明は [`bench/results/impact.md`](bench/results/impact.md) に数値の見込みつきである。npm には出さない（D-119）。受け入れの確認は [`data/revisit.yaml`](data/revisit.yaml) の M-draft、残る穴と alpha への引き継ぎは M-alpha と [`data/review.yaml`](data/review.yaml) の gaps に置く。
 
 ## ライセンス
 

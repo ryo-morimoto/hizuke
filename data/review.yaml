@@ -1,5 +1,5 @@
-# 論文査読の基準で見た、OSS としての評価と不足（2026-12-20）。
-# rating: strong / fair / weak。gap の status: open | done
+# 論文査読の基準で見た、OSS としての評価と不足（2026-12-20、B6 の受け入れ確認を 2026-12-22 に反映）。
+# rating: strong / fair / weak。gap の status: open | done（done は resolution に確かめた先を書く）
 schema: 1
 claim: 日本語の相対日付を、読み違えを黙って保存させずに候補にする
 not_claimed:
@@ -11,6 +11,7 @@ criteria:
     evidence:
       - 8 ライブラリに同じ 35 件を通し、黙った読み違えは hizuke 0 件、他は 3〜12 件（bench/results/matrix.md）
       - 独立に足した 12 件でも hizuke は 0 件
+      - draft の 371 件（main 35＋extra 12＋draft 324）でも、黙った読み違えは hizuke 0/371、chrono-node ja 2.10.3 は 62/371（bench/results/impact.md）
       - 日本語の相対日付を候補リストで入れる headless な OSS は見つからなかった（data/libraries.yaml の ui_components）
       - 日本語の自然な言い方・候補リスト・曖昧なら選ばない・存在しない日を断る・ARIA combobox・headless・エージェント向け tool 定義の 7 条件を全部満たす部品は見つからなかった。近いのは @stolinski/hot-date（英語のみ・combobox ではない）。規模は shadcn の公式例と @chatwoot/natural-date（data/references.yaml の hot-date・chatwoot-natural-date・shadcn-natural-date）
     gaps:
@@ -26,18 +27,21 @@ criteria:
       - { id: G-03, status: open, text: 業務で実際に使われる言い回しを集めていない }
   - id: soundness
     rating: fair
-    evidence: [参照実装（非公開）は純関数の 4 段（正規化・規則・検証と重ね・近い候補）、テスト 61 件]
+    evidence:
+      - 層 0〜2 を実装し、性質テスト・契約スイート・受け入れテスト・UI 契約・bench 371 件で確かめた（tests/・bench/results/impact.md）
+      - 2 つの example は D-134・D-135 で decided にし、UI 契約を Chromium で確認した
+      - 参照実装（非公開）は純関数の 4 段（正規化・規則・検証と重ね・近い候補）、テスト 61 件
     gaps:
-      - { id: G-10, status: open, layer: ui, text: "IME の変換中に Esc と ↑↓ がホストへ漏れる（Enter と Tab しか止めない）" }
-      - { id: G-11, status: open, layer: ui, text: "カレンダー表示中も aria-controls が描かれていない listbox を指す。aria-haspopup=dialog が無い" }
-      - { id: G-12, status: open, layer: ui, text: "欄の名前・形式のヒント（aria-describedby）・エラー文の通知（live region）を受ける口が無い" }
-      - { id: G-13, status: open, layer: ui, text: "keyCode 229 の判定が全キーに効く。Android で space が効かない恐れ（Enter のゲートの下に置く）" }
-      - { id: G-14, status: open, layer: core, text: "selected=-1 だけでは 曖昧・読めない・存在しない日 を区別できない。status を足す（packages/hizuke/src/types.ts）" }
-      - { id: G-15, status: open, layer: ui, text: "Safari の確定 Enter の順序の修正は差し戻された。isComposing || keyCode===229 の併用を保つ" }
-      - { id: G-16, status: open, layer: core, text: "年は 1900〜2100 に固定。今日は端末の地方時。どちらも文書に書く" }
+      - { id: G-10, status: done, layer: ui, text: "IME の変換中に Esc と ↑↓ がホストへ漏れる（Enter と Tab しか止めない）", resolution: "examples のラッパーが IME 変換中の Esc・↑↓ を止め、UI 契約で確認した（D-134・D-135）" }
+      - { id: G-11, status: done, layer: ui, text: "カレンダー表示中も aria-controls が描かれていない listbox を指す。aria-haspopup=dialog が無い", resolution: "examples がカレンダー表示中だけ dialog の id を指すよう aria-haspopup・aria-controls を差し替え、UI 契約で確認した" }
+      - { id: G-12, status: done, layer: ui, text: "欄の名前・形式のヒント（aria-describedby）・エラー文の通知（live region）を受ける口が無い", resolution: "examples が aria-describedby・aria-invalid・live region を受け渡し、UI 契約と axe で確認した" }
+      - { id: G-13, status: done, layer: ui, text: "keyCode 229 の判定が全キーに効く。Android で space が効かない恐れ（Enter のゲートの下に置く）", resolution: "keyCode 229 の判定を Enter・Tab・Esc・↑↓ に限り、Android 風の文字・space の入力と起動を UI 契約で確認した" }
+      - { id: G-14, status: done, layer: core, text: "selected=-1 だけでは 曖昧・読めない・存在しない日 を区別できない。status を足す（packages/hizuke/src/types.ts）", resolution: "DateSuggestion に status を足し、tests/core/reading.test.ts と契約スイートで確認した" }
+      - { id: G-15, status: done, layer: ui, text: "Safari の確定 Enter の順序の修正は差し戻された。isComposing || keyCode===229 の併用を保つ", resolution: "isComposing || keyCode === 229 の併用を保ち、Safari の遅延 Enter を合成イベントで UI 契約に含めた（実機は G-22）" }
+      - { id: G-16, status: done, layer: core, text: "年は 1900〜2100 に固定。今日は端末の地方時。どちらも文書に書く", resolution: "年は policy year-window、今日は policy today で文書化し、層 0 の計算と tests/core で確認した" }
   - id: evaluation
     rating: weak
-    evidence: [システム単体の比較（35＋12 件）だけ]
+    evidence: [システム単体の比較（371 件。draft 324 件は chrono-node ja のみ比較）だけ]
     gaps:
       - { id: G-20, status: open, text: "システム単体のベンチマークを Both / Silent / False rejection で出す（bench/metrics.md の実験 1）" }
       - { id: G-21, status: open, text: "利用者実験 n=12、3 条件をラテン方格で回す（実験 2）" }
@@ -51,30 +55,30 @@ criteria:
       - { id: G-31, status: open, text: "Duckling を走らせていない（規則を読んだだけ）" }
   - id: reproducibility
     rating: fair
-    evidence: [bench/run_all.sh で台を走らせ直せる。今日は 2026-12-17 に固定]
+    evidence: [bench/run_all.sh で台を走らせ直せる。今日は 2026-12-17 に固定。振る舞いの Gherkin は pnpm test で走る]
     gaps:
-      - { id: G-40, status: open, text: 振る舞いの Gherkin のシナリオを、そのままテストとして走らせる }
+      - { id: G-40, status: done, text: 振る舞いの Gherkin のシナリオを、そのままテストとして走らせる, resolution: "tests/acceptance/gherkin.test.ts が features/*.feature をそのまま実行し、pnpm test に含まれる" }
   - id: clarity
     rating: fair
-    evidence: [data/decisions.yaml・tests/acceptance/features/]
+    evidence: [packages/hizuke/README.md に読める入力・読まない入力の一覧と公開 API の契約、examples/README.md に入力欄とのつなぎを書いた]
     gaps:
-      - { id: G-50, status: open, text: README に「読める入力」「読まない入力」の一覧と API の説明を書く }
+      - { id: G-50, status: done, text: README に「読める入力」「読まない入力」の一覧と API の説明を書く, resolution: "packages/hizuke/README.md に一覧と公開 API の契約、examples/README.md につなぎ方を書いた" }
   - id: limitations
     rating: fair
-    evidence: [負けているのは元号と時刻を含む入力だけ（bench）]
+    evidence: [読まない入力は元号・時刻・期間・営業日（D-128）。他のライブラリの draft 比較と実機 IME は未実施]
     gaps:
       - { id: G-60, status: open, text: "元号・時刻・営業日（3営業日後）・期間（今週中）を読むかを決める" }
   - id: internationalization
     rating: weak
-    evidence: [層の分け方と policy の一覧（data/policies.yaml）]
+    evidence: [層 1 core と層 2 ja を分け、中間表現 Reading を挟む（D-132）。policy の一覧と ja の選択は data/policies.yaml]
     gaps:
-      - { id: G-70, status: open, text: "週の始まりを決める（ISO の月曜か、CLDR の ja-JP の日曜か）。参照実装は月曜で決め打ち" }
-      - { id: G-71, status: open, text: "参照実装は語・意味・解決を 1 つの規則に混ぜている。中間表現を挟んで分ける" }
+      - { id: G-70, status: done, text: "週の始まりを決める（ISO の月曜か、CLDR の ja-JP の日曜か）。参照実装は月曜で決め打ち", resolution: "D-090・D-091・D-095・D-099 と policy week-start・week-reckoning で決め、実装とテストに反映した" }
+      - { id: G-71, status: done, text: "参照実装は語・意味・解決を 1 つの規則に混ぜている。中間表現を挟んで分ける", resolution: "層 2 は parse(input) で中間表現 Reading を返し、解決・検証は層 1 が持つ（D-132）" }
       - { id: G-72, status: open, text: "CLDR の相対表現の語彙で、日本語の束の語のどこまでが賄えるかを確かめる" }
       - { id: G-73, status: open, text: "bench の入力に locale の列を足し、2 つ目の束（en など）で invariant が保てるかを測る" }
       - { id: G-74, status: open, text: "ラベル・候補の右の日付の書式を Intl.DateTimeFormat・Intl.RelativeTimeFormat から作る（参照実装は日本語の直書き）" }
 packaging:
   - { id: P-01, status: closed, text: "@hizuke/react を headless で作るか決める（reducer ＋ prop getters の案）", resolution: "作らない。既存の combobox につなぐ examples にする（D-120）" }
   - { id: P-02, status: open, text: "@hizuke/resolver-systemone を作るか決める（fetch だけの案）" }
-  - { id: P-03, status: open, text: "ビルドの道具を決める（tsdown は 0.x、tsup は保守停止）。ESM only か dual か" }
+  - { id: P-03, status: closed, text: "ビルドの道具を決める（tsdown は 0.x、tsup は保守停止）。ESM only か dual か", resolution: "tsdown に固定し ESM only にする（D-114・D-116）" }
   - { id: P-04, status: open, text: "npm の trusted publishing と provenance を GitHub Actions で設定する" }

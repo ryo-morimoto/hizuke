@@ -128,8 +128,8 @@ decisions:
     decision: 起動モードのヒント（起動の操作の案内）は出さない
     layer: ui
     unknown: "ヒントが無くても、起動の操作（打ち始め・space）に気づけるか"
-    resolve_by: ["CP-impl", "CP-measure"]
-    note: "S2 の実測（react-aria-components 1.23.0・@base-ui/react 1.10.0、2026-12-20）では、どちらの部品も起動の案内文を出さずに構成できた。React Aria ComboBox は trigger ボタンを置かなくてもラッパーから開閉できた。案内も trigger も無い欄で打ち始め・space に気づけるかは未測定で、CP-impl/CP-measure で見る"
+    resolve_by: ["CP-measure"]
+    note: "S2 の実測（react-aria-components 1.23.0・@base-ui/react 1.10.0、2026-12-20）では、どちらの部品も起動の案内文を出さずに構成できた。B6（2026-12-22）で examples 2 つが案内も trigger も無しに実装され、受け入れテストと UI 契約を通った。案内も trigger も無い欄で打ち始め・space に気づけるかは未測定で、alpha の利用者実験（CP-measure）で見る"
 
   # ── 読み方 ──
   - id: D-020
@@ -837,7 +837,7 @@ decisions:
     assumes:
       - {"kind": "価値", "text": "固まっていない API を npm の利用者に渡さない"}
     revisit_when: ["CP-impl: 実装を始めたとき（draft を見せる場所を決める）"]
-    note: 今はリポジトリに実装を置かない。draft の実装をリポジトリに置くのは、持ち主が許してから
+    note: draft の実装はリポジトリに置き、examples をローカルで動かす（B6 2026-12-22 に受け入れ確認）。npm には出さず、最初の版は alpha release にする
   - id: D-120
     scope: project
     area: api-shape
@@ -884,7 +884,7 @@ decisions:
       - {"kind": "事実", "text": "0/300 の片側 95% 上限は 1.0%。300 件以上なら影響の見込みの上限を 1% にできる"}
       - {"kind": "使い方", "text": "draft の影響の説明は、実利用者の測定ではなく bench と KLM の見込みで足りる"}
     revisit_when: ["CP-measure: 300 件以上の corpus と held-out の結果が出たとき", "CP-alpha: 2 人ラベルと利用者実験を alpha で行うとき"]
-    note: 数値は bench/runners/metrics.py で出し直す。判定は bench/runners/test_metrics.py
+    note: "数値は bench/runners/metrics.py で出し直す。判定は bench/runners/test_metrics.py。B6（2026-12-22）で draft 324 件を足した 371 件の確定結果を bench/results/impact.md に置いた（silent wrong 0/371・上限 0.8%、false rejection 0/186、chrono-node 62/371、McNemar p≈4.3e-19）。target workflow の実入力の held-out は提供が得られず未実施で、alpha に回す"
 
 
   # ── 既存の仕様から移した振る舞いの決定（CE-3） ──
