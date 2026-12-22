@@ -1,6 +1,6 @@
 # hizuke
 
-> **pre-alpha.** 設計と調査の段階。層 0〜1 の読み取りと、層 2 の日本語の束を実装している。
+> **pre-alpha.** draft release の範囲（層 0〜2 の読み取りと日本語の束）を実装している。
 
 日本語などの相対日付を、**読み違えを黙って通さない**候補として扱う読み取りのロジック。
 世界共通の層（暦・中間表現・方針）の上に、ロケールの束（語・正規化）を差し込む。
@@ -218,7 +218,7 @@ policy を足すときは `data/policies.yaml` から足す。
 契約スイート（`tests/core/contract.test.ts`）・受け入れ例（`tests/core/reading.test.ts`）・
 日本語の性質テスト（`tests/locale-ja/properties.test.ts`）・ロケール非依存のテスト
 （`tests/core/independence.test.ts`）・P4 の受け入れテスト（`tests/acceptance/`）・
-bench 47 件（`pnpm bench`）を通した。
+bench 371 件（`pnpm bench`。main 35・extra 12・draft 324）を通した。
 仕様と実装の食い違い・未決の解釈・追加が必要な決定とテストは次のとおり。
 
 | 種類 | 内容 |

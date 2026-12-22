@@ -14,7 +14,7 @@
 #
 # invariant: 製品の主張そのもの。設定にしない（設定で外せると「黙って読み違えない」を保証できない）。
 #
-# 確かめた環境: Node v26.15.0（Intl.Locale.getWeekInfo・Temporal あり）、2026-12-20
+# 確かめた環境: Node v26.15.1（Intl.Locale.getWeekInfo・Temporal あり）、2026-12-20
 schema: 1
 
 invariants:

@@ -1,17 +1,26 @@
 # 見直しの時機と、前提を確かめるための質問（正本）。
-# checkpoints: 決定を見直す時機。decisions の revisit_when・resolve_by から id で引く
+# checkpoints: 決定を見直す時機。decisions の revisit_when・resolve_by から id で引く。見直したら reviewed と result を書く
 # questions:   前提が人に確かめられていないもの。1〜2 件ずつ答えてもらい、answer と date を書く
-# milestones:  リリースの区切り（Linear の project hizuke の milestone と同じ）。checkpoints はその区切りで通る見直しの時機
+# milestones:  リリースの区切り（Linear の project hizuke の milestone と同じ）。checkpoints はその区切りで通る見直しの時機。
+#              done_when を確かめたら verified・verification、次へ渡すことを handoff に書く
 schema: 1
 checkpoints:
-  - { id: CP-impl,    when: "実装を始めるとき（S1 スパイクで層 1 の縦切りを置いた。残すかは持ち主が決める）", check: "仮の決定（provisional）を、動くもので確かめる。公開 API の名前は D-132 で決めた" }
+  - id: CP-impl
+    when: "実装を始めるとき（S1 スパイクで層 1 の縦切りを置いた。残すかは持ち主が決める）"
+    check: "仮の決定（provisional）を、動くもので確かめる。公開 API の名前は D-132 で決めた"
+    reviewed: 2026-12-22
+    result: "B6 で実施（draft の受け入れ確認）。層 0〜2 と 2 つの example を実装し、受け入れテスト・UI 契約・bench で確認した。provisional は D-014 だけが残り、起動の操作に気づけるかは CP-measure（alpha の利用者実験）で見る。公開 API は D-132、examples は D-134・D-135 で decided"
   - { id: CP-alpha,   when: "最初に npm へ出す前", check: "公開 API に関わる決定と、data/decisions.yaml で status: open の決定を全部閉じる。packages/hizuke/README.md の「後で決めること」のうち、alpha が時機のもの（D-110 の同梱）に取りかかる" }
   - { id: CP-1.0,     when: "1.0 を出す前", check: "公開 API の安定を約束してよいか。experimental の印を外せるか" }
   - { id: CP-locale2, when: "2 つ目のロケールの束を足すとき", check: "日本語の束で決めたことが、core の決定に紛れていないか" }
   - { id: CP-scene3,  when: "表のセル・フォームの欄の他に、3 つ目の場面（ホスト）で使うとき", check: "軸が足りるか、全場面で同じと置いた振る舞いが崩れないか" }
   - { id: CP-touch,   when: "指で操作する端末を主に使う利用者が出たとき", check: "キーボード前提の決定が成り立つか" }
   - { id: CP-std,     when: "依存する標準・ブラウザが変わったとき（Temporal・CLDR・ICU・APG・ブラウザのキーの割り当て・IME のイベント）", check: "前提の kind: 事実 が今も正しいか" }
-  - { id: CP-measure, when: "bench・使い勝手の測定・エージェントの実験の結果が出たとき", check: "前提の kind: 使い方 が測った値と合うか" }
+  - id: CP-measure
+    when: "bench・使い勝手の測定・エージェントの実験の結果が出たとき"
+    check: "前提の kind: 使い方 が測った値と合うか"
+    reviewed: 2026-12-22
+    result: "B6 で bench の結果を確認（371 件: silent wrong 0/371・上限 0.8%、false rejection 0/186、候補網羅 186/186。bench/results/impact.md）。D-123 の 0/300 で上限 1.0% の見込みは満たした。target workflow の実入力の held-out、利用者実験、実機 IME、decision モデルの実測は未実施で、alpha の CP-measure で行う（G-21・G-22・G-23）"
   - { id: CP-sr,      when: "スクリーンリーダー（NVDA・JAWS・VoiceOver・TalkBack）で確かめたとき", check: "ARIA と読み上げの決定が、実際の読み上げで伝わるか" }
   - { id: CP-users,   when: "利用者の数が一定を超えたとき（目安は人が決める）", check: "破壊的変更の重さが変わったので、まだ変えられる決定を変えるなら今か" }
   - { id: CP-domain3, when: "日付の他に、同じ読み違えの問題を持つ型（金額・割合・期間など）が 3 つそろったとき", check: "読み取りの仕組みを日付から切り離して汎用にするか（D-121）" }
@@ -26,6 +35,8 @@ milestones:
       - 影響の説明が、数値の見込みつきで書けている
     note: npm には出さない（D-119）。動くものは、リポジトリの中か試しのページで見せる
     checkpoints: [CP-impl, CP-measure]
+    verified: 2026-12-22
+    verification: "B6: core と examples/react-aria-combobox・examples/shadcn-baseui-command が動く（受け入れテスト・UI 契約 Chromium）。影響は bench/results/impact.md に数値の見込みつき。npm には出さない（D-119）。証跡は Linear RYO-92 と artifacts/verify/latest.json（再生成可）"
   - id: M-alpha
     name: alpha release
     goal: 主要な API が固まっていて、外から貢献しやすい。ロケールの設計が各国のユースケースに対応でき、既定を各国のロケールから決められる。読みの精度を上げる。完成が見えている状態で、その時点の解像度で、数値と技術の利点を絡めて説明する
@@ -37,6 +48,9 @@ milestones:
       - 外から貢献する手順がそろっている
       - 数値と技術の利点の説明が書けている
     checkpoints: [CP-alpha, CP-locale2, CP-measure]
+    handoff:
+      - "残る穴: G-01・G-03（corpus の偏りと業務の言い回し）、G-20（全ライブラリの draft 比較）、G-21〜G-23（利用者実験・実機 IME・decision モデル）、G-30・G-31（未実行の比較）、G-60（D-128: 元号・時刻・期間・営業日）、G-72〜G-74（国際化）、P-02・P-04（resolver と npm 公開）"
+      - "次（alpha）: CP-alpha で D-128 を閉じ（D-131 は場面が揃う CP-scene3）、CP-locale2 で 5 ロケール、CP-measure で 2 人ラベル・held-out の実入力・利用者実験・実機 IME を行い、D-014 と影響の見込みを実測で置き換える"
   - id: M-v1
     name: v1 release
     goal: 利用者が一定数つき、不具合の報告と主要なユースケースへの対応が終わり、plugin も安定している
